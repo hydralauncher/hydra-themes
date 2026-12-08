@@ -1,0 +1,1103 @@
+
+/* =========================================
+   AKATSUKI - BLOOD MOON
+   Theme by Kitaans
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&display=swap');
+
+/* =========================================
+   1. COLOR PALETTE
+   ========================================= */
+
+:root {
+    --ak-black: #080808;
+    --ak-dark: #110b0d;
+    --ak-panel: #181114;
+    --ak-red: #b00020;
+    --ak-bright: #e00028;
+    --ak-white: #f2eeee;
+    --ak-grey: #929292;
+}
+
+/* =========================================
+   2. GLOBAL WINDOW
+   ========================================= */
+
+html,
+body {
+    min-height: 100vh !important;
+    background-color: var(--ak-black);
+    color: var(--ak-white);
+}
+
+#root {
+    min-height: 100vh !important;
+
+    /* ORIGINAL AKATSUKI IMAGE */
+
+    background: url("https://i.postimg.cc/zBKmdbDv/5f3c2d98-a5ed-4d18-87fd-259d32d70b69.png") #080808 !important;
+
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+/* =========================================
+   3. TRANSPARENT APP STRUCTURE
+   ========================================= */
+
+.sidebar,
+.title-bar,
+.container__content {
+    background: transparent !important;
+}
+
+/* =========================================
+   4. TOP BAR
+   ========================================= */
+
+.title-bar {
+    background-color: rgba(8, 8, 8, 0.72) !important;
+    backdrop-filter: blur(7px);
+    border-bottom: 1px solid rgba(176, 0, 32, 0.4);
+    color: white;
+}
+
+/* =========================================
+   5. SIDEBAR
+   ========================================= */
+
+.sidebar {
+    background-color: rgba(8, 8, 8, 0.72) !important;
+    backdrop-filter: blur(7px);
+    border-right: 1px solid rgba(176, 0, 32, 0.4);
+    color: white;
+}
+
+.sidebar__menu-item {
+    border-radius: 12px !important;
+    margin: 3px 6px;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.sidebar__menu-item--active {
+    background-color: rgba(176, 0, 32, 0.25) !important;
+    border-left: 3px solid var(--ak-bright);
+    color: white !important;
+}
+
+/* =========================================
+   6. FROSTED GLASS PANELS
+   ========================================= */
+
+.settings__content,
+.catalogue__filters-container,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box {
+    background-color: rgba(8, 8, 10, 0.52) !important;
+    backdrop-filter: blur(6px);
+}
+
+
+/* =========================================
+   7. CARDS AND INPUTS
+   ========================================= */
+
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary,
+.header__search,
+.game-item,
+.game-card,
+.library-game-card__wrapper {
+    background-color: rgba(8, 8, 10, 0.62) !important;
+    backdrop-filter: blur(6px);
+}
+
+.settings-download-sources__item,
+.download-group__simple-card {
+    background-color: rgba(8, 8, 10, 0.62) !important;
+    backdrop-filter: blur(6px);
+}
+
+
+/* =========================================
+   8. BUTTONS
+   ========================================= */
+
+.button {
+    background-color: #191014;
+    color: white;
+    border: 1px solid #750018;
+    border-radius: 12px !important;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    background-color: #5c0015;
+    border-color: var(--ak-bright);
+    box-shadow: 0 0 10px rgba(224, 0, 40, 0.35);
+}
+
+.button--primary {
+    background-color: var(--ak-red) !important;
+    color: white !important;
+    border: 1px solid var(--ak-bright) !important;
+}
+
+.button--primary:hover {
+    background-color: var(--ak-bright) !important;
+}
+
+.button--outline,
+.button--dark {
+    background-color: rgba(23, 16, 20, 0.75) !important;
+    color: white !important;
+    border: 1px solid var(--ak-red) !important;
+}
+
+.container__content .button--outline {
+    backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   9. MODALS AND NOTIFICATIONS
+   ========================================= */
+
+.modal {
+    background-color: rgba(12, 8, 10, 0.75) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--ak-red);
+    border-radius: 16px !important;
+    color: white;
+}
+
+.toast {
+    background-color: rgba(15, 5, 8, 0.95) !important;
+    border: 1px solid var(--ak-red);
+    border-radius: 16px !important;
+    color: white;
+}
+
+/* =========================================
+   10. OPEN SANS TYPOGRAPHY
+   ========================================= */
+
+body,
+#root {
+    font-family: "Open Sans", sans-serif !important;
+    font-weight: 600 !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Open Sans", sans-serif !important;
+    font-weight: 800 !important;
+}
+
+button,
+input,
+textarea,
+select,
+.button {
+    font-family: "Open Sans", sans-serif !important;
+    font-weight: 700 !important;
+}
+
+.container__content h1 {
+    font-size: 27px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px;
+}
+
+.container__content h2 {
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+.sidebar__menu-item {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   11. ROUNDED DESIGN
+   ========================================= */
+
+.sidebar,
+.title-bar,
+.container__content,
+.settings__content,
+.catalogue__filters-container,
+.modal,
+.toast {
+    border-radius: 16px !important;
+}
+
+.game-card,
+.game-item,
+.library-game-card__wrapper,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box,
+.settings-download-sources__item,
+.download-group__simple-card {
+    border-radius: 16px !important;
+}
+
+.button,
+.button--primary,
+.button--outline,
+.button--dark {
+    border-radius: 12px !important;
+}
+
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary {
+    border-radius: 12px !important;
+}
+
+.dropdown-menu,
+.context-menu {
+    border-radius: 14px !important;
+}
+
+.game-details__hero,
+.hero-panel {
+    border-radius: 18px !important;
+}
+
+/* =========================================
+   12. SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #850019;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e00028;
+}
+
+
+/* =========================================
+   13. AKATSUKI - RED BORDERS EVERYWHERE
+   ========================================= */
+
+/* DOWNLOAD SETTINGS AND PANELS */
+
+.settings-download-sources__item,
+.download-group__simple-card,
+.settings__content,
+.catalogue__filters-container,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box {
+    border: 1px solid rgba(176, 0, 32, 0.65) !important;
+}
+
+/* GAME CARDS */
+
+.game-card,
+.game-item,
+.library-game-card__wrapper {
+    border: 1px solid rgba(176, 0, 32, 0.65) !important;
+}
+
+/* INPUTS AND SEARCH */
+
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary {
+    border: 1px solid rgba(176, 0, 32, 0.75) !important;
+}
+
+/* MODALS AND MENUS */
+
+.modal,
+.dropdown-menu,
+.context-menu {
+    border: 1px solid rgba(176, 0, 32, 0.75) !important;
+}
+
+/* BUTTONS */
+
+.button,
+.button--primary,
+.button--outline,
+.button--dark {
+    border-color: #b00020 !important;
+}
+
+/* RED HOVER EFFECT */
+
+.game-card:hover,
+.game-item:hover,
+.library-game-card__wrapper:hover {
+    border-color: #e00028 !important;
+    box-shadow: 0 0 10px rgba(224, 0, 40, 0.20);
+}
+
+/* REMOVER CONTORNO DO BOTÃO DOS 3 PONTOS */
+
+.download-group__simple-card button:last-child,
+.download-group__simple-card button:last-of-type {
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   AKATSUKI - SMOOTH RED HOVER EFFECT
+   ========================================= */
+
+/* Transição suave ao passar e retirar o rato */
+button,
+a,
+[role="button"],
+.game-card,
+.game-item,
+.library-game-card__wrapper,
+.settings-download-sources__item,
+.download-group__simple-card,
+[class*="category"],
+[class*="sidebar"] [class*="item"],
+.settings__content [class*="item"],
+.settings__content [class*="option"] {
+    transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        color 0.4s ease !important;
+}
+
+/* JOGOS, CATEGORIAS E OPÇÕES */
+.game-card:hover,
+.game-item:hover,
+.library-game-card__wrapper:hover,
+.settings-download-sources__item:hover,
+.download-group__simple-card:hover,
+[class*="category"]:hover,
+[class*="sidebar"] [class*="item"]:hover,
+.settings__content [class*="item"]:hover,
+.settings__content [class*="option"]:hover {
+    background-color: rgba(176, 0, 32, 0.14) !important;
+    border-color: rgba(224, 0, 40, 0.45) !important;
+    box-shadow: 0 0 6px rgba(224, 0, 40, 0.10) !important;
+}
+
+/* BOTÕES E OPÇÕES CLICÁVEIS */
+button:hover,
+a:hover,
+[role="button"]:hover {
+    background-color: rgba(176, 0, 32, 0.18) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 5px rgba(224, 0, 40, 0.10) !important;
+}
+
+/* =========================================
+   AKATSUKI - HOVER ARREDONDADO NA SIDEBAR
+   ========================================= */
+
+/* Destaque apenas na linha inteira do jogo */
+[class*="sidebar"] [class*="item"]:hover {
+    background: rgba(176, 0, 32, 0.38) !important;
+    border: 1px solid rgba(224, 0, 40, 0.65) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 10px rgba(224, 0, 40, 0.20) !important;
+    overflow: hidden !important;
+}
+
+/* Remover o retângulo individual do nome e dos elementos internos */
+[class*="sidebar"] [class*="item"]:hover a,
+[class*="sidebar"] [class*="item"]:hover button,
+[class*="sidebar"] [class*="item"]:hover [role="button"] {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* =========================================
+   AKATSUKI - ONE SINGLE ROUNDED HOVER
+   ========================================= */
+
+/* A linha inteira do jogo */
+.sidebar .sidebar__menu-item {
+    background: transparent !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    transition: background-color 0.4s ease,
+                box-shadow 0.4s ease !important;
+}
+
+/* Um único destaque vermelho */
+.sidebar .sidebar__menu-item:hover {
+    background: rgba(176, 0, 32, 0.42) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 10px rgba(224, 0, 40, 0.20) !important;
+}
+
+/* O botão interior fica sempre transparente */
+.sidebar .sidebar__menu-item-button,
+.sidebar .sidebar__menu-item-button:hover,
+.sidebar .sidebar__menu-item-button:focus,
+.sidebar .sidebar__menu-item-button:active {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #f2eeee !important;
+}
+
+/* O nome do jogo não ganha outro fundo */
+.sidebar .sidebar__menu-item-button-label {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* AKATSUKI - UM ÚNICO HOVER NA LINHA DO JOGO */
+
+/* A linha inteira recebe o vermelho */
+.sidebar .sidebar__menu-item {
+    background: transparent !important;
+    border-radius: 12px !important;
+    transition: background-color 0.4s ease,
+                box-shadow 0.4s ease !important;
+}
+
+.sidebar .sidebar__menu-item:hover {
+    background: rgba(176, 0, 32, 0.42) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 10px rgba(224, 0, 40, 0.20) !important;
+}
+
+/* O botão interior não recebe outro fundo */
+.sidebar .sidebar__menu-item > .sidebar__menu-item-button,
+.sidebar .sidebar__menu-item > .sidebar__menu-item-button:hover,
+.sidebar .sidebar__menu-item > .sidebar__menu-item-button:focus,
+.sidebar .sidebar__menu-item > .sidebar__menu-item-button:active {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* O nome fica sempre sem fundo próprio */
+.sidebar .sidebar__menu-item .sidebar__menu-item-button-label,
+.sidebar .sidebar__menu-item .sidebar__menu-item-button-label:hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* AKATSUKI - FUNDO DA OPÇÃO SELECIONADA NAS DEFINIÇÕES */
+
+.settings__sidebar-button--active {
+    background: rgba(176, 0, 32, 0.32) !important;
+    color: #f2eeee !important;
+    border-radius: 8px !important;
+}
+
+
+/* =========================================
+   END - AKATSUKI BLOOD MOON
+   ========================================= */
+
+/* =====================================================================
+   15. AKATSUKI SIGNATURE FINISH
+   Novos acabamentos visuais — mantém a imagem, cores e estrutura originais
+   ===================================================================== */
+
+:root {
+    --ak-red-line: rgba(176, 0, 32, 0.58);
+    --ak-red-glow: rgba(224, 0, 40, 0.16);
+    --ak-red-glow-strong: rgba(224, 0, 40, 0.24);
+    --ak-glass-dark: rgba(8, 8, 10, 0.78);
+    --ak-radius-card: 16px;
+    --ak-radius-control: 12px;
+}
+
+/* Um acabamento ligeiramente mais cinematográfico na barra superior */
+.title-bar {
+    background: linear-gradient(
+        105deg,
+        rgba(8, 8, 8, 0.88),
+        rgba(28, 5, 12, 0.76),
+        rgba(8, 8, 8, 0.88)
+    ) !important;
+    border-bottom-color: var(--ak-red-line) !important;
+}
+
+/* Mantém a sidebar escura e legível sobre o wallpaper */
+.sidebar {
+    background-color: rgba(8, 8, 8, 0.78) !important;
+    border-right-color: var(--ak-red-line) !important;
+}
+
+/* =====================================================================
+   16. CARD DEPTH — ELEVAÇÃO DISCRETA AO PASSAR O RATO
+   ===================================================================== */
+
+.game-card,
+.library-game-card__wrapper,
+.settings-download-sources__item,
+.download-group__simple-card,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box {
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease !important;
+}
+
+.game-card:hover,
+.library-game-card__wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.28),
+        0 0 8px var(--ak-red-glow) !important;
+}
+
+.settings-download-sources__item:hover,
+.download-group__simple-card:hover {
+    transform: translateY(-1px);
+}
+
+/* Os cartões mantêm os cantos limpos mesmo quando recebem brilho */
+.game-card,
+.library-game-card__wrapper,
+.settings-download-sources__item,
+.download-group__simple-card {
+    overflow: hidden;
+}
+
+/* =====================================================================
+   17. BUTTON POLISH — VERMELHO CONTROLADO, SEM FLASHES
+   ===================================================================== */
+
+.button,
+.button--primary,
+.button--outline,
+.button--dark {
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease !important;
+}
+
+.button:hover,
+.button--outline:hover,
+.button--dark:hover {
+    border-color: rgba(224, 0, 40, 0.72) !important;
+    box-shadow: 0 2px 9px rgba(176, 0, 32, 0.15) !important;
+    transform: translateY(-1px);
+}
+
+.button--primary {
+    box-shadow: 0 2px 8px rgba(176, 0, 32, 0.16);
+}
+
+.button--primary:hover {
+    box-shadow: 0 3px 12px rgba(224, 0, 40, 0.24) !important;
+    transform: translateY(-1px);
+}
+
+.button:active,
+.button--primary:active,
+.button--outline:active,
+.button--dark:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Não acrescentar contorno nem brilho ao menu de três pontos das transferências */
+.download-group__simple-card button:last-child,
+.download-group__simple-card button:last-of-type,
+.download-group__simple-card button:last-child:hover,
+.download-group__simple-card button:last-of-type:hover,
+.download-group__simple-card button:last-child:focus,
+.download-group__simple-card button:last-of-type:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+/* =====================================================================
+   18. INPUTS — FOCO VERMELHO SUAVE
+   ===================================================================== */
+
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary,
+input,
+textarea,
+select {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease !important;
+}
+
+.header__search:focus,
+.text-field-container__text-field--dark:focus,
+.text-field-container__text-field--primary:focus,
+input:focus,
+textarea:focus,
+select:focus,
+.text-field-container:focus-within {
+    border-color: rgba(224, 0, 40, 0.88) !important;
+    box-shadow: 0 0 0 2px rgba(176, 0, 32, 0.13),
+                0 0 10px rgba(224, 0, 40, 0.10) !important;
+    outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(242, 238, 238, 0.48) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--ak-bright) !important;
+}
+
+/* =====================================================================
+   19. HEADINGS — PEQUENO ACENTO BLOOD MOON
+   ===================================================================== */
+
+.container__content h1,
+.container__content h2 {
+    position: relative;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
+}
+
+.container__content h1::after,
+.container__content h2::after {
+    content: "";
+    display: block;
+    width: 76px;
+    max-width: 35%;
+    height: 2px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--ak-bright),
+        rgba(176, 0, 32, 0.34),
+        transparent
+    );
+}
+
+/* =====================================================================
+   20. MENUS, POPOVERS AND CONTEXT PANELS
+   ===================================================================== */
+
+.dropdown-menu,
+.context-menu,
+[role="menu"] {
+    background: rgba(12, 8, 10, 0.96) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(176, 0, 32, 0.72) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42),
+                0 0 9px rgba(176, 0, 32, 0.10) !important;
+}
+
+.dropdown-menu button:hover,
+.context-menu button:hover,
+[role="menu"] [role="menuitem"]:hover {
+    background: rgba(176, 0, 32, 0.22) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* =====================================================================
+   21. STATUS LABELS / BADGES
+   ===================================================================== */
+
+[class*="badge"],
+[class*="tag"],
+[class*="chip"] {
+    border-radius: 999px;
+}
+
+/* Só aplica o acabamento a pequenos indicadores, sem alterar cartões */
+[class*="badge"],
+[class*="status"] {
+    border-color: rgba(176, 0, 32, 0.42);
+}
+
+/* =====================================================================
+   22. PROGRESS BARS — BARRA VERMELHA SOBRE FUNDO ESCURO
+   ===================================================================== */
+
+progress,
+[role="progressbar"],
+[class*="progress-bar"] {
+    accent-color: var(--ak-bright) !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+    background: rgba(8, 8, 8, 0.82);
+    border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #850019, #e00028);
+    border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #850019, #e00028);
+    border-radius: 999px;
+}
+
+/* Barras personalizadas que usam um elemento interno para o preenchimento */
+[class*="progress-bar"] > div,
+[role="progressbar"] > div {
+    background: linear-gradient(90deg, #850019, #e00028) !important;
+    border-radius: 999px !important;
+}
+
+/* =====================================================================
+   23. AVATARS — CONTORNO FINO, SEM BRILHO FORTE
+   ===================================================================== */
+
+img[class*="avatar"],
+[class*="avatar"] img,
+.profile-avatar {
+    border: 1px solid rgba(176, 0, 32, 0.48);
+    border-radius: 50%;
+}
+
+/* =====================================================================
+   24. NOTIFICATIONS AND TOASTS
+   ===================================================================== */
+
+.toast {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34),
+                0 0 8px rgba(176, 0, 32, 0.12) !important;
+}
+
+/* =====================================================================
+   25. SELECTION AND ACCESSIBILITY
+   ===================================================================== */
+
+::selection {
+    color: #ffffff;
+    background: rgba(176, 0, 32, 0.72);
+}
+
+:focus-visible {
+    outline: 2px solid rgba(224, 0, 40, 0.78) !important;
+    outline-offset: 2px;
+}
+
+/* A opção ativa nas definições continua com letras e ícones brancos */
+.settings__sidebar-button--active,
+.settings__sidebar-button--active * {
+    color: #f2eeee !important;
+}
+
+.settings__sidebar-button--active {
+    box-shadow: inset 3px 0 0 var(--ak-bright),
+                0 0 8px rgba(176, 0, 32, 0.10) !important;
+}
+
+/* O texto e o botão interno da sidebar continuam sem um segundo destaque */
+.sidebar .sidebar__menu-item-button,
+.sidebar .sidebar__menu-item-button:hover,
+.sidebar .sidebar__menu-item-button:focus,
+.sidebar .sidebar__menu-item-button:active,
+.sidebar .sidebar__menu-item-button-label,
+.sidebar .sidebar__menu-item-button-label:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* =====================================================================
+   26. RESPONSIVE AND REDUCED MOTION
+   ===================================================================== */
+
+@media (max-width: 700px) {
+    .container__content h1 {
+        font-size: 23px !important;
+    }
+
+    .container__content h2 {
+        font-size: 20px !important;
+    }
+
+    .game-card:hover,
+    .library-game-card__wrapper:hover,
+    .settings-download-sources__item:hover,
+    .download-group__simple-card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .game-card:hover,
+    .library-game-card__wrapper:hover,
+    .settings-download-sources__item:hover,
+    .download-group__simple-card:hover,
+    .button:hover,
+    .button--primary:hover,
+    .button--outline:hover,
+    .button--dark:hover {
+        transform: none !important;
+    }
+}
+
+
+
+/* =====================================================================
+   27. PERFIL — FOTOGRAFIA PRINCIPAL QUADRADA
+   Mantém os avatares pequenos da aplicação redondos.
+   Apenas a fotografia grande dentro do perfil fica quadrada.
+   ===================================================================== */
+
+.profile-hero__avatar-button {
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+.profile-hero__avatar-button .profile-avatar,
+.profile-hero__avatar-button .profile-avatar__image,
+.profile-hero__avatar-button img[class*="avatar"],
+.profile-hero__avatar-button [class*="avatar"] img {
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+/* =====================================================================
+
+/* Right-hand emblem. This is a separate slot; it never replaces
+   the original achievement icon or the points chip. */
+.achievement-notification__content::after {
+    content: "" !important;
+    display: block !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    margin-left: 2px !important;
+    background-image: url("https://i.postimg.cc/4xqkGk3M/ba831e3c2dde911adb91e258941f20de.jpg") !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+/* DEFAULT / NORMAL — Sharingan emblem + red separator. */
+.achievement-notification:not(.achievement-notification--rare):not(.achievement-notification--platinum):not(.achievement-notification--hidden):not(.achievement-notification--screenshot) .achievement-notification__text-container {
+    border-left-color: #e00028 !important;
+}
+
+.achievement-notification:not(.achievement-notification--rare):not(.achievement-notification--platinum):not(.achievement-notification--hidden):not(.achievement-notification--screenshot) .achievement-notification__content::after {
+    background-image: url("https://i.postimg.cc/4xqkGk3M/ba831e3c2dde911adb91e258941f20de.jpg") !important;
+}
+
+/* GOLD / RARE — Akatsuki cloud emblem + yellow separator. */
+.achievement-notification--rare .achievement-notification__text-container {
+    border-left-color: #e8ad15 !important;
+}
+
+.achievement-notification--rare .achievement-notification__content::after {
+    background-image: url("https://i.postimg.cc/bwWcPcvF/10b5d08b263022144daae90cd8c76a3c.jpg") !important;
+}
+
+/* PLATINUM — Itachi emblem + green/turquoise separator. */
+.achievement-notification--platinum .achievement-notification__text-container {
+    border-left-color: #0cf1ca !important;
+}
+
+.achievement-notification--platinum .achievement-notification__content::after {
+    background-image: url("https://i.postimg.cc/132hShzW/b9dcd62241c0ed183ed879db2a0cb8fd.jpg") !important;
+}
+
+/* HIDDEN / SECRET — Uchiha emblem + purple separator.
+   Hydra v4.4.3 adds this class when achievement.isHidden is true. */
+.achievement-notification--hidden .achievement-notification__text-container {
+    border-left-color: #a56bda !important;
+}
+
+.achievement-notification--hidden .achievement-notification__content::after {
+    background-image: url("https://i.postimg.cc/HkRDmDLv/9bfffcfcce9cd4450b3b0a66510943f8.jpg") !important;
+}
+
+/* Screenshot notifications are not achievement-rarity cards. */
+.achievement-notification--screenshot .achievement-notification__content::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Keep the original Hydra hidden-achievement eye beside the title. */
+.achievement-notification__hidden-icon {
+    display: inline !important;
+}
+
+
+/* Use the notification content as the positioning reference. */
+.achievement-notification__content {
+    position: relative !important;
+}
+
+/* The old text-container border is replaced by this full-height bar. */
+.achievement-notification__text-container {
+    border-left: none !important;
+}
+
+.achievement-notification__content::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 68px !important;
+    top: -9px !important;
+    bottom: -9px !important;
+    width: 2px !important;
+    min-width: 2px !important;
+    background: #e00028 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 5px currentColor !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+}
+
+/* NORMAL — red divider. */
+.achievement-notification:not(.achievement-notification--rare):not(.achievement-notification--platinum):not(.achievement-notification--hidden):not(.achievement-notification--screenshot) .achievement-notification__content::before {
+    background: #e00028 !important;
+    color: #e00028 !important;
+}
+
+/* GOLD / RARE — gold divider. */
+.achievement-notification--rare .achievement-notification__content::before {
+    background: #e0ad27 !important;
+    color: #e0ad27 !important;
+}
+
+/* PLATINUM — green/turquoise divider. */
+.achievement-notification--platinum .achievement-notification__content::before {
+    background: #36d6a5 !important;
+    color: #36d6a5 !important;
+}
+
+/* HIDDEN / SECRET — purple divider. */
+.achievement-notification--hidden .achievement-notification__content::before {
+    background: #a56bda !important;
+    color: #a56bda !important;
+}
+
+/* Do not add a divider to screenshot notifications. */
+.achievement-notification--screenshot .achievement-notification__content::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Move the divider to the start of the text column, leaving
+   a clear gap after the original achievement icon. */
+.achievement-notification__content::before {
+    left: 72px !important;
+}
+
+/* Add breathing room between the divider and the title/description. */
+.achievement-notification__text-container {
+    padding-left: 18px !important;
+}
+
+/* NORMAL — moldura vermelha no icone original da conquista. */
+.achievement-notification:not(.achievement-notification--rare):not(.achievement-notification--platinum):not(.achievement-notification--hidden):not(.achievement-notification--screenshot) .achievement-notification__icon {
+    box-sizing: border-box !important;
+    border: 1px solid #e00028 !important;
+    border-radius: 2px !important;
+    box-shadow: 0 0 5px rgba(224, 0, 40, 0.28) !important;
+}
+
+/* OCULTA / SECRETA — moldura roxa no icone original. */
+.achievement-notification--hidden .achievement-notification__icon {
+    box-sizing: border-box !important;
+    border: 1px solid #a56bda !important;
+    border-radius: 2px !important;
+    box-shadow: 0 0 5px rgba(165, 107, 218, 0.30) !important;
+}
+
+/* NORMAL — moldura exterior vermelha. */
+.achievement-notification:not(.achievement-notification--rare):not(.achievement-notification--platinum):not(.achievement-notification--hidden):not(.achievement-notification--screenshot) .achievement-notification__outer-container {
+    box-sizing: border-box !important;
+    border: 1px solid #e00028 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px rgba(224, 0, 40, 0.18) inset,
+                0 0 7px rgba(224, 0, 40, 0.22) !important;
+}
+
+/* GOLD / RARE — moldura exterior dourada. */
+.achievement-notification.achievement-notification--rare .achievement-notification__outer-container {
+    box-sizing: border-box !important;
+    border: 1px solid #e0ad27 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px rgba(224, 173, 39, 0.18) inset,
+                0 0 7px rgba(224, 173, 39, 0.22) !important;
+}
+
+/* PLATINA — moldura exterior verde/turquesa. */
+.achievement-notification.achievement-notification--platinum .achievement-notification__outer-container {
+    box-sizing: border-box !important;
+    border: 1px solid #36d6a5 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px rgba(54, 214, 165, 0.18) inset,
+                0 0 7px rgba(54, 214, 165, 0.22) !important;
+}
+
+/* OCULTA / SECRETA — moldura exterior roxa. */
+.achievement-notification.achievement-notification--hidden .achievement-notification__outer-container {
+    box-sizing: border-box !important;
+    border: 1px solid #a56bda !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px rgba(165, 107, 218, 0.18) inset,
+                0 0 7px rgba(165, 107, 218, 0.22) !important;
+}
+
+/* Capturas de ecran nao recebem moldura de raridade. */
+.achievement-notification--screenshot .achievement-notification__outer-container {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* =====================================================================
+   END — AKATSUKI BLOOD MOON: ENHANCED EDITION
+   ===================================================================== */
