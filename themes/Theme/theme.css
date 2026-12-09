@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=New+Rocker&display=swap');
+
+/* === TEMA DARKART: ESPINAS MONOCROMÁTICAS === */
+
+/* Fondo con la imagen + velo oscuro al 78% para que el texto siempre sea legible */
+body {
+  background-color: #000000 !important;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.40), rgba(0, 0, 0, 0.50)),
+    url("https://files.catbox.moe/wowh7u.jpeg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  color: #f4f4f5 !important;
+}
+
+/* Barra lateral, cabecera y panel inferior con cristal oscuro */
+.sidebar,
+.header,
+.bottom-panel {
+  background-color: rgba(5, 5, 5, 0.82) !important;
+  backdrop-filter: blur(8px) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Contenedor principal transparente para dejar ver las espinas */
+.container__content,
+main {
+  background: transparent !important;
+}
+
+/* Tarjetas de juegos, ajustes y bloques */
+.game-card,
+.settings__content,
+.catalogue__filters-container,
+.profile-hero__content-box {
+  background-color: rgba(10, 10, 10, 0.78) !important;
+  backdrop-filter: blur(6px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Brillo blanco sutil al pasar el cursor por encima */
+.game-card:hover {
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Botones principales en alto contraste blanco y negro */
+.button--primary {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  border: 1px solid #ffffff !important;
+}
+
+.button--primary:hover {
+  background-color: #d4d4d8 !important;
+}
+
+.button--outline {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.button--outline:hover {
+  border-color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Campos de búsqueda y texto */
+input,
+.text-field-container__text-field {
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* Barra de desplazamiento (Scrollbar) minimalista */
+::-webkit-scrollbar {
+  width: 6px !important;
+}
+::-webkit-scrollbar-track {
+  background: #000000 !important;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-radius: 3px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* === TIPOGRAFÍA PERSONALIZADA === */
+body, button, input, select, textarea, h1, h2, h3, h4, p, span, a, * {
+  font-family: 'New Rocker', sans-serif !important;
+}
+
+/* === TAMAÑO DE TIPOGRAFÍA === */
+body, p, button, input, a {
+  font-size: 20px !important;
+  letter-spacing: 0.5px !important;
+}
+
+h1, h2, h3 {
+  letter-spacing: 1px !important;
+}
