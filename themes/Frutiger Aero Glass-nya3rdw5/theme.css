@@ -433,7 +433,6 @@ body {
   border-radius: 12px !important;
   border: 1px solid rgba(255,255,255,.45) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,45,110,.35);
-  transition: transform .22s cubic-bezier(.2,.9,.3,1.3), box-shadow .22s ease, border-color .22s ease !important;
 }
 .game-item:hover,
 .vertical-cover-card:hover,
@@ -441,7 +440,6 @@ body {
 .catalogue-card:hover,
 .screenshot-card:hover {
   border-color: #fff !important;
-  transform: translateY(-3px);
   box-shadow: 0 0 22px rgba(100,225,255,.85), inset 0 1px 0 #fff, 0 12px 26px rgba(0,45,110,.40);
 }
 
@@ -490,7 +488,8 @@ body {
 }
 
 .button--danger {
-  background: linear-gradient(180deg, #ffc2b4 0%, #f86a48 48%, #d8381a 50%, #f5683f 100%) !important;
+  background-color: #b5321a !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.10) 48%, rgba(0,0,0,.06) 50%, rgba(255,255,255,.06) 100%) !important;
   border: 1px solid #ffe0d8 !important;
   color: #fff !important;
   text-shadow: 0 1px 1px rgba(90,10,0,.55);
@@ -553,7 +552,7 @@ a { color: #c8f4ff; }
   background: linear-gradient(90deg, #f6fdff 0%, #a8e6ff 48%, #4fc2f6 52%, #a8e6ff 100%) !important;
 }
 
-::selection { background: rgba(60, 200, 255, .6); color: #fff; }
+::selection { background-color: #0a5fb4; color: #fff; }
 
 /* ---------- Lisibilité des champs ---------- */
 input, textarea { color: #ffffff !important; }
@@ -598,9 +597,8 @@ textarea::placeholder {
 .game-details__cloud-sync-button,
 .game-details__edit-custom-game-button {
   color: #fff !important;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.08) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.08) 100%),
-    rgba(255, 255, 255, .06) !important;
+  background-color: rgba(0, 0, 0, .38) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.06) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.06) 100%) !important;
   backdrop-filter: blur(10px) saturate(140%) !important;
   border: 1px solid rgba(255,255,255,.6) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 8px rgba(0,0,0,.3) !important;
@@ -609,12 +607,30 @@ textarea::placeholder {
 .hero-panel .button:hover:not(:disabled),
 .game-details__cloud-sync-button:hover,
 .game-details__edit-custom-game-button:hover {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.14) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.12) 100%),
-    rgba(255, 255, 255, .14) !important;
+  background-color: rgba(0, 0, 0, .28) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.36) 0%, rgba(255,255,255,.12) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.10) 100%) !important;
   box-shadow: inset 0 1px 0 #fff, 0 0 14px rgba(255,255,255,.45) !important;
 }
 .hero-panel * { text-shadow: 0 1px 2px rgba(0,0,0,.65); }
+
+/* ---------- Effets de mouvement (seulement si l'utilisateur les accepte) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .game-item,
+  .vertical-cover-card,
+  .library-game-card__wrapper,
+  .catalogue-card,
+  .screenshot-card,
+  .drive-card {
+    transition: transform .22s cubic-bezier(.2,.9,.3,1.3), box-shadow .22s ease, border-color .22s ease !important;
+  }
+  .game-item:hover,
+  .vertical-cover-card:hover,
+  .library-game-card__wrapper:hover,
+  .catalogue-card:hover,
+  .screenshot-card:hover {
+    transform: translateY(-3px);
+  }
+}
 
 /* ==========================================================
    NOTIFICATION DE SUCCÈS — "Bulle Aero" en verre liquide
@@ -882,13 +898,18 @@ textarea::placeholder {
   height: 26px !important;
   padding: 0 10px !important;
   border-radius: 999px !important;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 48%, rgba(255,255,255,0) 52%),
-    radial-gradient(120% 120% at 50% 120%, #8af7ff 0%, #2bb8f5 50%, #0a74d0 100%) !important;
+  background-color: #0a5fb4 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #2bb8f5 0%, #0a74d0 55%, #0a5fb4 100%) !important;
   border: 1.5px solid #fff !important;
   color: #fff !important;
   box-shadow: 0 0 0 1px rgba(0,80,170,.6), 0 0 12px rgba(100,220,255,.9), 0 3px 6px rgba(0,30,80,.4) !important;
-  animation: chip-stand-by .9s ease-in-out, aero-chip-in .5s cubic-bezier(.3,1.5,.5,1) 1.1s both !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .achievement-notification__chip {
+    animation: chip-stand-by .9s ease-in-out, aero-chip-in .5s cubic-bezier(.3,1.5,.5,1) 1.1s both !important;
+  }
 }
 .achievement-notification__chip__icon { color: #fff !important; filter: drop-shadow(0 1px 1px rgba(0,40,100,.6)); }
 .achievement-notification__chip__label {
@@ -897,14 +918,16 @@ textarea::placeholder {
   text-shadow: 0 1px 2px rgba(0,40,100,.8);
 }
 .achievement-notification--platinum .achievement-notification__chip {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 48%, rgba(255,255,255,0) 52%),
-    radial-gradient(120% 120% at 50% 120%, #ffd6fb 0%, #b98cf0 50%, #6a4fc8 100%) !important;
+  background-color: #5a3fb0 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #b98cf0 0%, #6a4fc8 55%, #5a3fb0 100%) !important;
 }
 .achievement-notification--rare .achievement-notification__chip {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 48%, rgba(255,255,255,0) 52%),
-    radial-gradient(120% 120% at 50% 120%, #d6ff8a 0%, #3fcf6a 50%, #0c8a4c 100%) !important;
+  background-color: #0b7040 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #3fcf6a 0%, #0c8a4c 55%, #0b7040 100%) !important;
 }
 
 /* fermeture : la capsule s'envole en se dissolvant */
@@ -934,9 +957,10 @@ textarea::placeholder {
     linear-gradient(180deg, #1a7fe0 0%, #35aef2 35%, #6fd6f8 58%, #7fe08a 80%, #3fae2a 100%) !important;
 }
 .achievement-notification--hidden .achievement-notification__chip {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 48%, rgba(255,255,255,0) 52%),
-    radial-gradient(120% 120% at 50% 120%, #b8ff7a 0%, #2fc4a8 50%, #0a74d0 100%) !important;
+  background-color: #0a5fb4 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #2fc4a8 0%, #0a74d0 55%, #0a5fb4 100%) !important;
 }
 .achievement-notification--hidden .achievement-notification__hidden-icon { opacity: .9 !important; }
 .achievement-notification--hidden .achievement-notification__dark-overlay {
