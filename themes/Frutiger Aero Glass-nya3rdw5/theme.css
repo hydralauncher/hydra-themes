@@ -261,11 +261,11 @@ body {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 32% 30%, #fff 0 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px) 12% 78% / 60px 60px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px) 31% 46% / 40px 40px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0 3px, rgba(255,255,255,.35) 4px, rgba(170,235,255,.08) 36px, rgba(235,253,255,.45) 41px, transparent 44px) 86% 62% / 90px 90px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 10px, rgba(235,253,255,.45) 13px, transparent 15px) 66% 24% / 32px 32px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 24px, rgba(235,253,255,.45) 28px, transparent 30px) 52% 88% / 64px 64px no-repeat;
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px) 12% 78% / 60px 60px no-repeat,
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px) 31% 46% / 40px 40px no-repeat,
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 3px, rgba(255,255,255,.35) 4px, rgba(170,235,255,.08) 36px, rgba(235,253,255,.45) 41px, transparent 44px) 86% 62% / 90px 90px no-repeat,
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 10px, rgba(235,253,255,.45) 13px, transparent 15px) 66% 24% / 32px 32px no-repeat,
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 24px, rgba(235,253,255,.45) 28px, transparent 30px) 52% 88% / 64px 64px no-repeat;
   animation: aero-rise 22s ease-in-out infinite alternate;
 }
 @keyframes aero-rise {
@@ -708,16 +708,16 @@ textarea::placeholder {
 
 /* ---------- La capsule ---------- */
 .achievement-notification__outer-container {
-  width: 360px !important;
+  width: 360px;
   border: 1.5px solid var(--ach-rim) !important;
-  border-radius: 26px !important;
+  border-radius: 26px;
   overflow: hidden !important;
   animation:
     aero-bubble-in .5s cubic-bezier(.3,1.4,.5,1),
     aero-bubble-hold .4s ease-in-out .5s,
     aero-stretch .55s cubic-bezier(.3,1.2,.4,1) .9s,
     aero-glow-pulse 2.4s ease-in-out 1.5s infinite;
-  box-shadow: var(--ach-glow-a) !important;
+  box-shadow: var(--ach-glow-a);
 }
 
 .achievement-notification__container {
@@ -779,11 +779,11 @@ textarea::placeholder {
   pointer-events: none;
   z-index: 4;
   background:
-    radial-gradient(circle at 35% 35%, #fff 0 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 7px, rgba(255,255,255,.55) 8.5px, transparent 9.5px),
-    radial-gradient(circle at 35% 35%, #fff 0 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 4px, rgba(255,255,255,.55) 5.5px, transparent 6.5px),
-    radial-gradient(circle at 35% 35%, #fff 0 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 9px, rgba(255,255,255,.55) 10.5px, transparent 11.5px),
-    radial-gradient(circle at 35% 35%, #fff 0 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 3px, rgba(255,255,255,.55) 4.5px, transparent 5.5px),
-    radial-gradient(circle at 35% 35%, #fff 0 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 5px, rgba(255,255,255,.55) 6.5px, transparent 7.5px);
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 7px, rgba(255,255,255,.55) 8.5px, transparent 9.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 4px, rgba(255,255,255,.55) 5.5px, transparent 6.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 9px, rgba(255,255,255,.55) 10.5px, transparent 11.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 3px, rgba(255,255,255,.55) 4.5px, transparent 5.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 5px, rgba(255,255,255,.55) 6.5px, transparent 7.5px);
   background-size: 20px 20px, 13px 13px, 24px 24px, 11px 11px, 15px 15px;
   background-repeat: no-repeat;
   animation: aero-bubbles-rise 4.5s linear 1.2s infinite;
@@ -942,4 +942,17 @@ textarea::placeholder {
 .achievement-notification--hidden .achievement-notification__description {
   color: #ffffff !important;
   text-shadow: 0 1px 2px rgba(0, 60, 20, .9), 0 0 6px rgba(0, 80, 40, .7);
+}
+
+/* ---------- Accessibilité : réduire les animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+  #root::before,
+  .achievement-notification__container::after,
+  .achievement-notification__outer-container::after { animation: none !important; }
 }
