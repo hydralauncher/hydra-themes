@@ -69,7 +69,6 @@
 .achievements__set-header:hover,
 .achievements__item,
 .achievements__item-check,
-.achievement-select__trigger,
 .achievement-select__content,
 .theme-editor__header,
 .theme-editor__footer,
@@ -160,7 +159,7 @@
 .friends-window,
 .friends-window__section-header,
 .chat-window,
-.chat-window__sidebar-search.chat-window__emoji-search,
+.chat-window__sidebar-search,
 .setup-modal__alert--neutral,
 .console-card__hint-box,
 .setup-modal__download-card:hover,
@@ -251,7 +250,7 @@ body {
   background: #2a9be8 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201080%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230753b8%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%231890ec%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%235cc8ff%22%2F%3E%3Cstop%20offset%3D%22.80%22%20stop-color%3D%22%23bdefff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9fbff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22sun%22%20cx%3D%221500%22%20cy%3D%22120%22%20r%3D%22700%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%22.08%22%20stop-color%3D%22%23fffbe0%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22ray%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ribbon%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23e6fbff%22%20stop-opacity%3D%22.55%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%238ff0ff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ribbon2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b8ff7a%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d4ff9e%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237ff0ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b6f25a%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%236fd22e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f8a1a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d4ff7c%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%2386e03a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f9e1c%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gloss%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22bub%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.75%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%22.12%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%22.08%22%2F%3E%3Cstop%20offset%3D%22.92%22%20stop-color%3D%22%23e8fdff%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22cloud%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2218%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22soft2%22%3E%3CfeGaussianBlur%20stdDeviation%3D%226%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23sun%29%22%2F%3E%3C!--%20rayons%20de%20soleil%20--%3E%3Cg%20transform%3D%22translate%281500%20120%29%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23soft2%29%22%3E%3Cpolygon%20points%3D%220%2C0%20-1500%2C520%20-1500%2C640%22%20fill%3D%22url%28%23ray%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-1300%2C900%20-1180%2C980%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-900%2C1100%20-780%2C1120%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-420%2C1100%20-330%2C1100%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20200%2C1100%20280%2C1100%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3C%2Fg%3E%3C!--%20nuages%20doux%20--%3E%3Cg%20filter%3D%22url%28%23soft%29%22%3E%3Cellipse%20cx%3D%22320%22%20cy%3D%22200%22%20rx%3D%22300%22%20ry%3D%2270%22%20fill%3D%22url%28%23cloud%29%22%2F%3E%3Cellipse%20cx%3D%22480%22%20cy%3D%22170%22%20rx%3D%22200%22%20ry%3D%2260%22%20fill%3D%22url%28%23cloud%29%22%2F%3E%3Cellipse%20cx%3D%22980%22%20cy%3D%22120%22%20rx%3D%22260%22%20ry%3D%2255%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.7%22%2F%3E%3Cellipse%20cx%3D%221700%22%20cy%3D%22420%22%20rx%3D%22320%22%20ry%3D%2270%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22560%22%20rx%3D%22380%22%20ry%3D%2280%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C!--%20rubans%20lumineux%20--%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-100%20700%20C%20400%20520%2C%20900%20820%2C%201400%20560%20S%202000%20420%2C%202100%20470%22%20stroke%3D%22url%28%23ribbon%29%22%20stroke-width%3D%2290%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23soft2%29%22%2F%3E%3Cpath%20d%3D%22M-100%20740%20C%20450%20580%2C%20900%20860%2C%201420%20610%20S%202000%20480%2C%202100%20520%22%20stroke%3D%22url%28%23ribbon%29%22%20stroke-width%3D%2210%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M-100%20650%20C%20500%20470%2C%201000%20760%2C%201450%20520%20S%201950%20380%2C%202100%20420%22%20stroke%3D%22url%28%23ribbon2%29%22%20stroke-width%3D%2240%22%20opacity%3D%22.6%22%20filter%3D%22url%28%23soft2%29%22%2F%3E%3Cpath%20d%3D%22M-100%20800%20C%20400%20640%2C%201000%20900%2C%201500%20680%20S%202000%20560%2C%202100%20600%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C!--%20collines%20--%3E%3Cpath%20d%3D%22M0%20900%20C%20300%20820%2C%20600%20860%2C%20900%20930%20S%201500%201000%2C%201920%20880%20L1920%201080%20L0%201080%20Z%22%20fill%3D%22url%28%23hill2%29%22%2F%3E%3Cpath%20d%3D%22M0%20960%20C%20400%20880%2C%20800%20900%2C%201150%20980%20S%201700%201040%2C%201920%20960%20L1920%201080%20L0%201080%20Z%22%20fill%3D%22url%28%23hill1%29%22%2F%3E%3Cpath%20d%3D%22M0%20905%20C%20300%20828%2C%20600%20866%2C%20900%20935%20S%201500%201004%2C%201920%20886%20L1920%20920%20C%201500%201030%2C%201100%20960%2C%20900%20960%20S%20300%20860%2C%200%20940%20Z%22%20fill%3D%22url%28%23gloss%29%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M0%20965%20C%20400%20886%2C%20800%20906%2C%201150%20986%20S%201700%201046%2C%201920%20966%20L1920%20990%20C%201700%201060%2C%201100%201010%2C%20900%20960%20S%20300%20920%2C%200%20990%20Z%22%20fill%3D%22url%28%23gloss%29%22%20opacity%3D%22.4%22%2F%3E%3C!--%20bulles%20--%3E%3Cg%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22760%22%20r%3D%2246%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22660%22%20r%3D%2222%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22820%22%20r%3D%2214%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221720%22%20cy%3D%22700%22%20r%3D%2260%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221600%22%20cy%3D%22820%22%20r%3D%2226%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221840%22%20cy%3D%22560%22%20r%3D%2218%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221120%22%20cy%3D%22300%22%20r%3D%2230%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22420%22%20r%3D%2216%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22300%22%20r%3D%2210%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%221380%22%20cy%3D%22420%22%20r%3D%2212%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C!--%20%C3%A9tincelles%20--%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%221500%22%20cy%3D%22120%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22260%22%20r%3D%222.5%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221650%22%20cy%3D%22300%22%20r%3D%222%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22640%22%20r%3D%222.5%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22700%22%20r%3D%222%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / cover no-repeat fixed !important;
 }
 
-#root { background: transparent !important; position: relative; }
+#root { background: transparent !important; position: relative; z-index: 0; isolation: isolate; }
 
 /* bulles animées par-dessus le fond */
 #root::before {
@@ -259,7 +258,7 @@ body {
   position: fixed;
   inset: -60px;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background-image:
     radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px),
     radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px),
@@ -276,7 +275,6 @@ body {
   50%  { transform: translate(14px, -30px); }
   100% { transform: translate(-12px, -60px); }
 }
-#root > * { position: relative; z-index: 1; }
 
 /* ---------- Barre de titre style Windows 7 ---------- */
 .title-bar,
@@ -693,7 +691,7 @@ textarea::placeholder {
   --ach-grass: rgba(150, 240, 80, .75);
   --ach-ink: #ffffff;
   --ach-sub: #e8f9ff;
-  --ach-label: "SUCCÈS DÉBLOQUÉ !";
+  --ach-label: "ACHIEVEMENT UNLOCKED!";
   --ach-label-color: #fff3a8;
   --ach-rim: rgba(255,255,255,.95);
   --ach-glow-a: 0 0 0 1px rgba(0,80,170,.55), 0 0 18px rgba(90,210,255,.55), 0 10px 26px rgba(0,30,80,.45);
@@ -706,7 +704,7 @@ textarea::placeholder {
   --ach-deep: #0c8a4c;
   --ach-low: #22c7b0;
   --ach-grass: rgba(255, 245, 130, .6);
-  --ach-label: "SUCCÈS RARE !";
+  --ach-label: "RARE ACHIEVEMENT!";
   --ach-label-color: #fffbd0;
   --ach-glow-a: 0 0 0 1px rgba(10,110,60,.6), 0 0 18px rgba(140,255,160,.6), 0 10px 26px rgba(0,40,20,.45);
   --ach-glow-b: 0 0 0 1px rgba(10,110,60,.6), 0 0 32px rgba(190,255,170,.95), 0 10px 26px rgba(0,40,20,.45);
@@ -719,7 +717,7 @@ textarea::placeholder {
   --ach-grass: rgba(255, 190, 245, .6);
   --ach-ink: #123a63;
   --ach-sub: #2d5480;
-  --ach-label: "✦ PLATINE ✦";
+  --ach-label: "✦ PLATINUM ✦";
   --ach-label-color: #7a4fb8;
   --ach-glow-a: 0 0 0 1px rgba(120,140,175,.7), 0 0 20px rgba(255,255,255,.8), 0 10px 26px rgba(0,30,80,.4);
   --ach-glow-b: 0 0 0 1px rgba(120,140,175,.7), 0 0 34px rgba(255,230,255,1), 0 10px 26px rgba(0,30,80,.4);
@@ -941,7 +939,7 @@ textarea::placeholder {
 
 /* ---- Succès CACHÉ : dégradé ciel -> herbe, comme le fond d'écran ---- */
 .achievement-notification--hidden {
-  --ach-label: "✧ SUCCÈS SECRET ✧";
+  --ach-label: "✧ SECRET ACHIEVEMENT ✧";
   --ach-label-color: #f4ffd8;
   --ach-glow-a: 0 0 0 1px rgba(10,90,140,.6), 0 0 18px rgba(120,240,200,.6), 0 10px 26px rgba(0,40,60,.45);
   --ach-glow-b: 0 0 0 1px rgba(10,90,140,.6), 0 0 32px rgba(170,255,190,.95), 0 10px 26px rgba(0,40,60,.45);
