@@ -260,12 +260,15 @@ body {
   inset: -60px;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px) 12% 78% / 60px 60px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px) 31% 46% / 40px 40px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0, #fff 3px, rgba(255,255,255,.35) 4px, rgba(170,235,255,.08) 36px, rgba(235,253,255,.45) 41px, transparent 44px) 86% 62% / 90px 90px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 10px, rgba(235,253,255,.45) 13px, transparent 15px) 66% 24% / 32px 32px no-repeat,
-    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 24px, rgba(235,253,255,.45) 28px, transparent 30px) 52% 88% / 64px 64px no-repeat;
+  background-image:
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 3px, rgba(255,255,255,.35) 4px, rgba(170,235,255,.08) 36px, rgba(235,253,255,.45) 41px, transparent 44px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 10px, rgba(235,253,255,.45) 13px, transparent 15px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 24px, rgba(235,253,255,.45) 28px, transparent 30px);
+  background-position: 12% 78%, 31% 46%, 86% 62%, 66% 24%, 52% 88%;
+  background-size: 60px 60px, 40px 40px, 90px 90px, 32px 32px, 64px 64px;
+  background-repeat: no-repeat;
   animation: aero-rise 22s ease-in-out infinite alternate;
 }
 @keyframes aero-rise {
