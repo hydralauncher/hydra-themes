@@ -1,4 +1,4 @@
-/* ---------- Conversion automatique des fonds sombres en verre ---------- */
+/* ---------- Automatic dark background to glass conversion ---------- */
 .button--dark,
 .library-category-filter__container,
 .search-dropdown,
@@ -201,15 +201,15 @@
 }
 
 /* ==========================================================
-   FRUTIGER AERO  v2  —  thème Hydra Launcher
-   Ciel, rubans de lumière, collines glossy, verre liquide
+   FRUTIGER AERO GLASS  —  Hydra Launcher theme
+   Sky, light ribbons, glossy hills, liquid glass
    ========================================================== */
 
 :root {
   --aero-font: "Segoe UI", "Frutiger", "Myriad Pro", "Noto Sans", sans-serif;
   --aero-text-shadow: 0 1px 2px rgba(0, 30, 80, .85), 0 0 8px rgba(0, 60, 140, .45);
 
-  /* verre liquide */
+  /* liquid glass */
   --lg-tint: rgba(40, 140, 225, .26);
   --lg-tint-deep: rgba(10, 72, 150, .58);
   --lg-blur: blur(24px) saturate(190%) brightness(1.06);
@@ -227,12 +227,12 @@
     0 10px 34px rgba(0, 45, 110, .38),
     0 0 0 1px rgba(0, 70, 150, .25);
 
-  /* bouton orbe */
+  /* orb button */
   --orb:
     linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 48%, rgba(255,255,255,0) 50%),
     radial-gradient(120% 90% at 50% 120%, #7ff6ff 0%, #22b6f5 45%, #0b74d0 100%);
 
-  /* variables natives de Hydra */
+  /* Hydra native variables */
   --background: rgba(14, 82, 160, .55);
   --surface: rgba(40, 140, 225, .35);
   --secondary: rgba(255, 255, 255, .14);
@@ -242,7 +242,7 @@
   --text-secondary: #d6efff;
 }
 
-/* ---------- Fond d'écran ---------- */
+/* ---------- Wallpaper ---------- */
 html, body, #root { font-family: var(--aero-font) !important; }
 
 body {
@@ -252,7 +252,7 @@ body {
 
 #root { background: transparent !important; position: relative; z-index: 0; isolation: isolate; }
 
-/* bulles animées par-dessus le fond */
+/* animated bubbles over the wallpaper */
 #root::before {
   content: "";
   position: fixed;
@@ -276,7 +276,7 @@ body {
   100% { transform: translate(-12px, -60px); }
 }
 
-/* ---------- Barre de titre style Windows 7 ---------- */
+/* ---------- Windows 7 style title bar ---------- */
 .title-bar,
 .window-title-bar,
 .friends-window__title-bar,
@@ -290,7 +290,7 @@ body {
   text-shadow: var(--aero-text-shadow);
 }
 
-/* ---------- Barre latérale ---------- */
+/* ---------- Sidebar ---------- */
 .sidebar {
   background:
     var(--lg-spec),
@@ -318,7 +318,7 @@ body {
   box-shadow: 0 0 16px rgba(80,215,255,.75), inset 0 1px 0 #fff, inset 0 -2px 6px rgba(0,60,140,.35) !important;
 }
 
-/* ---------- Contenu ---------- */
+/* ---------- Content ---------- */
 .container__content,
 .game-details__description-container,
 .achievements-content__achievements-list__section__container,
@@ -328,7 +328,7 @@ body {
   background: transparent !important;
 }
 
-/* ---------- Panneaux en verre liquide ---------- */
+/* ---------- Liquid glass panels ---------- */
 .settings__content,
 .modal,
 .cancel-confirm-modal,
@@ -378,7 +378,7 @@ body {
   backdrop-filter: blur(8px) saturate(150%) !important;
 }
 
-/* petits boutons ronds sombres -> verre */
+/* small dark round buttons -> glass */
 .game-details__cloud-sync-button,
 .game-details__edit-custom-game-button,
 .similar-games__control,
@@ -406,7 +406,7 @@ body {
   color: #fff !important;
 }
 
-/* ---------- Héros / cartes ---------- */
+/* ---------- Hero / cards ---------- */
 .hero,
 .game-details__hero {
   border: 1px solid rgba(255,255,255,.65) !important;
@@ -441,7 +441,7 @@ body {
   box-shadow: 0 0 22px rgba(100,225,255,.85), inset 0 1px 0 #fff, 0 12px 26px rgba(0,45,110,.40);
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 .button {
   font-family: var(--aero-font) !important;
   border-radius: 8px !important;
@@ -494,7 +494,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 8px rgba(120,20,0,.35) !important;
 }
 
-/* ---------- Champs ---------- */
+/* ---------- Fields ---------- */
 .text-field-container__text-field,
 .text-field-container__text-field--primary,
 .text-field-container__text-field--dark,
@@ -523,7 +523,7 @@ body {
   color: #0a6ad0 !important;
 }
 
-/* ---------- Texte ---------- */
+/* ---------- Text ---------- */
 h1, h2, h3, h4,
 .settings-section__title,
 .description-header,
@@ -534,7 +534,7 @@ h1, h2, h3, h4,
 p, span, label, li { text-shadow: 0 1px 2px rgba(0, 35, 90, .35); }
 a { color: #c8f4ff; }
 
-/* ---------- Barres de défilement ---------- */
+/* ---------- Scrollbars ---------- */
 ::-webkit-scrollbar { width: 14px; height: 14px; }
 ::-webkit-scrollbar-track {
   background: linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,.24)) !important;
@@ -552,7 +552,7 @@ a { color: #c8f4ff; }
 
 ::selection { background-color: #0a5fb4; color: #fff; }
 
-/* ---------- Lisibilité des champs ---------- */
+/* ---------- Field readability ---------- */
 input, textarea { color: #ffffff !important; }
 input::placeholder,
 textarea::placeholder {
@@ -560,19 +560,19 @@ textarea::placeholder {
   text-shadow: 0 1px 2px rgba(0, 35, 90, .6);
 }
 
-/* fondu de la description repliée : bleu au lieu de noir */
+/* collapsed description fade: blue instead of black */
 .game-details__description--collapsed::after,
 .epic-install-modal__extras-scroll::after {
   background: linear-gradient(transparent, rgba(60, 160, 235, .55)) !important;
 }
 
-/* contraste du texte sur le verre */
+/* text contrast on glass */
 .settings__sidebar *, .sidebar *, .settings__content * {
   text-shadow: 0 1px 2px rgba(0, 30, 80, .8), 0 0 8px rgba(0, 60, 140, .4);
 }
 .settings__sidebar { background: rgba(8, 60, 130, .30) !important; }
 
-/* ---------- Bandeau du jeu : verre clair transparent (pas de bleu) ---------- */
+/* ---------- Game hero panel: clear transparent glass (no blue) ---------- */
 .hero-panel,
 .hero-panel--stuck {
   background:
@@ -611,7 +611,7 @@ textarea::placeholder {
 }
 .hero-panel * { text-shadow: 0 1px 2px rgba(0,0,0,.65); }
 
-/* ---------- Effets de mouvement (seulement si l'utilisateur les accepte) ---------- */
+/* ---------- Motion effects (only when the user allows motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .game-item,
   .vertical-cover-card,
@@ -631,10 +631,10 @@ textarea::placeholder {
 }
 
 /* ==========================================================
-   NOTIFICATION DE SUCCÈS — "Bulle Aero" en verre liquide
-   1) une bulle ronde apparaît en rebondissant (trophée dedans)
-   2) elle s'étire en capsule de verre
-   3) un reflet balaie la capsule, des bulles montent
+   ACHIEVEMENT NOTIFICATION — liquid glass "Aero bubble"
+   1) a round bubble bounces in (trophy inside)
+   2) it stretches into a glass capsule
+   3) a light sweep crosses the capsule, bubbles rise
    ========================================================== */
 
 /* ---------- Animations ---------- */
@@ -682,7 +682,7 @@ textarea::placeholder {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ---------- Palette par variante ---------- */
+/* ---------- Palette per variant ---------- */
 .achievement-notification {
   --ach-top: #7fdcff;
   --ach-mid: #1f9ae8;
@@ -723,7 +723,7 @@ textarea::placeholder {
   --ach-glow-b: 0 0 0 1px rgba(120,140,175,.7), 0 0 34px rgba(255,230,255,1), 0 10px 26px rgba(0,30,80,.4);
 }
 
-/* ---------- La capsule ---------- */
+/* ---------- The capsule ---------- */
 .achievement-notification__outer-container {
   width: 360px;
   border: 1.5px solid var(--ach-rim) !important;
@@ -744,13 +744,13 @@ textarea::placeholder {
   padding: 10px 18px 10px 10px !important;
   overflow: hidden;
   background:
-    /* ruban de lumière Aero */
+    /* Aero light ribbon */
     radial-gradient(120% 40% at 70% 118%, rgba(255,255,255,.55), transparent 60%),
-    /* lueur d'herbe en bas à gauche */
+    /* grass glow, bottom left */
     radial-gradient(70% 70% at 6% 130%, var(--ach-grass), transparent 65%),
-    /* éclat de ciel en haut à droite */
+    /* sky glint, top right */
     radial-gradient(60% 90% at 104% -20%, rgba(255,255,255,.7), transparent 60%),
-    /* corps du verre */
+    /* glass body */
     linear-gradient(180deg, var(--ach-top) 0%, var(--ach-mid) 40%, var(--ach-deep) 62%, var(--ach-low) 100%) !important;
   box-shadow:
     inset 0 2px 1px rgba(255,255,255,.95),
@@ -761,7 +761,7 @@ textarea::placeholder {
     inset 0 0 30px rgba(0,40,110,.18);
 }
 
-/* reflet spéculaire bombé (moitié haute) */
+/* curved specular highlight (top half) */
 .achievement-notification__container::before {
   content: "";
   position: absolute;
@@ -773,7 +773,7 @@ textarea::placeholder {
   z-index: 0;
 }
 
-/* balayage de lumière */
+/* light sweep */
 .achievement-notification__container::after {
   content: "";
   position: absolute;
@@ -788,7 +788,7 @@ textarea::placeholder {
   animation: aero-sweep 3.2s ease-in-out 1.3s infinite;
 }
 
-/* bulles qui montent */
+/* rising bubbles */
 .achievement-notification__outer-container::after {
   content: "";
   position: absolute;
@@ -807,14 +807,14 @@ textarea::placeholder {
   opacity: .9;
 }
 
-/* ---------- Contenu ---------- */
+/* ---------- Content ---------- */
 .achievement-notification__content {
   position: relative;
   z-index: 2;
   gap: 14px !important;
 }
 
-/* icône dans un écrin de verre bombé */
+/* icon in a curved glass bezel */
 .achievement-notification__icon {
   width: 64px !important;
   height: 64px !important;
@@ -832,7 +832,7 @@ textarea::placeholder {
   object-fit: cover;
   animation: aero-icon-pop .5s cubic-bezier(.3,1.5,.5,1) .95s both;
 }
-/* reflet sur l'icône */
+/* icon reflection */
 .achievement-notification__content::before {
   content: "";
   position: absolute;
@@ -847,7 +847,7 @@ textarea::placeholder {
 
 .achievement-notification__text-container { gap: 2px !important; }
 
-/* étiquette personnalisée */
+/* custom label */
 .achievement-notification__text-container::before {
   content: var(--ach-label);
   font-size: 10.5px;
@@ -874,7 +874,7 @@ textarea::placeholder {
   text-shadow: 0 1px 0 rgba(255,255,255,.9);
 }
 
-/* ---------- Phase "bulle" : trophée brillant ---------- */
+/* ---------- "Bubble" phase: shiny trophy ---------- */
 .achievement-notification__dark-overlay {
   top: 10px !important; left: 10px !important;
   width: 64px !important; height: 64px !important;
@@ -891,7 +891,7 @@ textarea::placeholder {
   filter: hue-rotate(160deg) brightness(1.6) saturate(1.4);
 }
 
-/* ---------- Pastille de points : orbe glossy ---------- */
+/* ---------- Points chip: glossy orb ---------- */
 .achievement-notification__chip {
   height: 26px !important;
   padding: 0 10px !important;
@@ -928,7 +928,7 @@ textarea::placeholder {
     radial-gradient(120% 120% at 50% 120%, #3fcf6a 0%, #0c8a4c 55%, #0b7040 100%) !important;
 }
 
-/* fermeture : la capsule s'envole en se dissolvant */
+/* closing: the capsule floats away and fades */
 .achievement-notification--closing .achievement-notification__outer-container {
   animation: content-out .45s ease-in-out forwards !important;
 }
@@ -937,7 +937,7 @@ textarea::placeholder {
   text-shadow: 0 1px 0 #fff, 0 0 8px rgba(255, 200, 255, .9);
 }
 
-/* ---- Succès CACHÉ : dégradé ciel -> herbe, comme le fond d'écran ---- */
+/* ---- HIDDEN achievement: sky -> grass gradient, like the wallpaper ---- */
 .achievement-notification--hidden {
   --ach-label: "✧ SECRET ACHIEVEMENT ✧";
   --ach-label-color: #f4ffd8;
@@ -946,12 +946,12 @@ textarea::placeholder {
 }
 .achievement-notification--hidden .achievement-notification__container {
   background:
-    /* collines glossy en bas */
+    /* glossy hills at the bottom */
     radial-gradient(90% 55% at 25% 135%, rgba(215,255,140,.95) 0%, rgba(120,215,50,.85) 45%, transparent 70%),
     radial-gradient(80% 50% at 90% 140%, rgba(190,255,110,.9) 0%, rgba(70,180,40,.8) 45%, transparent 72%),
-    /* soleil en haut à droite */
+    /* sun, top right */
     radial-gradient(45% 80% at 100% -10%, rgba(255,255,240,.85), transparent 60%),
-    /* ciel */
+    /* sky */
     linear-gradient(180deg, #1a7fe0 0%, #35aef2 35%, #6fd6f8 58%, #7fe08a 80%, #3fae2a 100%) !important;
 }
 .achievement-notification--hidden .achievement-notification__chip {
@@ -969,9 +969,12 @@ textarea::placeholder {
   text-shadow: 0 1px 2px rgba(0, 60, 20, .9), 0 0 6px rgba(0, 80, 40, .7);
 }
 
-/* ---------- Accessibilité : réduire les animations ---------- */
+/* ---------- Accessibility: reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .achievement-notification,
+  .achievement-notification *,
+  .achievement-notification *::before,
+  .achievement-notification *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
