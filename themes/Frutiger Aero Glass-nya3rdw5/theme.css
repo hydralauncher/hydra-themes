@@ -48,7 +48,6 @@
 .leaderboard-controls__selector,
 .leaderboard-controls__tooltip,
 .recompilation-install__choice,.recompilation-install__picked,.recompilation-install__location,
-.settings__sidebar,
 .settings-general__volume-slider,
 .settings-global-trackers__textarea,
 .settings-global-trackers__url-input,
@@ -347,8 +346,6 @@ body {
 .search-dropdown,
 .library-toolbar-menu__content,
 .notification-item,
-.hero-panel,
-.hero-panel--stuck,
 .profile-hero__hero-panel,
 .achievements-content__comparison__container,
 .settings-integration-card,
@@ -360,8 +357,6 @@ body {
   box-shadow: var(--lg-shadow) !important;
 }
 
-.hero-panel { border-radius: 0 0 14px 14px !important; }
-
 .sidebar-section__content {
   background: rgba(255,255,255,.06) !important;
   border-top: 1px solid rgba(255,255,255,.25) !important;
@@ -369,9 +364,10 @@ body {
 
 .settings__sidebar,
 .game-options-modal__sidebar {
-  background: rgba(255,255,255,.08) !important;
   border-right: 1px solid rgba(255,255,255,.35) !important;
 }
+.game-options-modal__sidebar { background: rgba(255,255,255,.08) !important; }
+.settings__sidebar { background: rgba(8, 60, 130, .30) !important; }
 
 .backdrop {
   background-color: rgba(20, 90, 170, .30) !important;
@@ -379,8 +375,6 @@ body {
 }
 
 /* small dark round buttons -> glass */
-.game-details__cloud-sync-button,
-.game-details__edit-custom-game-button,
 .similar-games__control,
 .library-game-card__action-button,
 .library-game-card__playtime,
@@ -567,10 +561,9 @@ textarea::placeholder {
 }
 
 /* text contrast on glass */
-.settings__sidebar *, .sidebar *, .settings__content * {
+.settings__sidebar *, .sidebar *, .settings__content *:not(.button--primary) {
   text-shadow: 0 1px 2px rgba(0, 30, 80, .8), 0 0 8px rgba(0, 60, 140, .4);
 }
-.settings__sidebar { background: rgba(8, 60, 130, .30) !important; }
 
 /* ---------- Game hero panel: clear transparent glass (no blue) ---------- */
 .hero-panel,
@@ -584,7 +577,9 @@ textarea::placeholder {
     inset 0 1px 1px rgba(255,255,255,.85),
     inset 0 -1px 1px rgba(255,255,255,.2),
     0 8px 24px rgba(0,0,0,.25) !important;
+  border-radius: 14px !important;
 }
+.hero-panel { border-radius: 0 0 14px 14px !important; }
 .hero-panel--stuck { background-color: rgba(255,255,255,.08) !important; }
 
 .hero-panel .button,
@@ -725,6 +720,7 @@ textarea::placeholder {
 
 /* ---------- The capsule ---------- */
 .achievement-notification__outer-container {
+  position: relative;
   width: 360px;
   border: 1.5px solid var(--ach-rim) !important;
   border-radius: 26px;
