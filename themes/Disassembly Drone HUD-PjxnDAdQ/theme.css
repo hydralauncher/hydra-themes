@@ -1,0 +1,616 @@
+/* ==========================================================
+   MURDER DRONES — DISASSEMBLY DRONE HUD  v6.0
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+:root {
+  /* --- палитра --- */
+  --jcj-yellow: #ffd700;
+  --jcj-amber: #ffc83d;
+  --jcj-red: #ff4136;
+  --jcj-steel: #3a4a5f;
+  --jcj-text: #e8e8e8;
+  --jcj-muted: #9aa3b0;
+
+  /* --- панели --- */
+  --panel-bg: rgba(14, 16, 24, 0.34);
+  --panel-bg-strong: rgba(10, 11, 18, 0.58);
+  --panel-line: rgba(255, 200, 61, 0.28);
+  --jcj-glow: rgba(255, 215, 0, 0.35);
+  --panel-blur: blur(5px) saturate(1.5);
+
+  /* скругления */
+  --r-lg: 10px;
+  --r-sm: 5px;
+
+  --hud-font: 'Orbitron', 'Segoe UI', sans-serif;
+}
+
+/* ---------- фон ---------- */
+body { font-family: var(--hud-font); }
+
+/* фон у главного окна */
+html:has(.sidebar),
+body:has(.sidebar) {
+  background: #05060a url('https://i.imgur.com/DeaeIS3.jpeg') no-repeat center / cover fixed !important;
+  color: var(--jcj-text);
+}
+
+#root,
+main,
+.container {
+  background: transparent !important;
+}
+
+/* ---------- эффекты поверх интерфейса ---------- */
+body:has(.sidebar)::before {
+  /* сетка */
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background:
+    linear-gradient(rgba(255, 200, 61, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 200, 61, 0.035) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+body:has(.sidebar)::after {
+  /* сканирующая полоса */
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(to right, transparent, var(--jcj-yellow) 20%, var(--jcj-yellow) 80%, transparent);
+  box-shadow: 0 0 12px var(--jcj-yellow), 0 12px 24px rgba(255, 200, 61, 0.08);
+  opacity: 0.55;
+  animation: drone-scan 6s linear infinite;
+}
+
+@keyframes drone-scan {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.sidebar)::after { animation: none; opacity: 0; }
+}
+
+/* ---------- заголовок окна ---------- */
+.title-bar {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(58, 74, 95, 0.75) 50%, rgba(0, 0, 0, 0.85)) !important;
+  backdrop-filter: var(--panel-blur);
+  border-bottom: 1px solid var(--jcj-yellow) !important;
+  box-shadow: 0 0 20px var(--jcj-glow);
+}
+
+/* «Hydra» -> «JCJENSON» */
+.title-bar__brand h4 {
+  font-size: 0 !important;
+}
+.title-bar__brand h4::after {
+  content: "JCJENSON";
+  font-family: var(--hud-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--jcj-yellow);
+  text-shadow: 0 0 10px var(--jcj-glow);
+}
+
+.title-bar__version {
+  color: var(--jcj-muted) !important;
+  font-family: var(--hud-font);
+}
+.title-bar__version:hover { color: var(--jcj-yellow) !important; }
+
+.navigation-arrows__button {
+  color: var(--jcj-yellow) !important;
+}
+.navigation-arrows__button:disabled { opacity: 0.3; }
+
+.title-bar-search,
+.title-bar-search__input {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border-color: var(--panel-line) !important;
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+.title-bar-search:focus-within {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+.title-bar__big-picture {
+  color: var(--jcj-yellow) !important;
+  border: 1px solid var(--panel-line) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  font-family: var(--hud-font);
+}
+.title-bar__big-picture:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+/* баннер Hydra 5.0 готова*/
+.neo-migration-banner {
+  background: rgba(255, 65, 54, 0.18) !important;
+  border-bottom: 1px solid var(--jcj-red) !important;
+  color: var(--jcj-text) !important;
+}
+.neo-migration-banner b { color: var(--jcj-yellow); }
+/* .neo-migration-banner { display: none !important; } */
+
+/* ---------- боковая панель ---------- */
+.sidebar {
+  background: var(--panel-bg) !important;
+  backdrop-filter: var(--panel-blur);
+  border-right: 1px solid var(--jcj-yellow) !important;
+  box-shadow: 0 0 18px var(--jcj-glow);
+  color: var(--jcj-text);
+}
+
+.sidebar__container,
+.sidebar__content,
+.sidebar__section {
+  background: transparent !important;
+}
+
+.sidebar::after {
+  content: "DISASSEMBLY DRONE OS v2.0";
+  position: absolute;
+  left: 14px;
+  bottom: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--jcj-red);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.sidebar__handle:hover,
+.sidebar__handle:active {
+  background: var(--jcj-yellow) !important;
+}
+
+.sidebar-profile__button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+.sidebar-profile__button:hover { background: rgba(255, 200, 61, 0.1) !important; }
+.profile-avatar__image { border: 1px solid var(--jcj-yellow); }
+
+.sidebar__menu-item-button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+  border-left: 2px solid transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.sidebar__menu-item-button:hover {
+  background: rgba(255, 200, 61, 0.1) !important;
+  border-left-color: var(--jcj-amber);
+  color: var(--jcj-yellow) !important;
+}
+.sidebar__menu-item--active > .sidebar__menu-item-button {
+  background: rgba(255, 200, 61, 0.18) !important;
+  border-left-color: var(--jcj-yellow);
+  color: var(--jcj-yellow) !important;
+  text-shadow: 0 0 6px var(--jcj-glow);
+}
+
+.sidebar__game-icon { border-radius: 2px; }
+.sidebar__play-button,
+.sidebar__add-button {
+  color: var(--jcj-yellow) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid var(--panel-line) !important;
+}
+.sidebar__play-button:hover,
+.sidebar__add-button:hover { border-color: var(--jcj-yellow) !important; }
+
+/* ---------- основное содержимое ---------- */
+.container__content {
+  background: var(--panel-bg) !important;
+  backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5), 0 0 25px var(--jcj-glow);
+  color: var(--jcj-text);
+}
+
+/* ---------- настройки ---------- */
+.settings__container,
+.settings__content,
+.settings__panel {
+  background: transparent !important;
+  color: var(--jcj-text);
+}
+
+.settings__panel h2 {
+  font-family: var(--hud-font);
+  color: var(--jcj-yellow);
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--jcj-glow);
+}
+.settings__panel h3 {
+  font-family: var(--hud-font);
+  color: var(--jcj-amber);
+  letter-spacing: 1px;
+}
+
+.settings__sidebar {
+  background: var(--panel-bg-strong) !important;
+  border-right: 1px solid var(--panel-line) !important;
+}
+
+.settings__sidebar-button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+  border-left: 2px solid transparent;
+}
+.settings__sidebar-button:hover {
+  background: rgba(255, 200, 61, 0.1) !important;
+  color: var(--jcj-yellow) !important;
+}
+.settings__sidebar-button--active {
+  background: rgba(255, 200, 61, 0.18) !important;
+  border-left-color: var(--jcj-yellow);
+  color: var(--jcj-yellow) !important;
+}
+
+.settings__sidebar-divider { background: var(--panel-line) !important; }
+.settings__sidebar-group-label { color: var(--jcj-muted) !important; }
+
+.settings-context-panel__group {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+}
+
+/* ---------- поля ввода ---------- */
+.text-field-container label,
+.select-field__label,
+.checkbox-field__label {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+
+.text-field-container__text-field,
+.select-field {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+}
+.text-field-container__text-field:focus-within,
+.select-field:focus-within {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+.text-field-container__text-field-input,
+.select-field__option {
+  background: transparent !important;
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+.select-field__option option { background: #10131a; color: var(--jcj-text); }
+
+/* чекбоксы */
+.checkbox-field__checkbox {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--jcj-amber) !important;
+  border-radius: var(--r-sm) !important;
+}
+.checkbox-field__checkbox.checked {
+  background: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+.checkbox-field__checkbox.checked .checkbox-field__icon { color: #0a0a0a !important; }
+
+/* ---------- кнопки ---------- */
+.button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(58, 74, 95, 0.45), rgba(30, 38, 48, 0.55)) !important;
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--jcj-yellow) !important;
+  font-family: var(--hud-font);
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: box-shadow 0.25s, background 0.25s, transform 0.2s;
+}
+.button:hover:not(:disabled) {
+  background: linear-gradient(to bottom, rgba(232, 44, 44, 0.35), rgba(120, 20, 20, 0.45)) !important;
+  box-shadow: 0 0 14px var(--jcj-glow), inset 0 0 8px rgba(255, 200, 61, 0.25);
+  text-shadow: 0 0 5px var(--jcj-yellow);
+  transform: translateY(-1px);
+}
+.button:disabled { opacity: 0.4; }
+
+.button--primary {
+  background: linear-gradient(to bottom, rgba(255, 215, 0, 0.30), rgba(255, 200, 61, 0.12)) !important;
+}
+.button--outline { background: rgba(0, 0, 0, 0.3) !important; }
+.button--danger {
+  border-color: var(--jcj-red) !important;
+  color: var(--jcj-red) !important;
+}
+.button--danger:hover:not(:disabled) {
+  background: rgba(255, 65, 54, 0.3) !important;
+  box-shadow: 0 0 14px rgba(255, 65, 54, 0.5);
+}
+
+/* ---------- карточки тем ---------- */
+.theme-card {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+}
+.theme-card:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+}
+.theme-card__header__title { color: var(--jcj-yellow); font-family: var(--hud-font); }
+.theme-card__author { color: var(--jcj-muted); }
+.theme-card__author__name { color: var(--jcj-amber) !important; }
+
+/* ---------- всплывающие подсказки и меню ---------- */
+[class*="styles-module_tooltip"],
+[data-radix-popper-content-wrapper] > [role="menu"] {
+  background: var(--panel-bg-strong) !important;
+  color: var(--jcj-text) !important;
+  border: 1px solid var(--jcj-yellow);
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+  font-family: var(--hud-font);
+}
+
+/* ---------- скроллбары ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 200, 61, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--jcj-yellow); }
+
+/* ---------- выделение ---------- */
+::selection { background: var(--jcj-yellow); color: #0a0a0a; }
+
+/* ==========================================================
+   ДРУГИЕ СТРАНИЦЫ
+   ========================================================== */
+
+/* карточки и плитки */
+.game-card, .game-item, .vertical-cover-card, .library-sortable-game,
+.hero-panel, .description-header, .sidebar-section, .profile-section,
+.filter-section, .notification-item, .settings-integration-card,
+.console-card, .console-card__hint-box, .review-gate-notice,
+.leaderboards__selector-options, .catalogue-mode-toggle,
+.library-category-filter__container, .library-toolbar-menu__trigger,
+.filter-dropdown__trigger, .gallery-slider__viewport {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+  font-family: var(--hud-font);
+}
+.game-item:hover, .vertical-cover-card:hover, .library-sortable-game:hover,
+.notification-item:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+}
+
+/* заголовки страниц */
+.home__title, .download-group__header-title-group h2,
+.profile-content__section-title-group h2, .leaderboards__board-title {
+  color: var(--jcj-yellow) !important;
+  font-family: var(--hud-font);
+  letter-spacing: 1px;
+}
+
+/* бейджи/метки */
+.game-card__download-options div, .game-item__repackers div,
+.download-group__simple-meta-row div, .game-details__review-meta-left div,
+.settings-download-sources__item .badge, .console-card__chip,
+.game-details__reviews-badge {
+  background: rgba(255, 200, 61, 0.1) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--jcj-amber);
+}
+
+/* активные переключатели */
+.library-category-filter__option--active,
+.leaderboards__selector-option--selected,
+.leaderboard-controls__selector-indicator {
+  background: rgba(255, 200, 61, 0.25) !important;
+  color: var(--jcj-yellow) !important;
+  box-shadow: inset 0 0 0 1px var(--jcj-yellow);
+}
+.leaderboards__side-item--selected { background: rgba(255, 200, 61, 0.15) !important; }
+
+/* профиль */
+.profile-hero__hero-panel,
+.profile-hero__hero-panel--transparent {
+  background: var(--panel-bg-strong) !important;
+  backdrop-filter: var(--panel-blur);
+  border-top: 1px solid var(--jcj-yellow);
+}
+
+/* модальные окна и тосты */
+.modal {
+  background: var(--panel-bg-strong) !important;
+  backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 0 25px var(--jcj-glow);
+}
+.toast {
+  background: rgba(60, 10, 10, 0.9) !important;
+  border: 1px solid var(--jcj-red) !important;
+  border-left: 4px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================
+   УВЕДОМЛЕНИЕ О ДОСТИЖЕНИИ (Custom Achievement)
+   ========================================================== */
+.achievement-notification__outer-container {
+  background: var(--panel-bg-strong, rgba(8, 9, 14, 0.85)) !important;
+  border: 1px solid var(--jcj-yellow, #ffd700) !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff;
+  font-family: var(--hud-font, 'Orbitron', sans-serif);
+  box-shadow: 0 0 18px var(--jcj-glow, rgba(255, 215, 0, 0.35)), inset 0 0 12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  width: fit-content;
+  min-width: 0;
+  transition: box-shadow 0.25s;
+}
+.achievement-notification__outer-container:hover {
+  box-shadow: 0 0 26px rgba(255, 215, 0, 0.6), inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+.achievement-notification__icon {
+  border-radius: var(--r-sm) !important;
+  border-right: 1px solid var(--panel-line, rgba(255, 200, 61, 0.35));
+}
+.achievement-notification__container {
+  background: transparent;
+  position: relative;
+}
+.achievement-notification__container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--jcj-yellow, #ffd700), var(--jcj-red, #ff4136));
+}
+.achievement-notification__title {
+  color: var(--jcj-yellow, #ffd700);
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+.achievement-notification__description {
+  color: var(--jcj-muted, #9aa3b0);
+}
+
+
+/* ==========================================================
+   скругления и мягкость
+   ========================================================== */
+.container__content,
+.modal,
+.settings-context-panel__group,
+.theme-card,
+.game-card, .game-item, .vertical-cover-card, .library-sortable-game,
+.hero-panel, .description-header, .sidebar-section, .profile-section,
+.filter-section, .notification-item, .settings-integration-card,
+.console-card, .gallery-slider__viewport,
+.achievement-notification__outer-container {
+  border-radius: var(--r-lg) !important;
+}
+
+
+/* пункты меню */
+.sidebar__menu-item-button,
+.settings__sidebar-button,
+.sidebar-profile__button {
+  border-radius: var(--r-sm) !important;
+  border-left: none !important;
+}
+.sidebar__menu-item--active > .sidebar__menu-item-button,
+.settings__sidebar-button--active {
+  box-shadow: inset 3px 0 0 var(--jcj-yellow);
+}
+
+.sidebar__game-icon, .profile-avatar__image { border-radius: 6px; }
+.profile-avatar__image { border-radius: 50%; }
+
+/* уведомление: мягкая полоска слева внутри скругления */
+.achievement-notification__container::before { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.achievement-notification__icon { border-radius: 6px !important; }
+
+/* чекбоксы и скроллбар */
+.checkbox-field__checkbox { border-radius: 4px !important; }
+::-webkit-scrollbar-thumb { border-radius: 6px; }
+
+/* ==========================================================
+   ПОЛОСА НА КНОПКАХ
+   ========================================================== */
+.button,
+.title-bar__big-picture {
+  position: relative;
+  overflow: hidden;
+}
+.button::after,
+.title-bar__big-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom left,
+    rgba(255, 200, 61, 0) 0%,
+    rgba(255, 200, 61, 0) 46%,
+    rgba(255, 200, 61, 0.55) 50%,
+    rgba(255, 200, 61, 0) 54%,
+    rgba(255, 200, 61, 0) 100%
+  );
+  transition: transform 0.6s ease;
+}
+.button:hover:not(:disabled)::after,
+.title-bar__big-picture:hover::after {
+  transform: translate(105%, -105%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button::after, .title-bar__big-picture::after { display: none; }
+}
+
+/* ==========================================================
+   ВЫПАДАЮЩАЯ ПАНЕЛЬ ПРОФИЛЯ (аватар → профиль, уведомления…)
+   Почти непрозрачная; степень задаётся --dropdown-alpha
+   ========================================================== */
+:root { --dropdown-alpha: 0.94; }
+
+.sidebar-profile__dropdown {
+  background: rgba(10, 11, 18, var(--dropdown-alpha)) !important;
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 16px var(--jcj-glow);
+  color: var(--jcj-text);
+  font-family: var(--hud-font);
+}
+.sidebar-profile__dropdown-item {
+  color: var(--jcj-text) !important;
+  border-radius: var(--r-sm) !important;
+}
+.sidebar-profile__dropdown-item:hover {
+  background: rgba(255, 200, 61, 0.2) !important;
+  color: var(--jcj-yellow) !important;
+}
+.sidebar-profile__dropdown-item--danger:hover {
+  background: rgba(255, 65, 54, 0.35) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================
+   ОТСТУПЫ В НАСТРОЙКАХ
+   ========================================================== */
+.settings-context-panel__group {
+  padding: 18px 24px !important;
+  margin-bottom: 16px;
+}
+.settings__panel { padding-inline: 8px 16px; }
+.settings__sidebar-button { padding-inline: 14px !important; }
+.settings__sidebar { padding-inline: 8px; }
