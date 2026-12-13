@@ -1,0 +1,81 @@
+/* Прозрачность основных контейнеров для отображения фона */
+.sidebar,
+.title-bar,
+.container__content,
+.home__content,
+.catalogue__content,
+.settings__content {
+  background: transparent !important;
+}
+
+/* Главный фоновый арт */
+#root {
+  background: url("https://i.ibb.co/1YZW2QyP/satoru-gojo-purple-2560x1080-16581-Picsart-Ai-Image-Enhancer-1.png") #090b1a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Боковое меню и верхняя панель с глубоким синим оттенком и размытием */
+.sidebar,
+.title-bar {
+  background-color: rgba(10, 14, 32, 0.72) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(180, 60, 220, 0.25) !important;
+}
+
+/* Карточки игр, блоки настроек и панели фильтров (матовое стекло) */
+.game-item,
+.settings__content,
+.catalogue__filters-container,
+.bottom-panel,
+.header {
+  background-color: rgba(13, 18, 42, 0.68) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(190, 70, 230, 0.22) !important;
+  border-radius: 10px;
+}
+
+/* Эффект при наведении на игру или пункт меню (неоново-пурпурное свечение) */
+.game-item:hover,
+.sidebar__menu-item:hover,
+.sidebar__menu-item--active {
+  background-color: rgba(168, 44, 214, 0.25) !important;
+  border-color: rgba(217, 70, 239, 0.65) !important;
+  box-shadow: 0 0 12px rgba(192, 38, 211, 0.3);
+}
+
+/* Кнопки и главные акценты в стиле арта */
+.button--primary,
+.badge {
+  background-color: #b829d6 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 0 10px rgba(184, 41, 214, 0.45);
+}
+
+.button--primary:hover {
+  background-color: #d03ef0 !important;
+}
+
+/* Поля поиска и ввода */
+.text-field-container__text-field,
+input {
+  background-color: rgba(8, 11, 26, 0.75) !important;
+  border: 1px solid rgba(168, 44, 214, 0.35) !important;
+  color: #f3e8ff !important;
+}
+
+/* Полоса прокрутки */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 14, 32, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 41, 214, 0.6);
+  border-radius: 4px;
+}
