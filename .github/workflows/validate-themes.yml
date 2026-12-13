@@ -22,6 +22,21 @@ jobs:
         with:
           fetch-depth: 0
 
+      # setup-yarn checks the repository out again with --depth=1, which makes it
+      # shallow and drops the merge base, so list the changed themes before it runs.
+      - name: List changed themes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Fail the check if `git diff` fails instead of validating nothing.
+          set -o pipefail
+          # Theme folders touched by the PR (renames show up as delete + add).
+          git diff --name-only --no-renames -z "$BASE_SHA...$HEAD_SHA" -- themes/ \
+            | cut -z -d/ -f2 | sort -zu | tr '\0' '\n' > "$RUNNER_TEMP/changed-themes"
+          printf 'Changed theme folders:\n'
+          cat "$RUNNER_TEMP/changed-themes"
+
       - name: Install Node.js
         uses: actions/setup-node@v4
 
@@ -31,15 +46,8 @@ jobs:
         run: yarn
 
       - name: Validate themes
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # Fail the check if `git diff` fails instead of validating nothing.
-          set -o pipefail
-          # Theme folders touched by the PR (renames show up as delete + add).
-          CHANGED_THEMES="$(git diff --name-only --no-renames -z "$BASE_SHA...$HEAD_SHA" -- themes/ \
-            | cut -z -d/ -f2 | sort -zu | tr '\0' '\n')"
+          # Written by "List changed themes"; a missing file fails the check.
+          CHANGED_THEMES="$(cat "$RUNNER_TEMP/changed-themes")"
           export CHANGED_THEMES
-          printf 'Changed theme folders:\n%s\n' "$CHANGED_THEMES"
           yarn validate-themes
