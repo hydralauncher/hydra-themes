@@ -1,7 +1,9 @@
 /*
-  Abyss Glass — volumetric teal glass theme for Hydra Launcher.
-  prompted with grok :p
-  Palette: abyss #003A3C → mid #006C6C → cyan #00B8B5 → glow #00E3DB → bright #00F2EB
+  Abyss Glass — volumetric teal glass theme for Hydra Launcher (Neo / v5+)
+  Original prompted with grok :p
+  Updated for Hydra Neo class map (title-bar only, no bottom-panel, simple-card, etc.)
+
+  Palette: abyss #063437 → mid #087678 → cyan #35B8B2 → glow #70D7CF → frost #E5F4EF
 
   Achievement rarities:
     default  → teal glass
@@ -9,25 +11,27 @@
     platinum → bright cyan
     hidden   → muted deep teal
 
-  Paste into Hydra: Settings → Appearance → Theme editor → Save.
+  Apply (dev):
+    HYDRA_DEV_THEME_CSS=path/to/theme.css cargo run -p hydra-gpui
+  Or paste into the theme editor once Appearance settings return.
 */
 
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 
 :root {
-  --ag-void: #001a1c;
-  --ag-abyss: #003a3c;
-  --ag-deep: #00292b;
-  --ag-well: #00393a;
-  --ag-mid: #006c6c;
-  --ag-teal: #008a88;
-  --ag-cyan: #00b8b5;
-  --ag-glow: #00e3db;
-  --ag-bright: #00f2eb;
-  --ag-frost: #e7fffc;
-  --ag-muted: #8ec9c5;
-  --ag-dim: #5a9693;
-  --ag-danger: #e07070;
+  --ag-void: #03191b;
+  --ag-abyss: #063437;
+  --ag-deep: #03282b;
+  --ag-well: #073c3e;
+  --ag-mid: #087678;
+  --ag-teal: #138d89;
+  --ag-cyan: #35b8b2;
+  --ag-glow: #70d7cf;
+  --ag-bright: #b4eee5;
+  --ag-frost: #e5f4ef;
+  --ag-muted: #a1c9c1;
+  --ag-dim: #76a39a;
+  --ag-danger: #df7971;
 
   /* rarity accents */
   --ag-gold: #e8ad15;
@@ -36,8 +40,8 @@
   --ag-plat: #15e8d6;
   --ag-plat-deep: #0a6648;
 
-  --ag-glass: rgba(0, 70, 72, 0.46);
-  --ag-glass-strong: rgba(0, 36, 38, 0.72);
+  --ag-glass: rgba(7, 76, 78, 0.58);
+  --ag-glass-strong: rgba(3, 35, 38, 0.84);
   --ag-bevel:
     inset 0 1px 0 rgba(0, 242, 235, 0.22),
     inset 0 -1px 0 rgba(0, 0, 0, 0.45);
@@ -45,8 +49,8 @@
     0 10px 28px rgba(0, 8, 10, 0.5),
     0 2px 6px rgba(0, 8, 10, 0.35);
   --ag-font: "Outfit", "Segoe UI", system-ui, sans-serif;
-  --ag-radius: 12px;
-  --ag-radius-sm: 8px;
+  --ag-radius: 10px;
+  --ag-radius-sm: 7px;
 }
 
 /* ========== BASE ========== */
@@ -57,37 +61,14 @@ body,
   color: var(--ag-frost) !important;
   background-color: var(--ag-abyss) !important;
   background-image:
-    radial-gradient(140% 58% at 50% 118%,
-      #00f2eb 0%,
-      #00e3db 7%,
-      #00b8b5 15%,
-      #008a88 22%,
-      #006c6c 30%,
-      #00393a 40%,
-      transparent 52%),
-    linear-gradient(180deg, #003f41 0%, #003a3c 58%, #00393a 100%) !important;
-  background-attachment: fixed !important;
+    radial-gradient(
+      130% 95% at 50% 112%,
+      rgba(37, 148, 145, 0.16) 0%,
+      rgba(37, 148, 145, 0.08) 42%,
+      transparent 78%
+    ),
+    linear-gradient(145deg, #0a3639 0%, #094044 52%, #0d4b4d 100%) !important;
   background-size: cover !important;
-}
-
-body::before,
-.hydra-preview::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(80% 40% at 50% 100%, rgba(0, 227, 219, 0.18), transparent 60%),
-    radial-gradient(1.2px 1.2px at 20% 30%, rgba(231, 255, 252, 0.18), transparent),
-    radial-gradient(1px 1px at 70% 18%, rgba(231, 255, 252, 0.12), transparent),
-    radial-gradient(1.4px 1.4px at 82% 44%, rgba(0, 227, 219, 0.2), transparent);
-  opacity: 0.7;
-}
-
-body::before {
-  position: fixed;
-  z-index: -1;
 }
 
 /* ========== SCROLLBAR ========== */
@@ -114,7 +95,7 @@ body::before {
   background: linear-gradient(180deg, var(--ag-bright), var(--ag-cyan));
 }
 
-/* ========== TITLE BAR ========== */
+/* ========== TITLE BAR (replaces old .header) ========== */
 .title-bar,
 .window-title-bar {
   background: linear-gradient(180deg, rgba(0, 78, 80, 0.7), rgba(0, 40, 42, 0.82)) !important;
@@ -123,6 +104,12 @@ body::before {
   color: var(--ag-frost) !important;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.title-bar__brand h4 {
+  color: var(--ag-frost) !important;
+  letter-spacing: -0.02em;
+  font-weight: 600 !important;
 }
 
 .window-title-bar__control {
@@ -136,40 +123,7 @@ body::before {
   border-color: rgba(224, 112, 112, 0.5) !important;
 }
 
-/* ========== SHARED TRANSPARENT PANELS ========== */
-.header,
-.sidebar,
-.bottom-panel,
-.container__content,
-.settings__content,
-.catalogue__filters-container,
-.content-sidebar,
-.hero-panel,
-.game-details__description-container,
-.game-details__description-content,
-.description-header {
-  background: transparent !important;
-  border-color: rgba(0, 227, 219, 0.14) !important;
-}
-
-/* ========== HEADER ========== */
-.header {
-  background: linear-gradient(180deg, rgba(0, 72, 74, 0.55), rgba(0, 42, 44, 0.42)) !important;
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgba(0, 242, 235, 0.16),
-    0 10px 24px rgba(0, 8, 10, 0.22) !important;
-  border-bottom: 1px solid rgba(0, 227, 219, 0.12) !important;
-  color: var(--ag-frost) !important;
-}
-
-.header__title {
-  color: var(--ag-frost) !important;
-  letter-spacing: -0.02em;
-  font-weight: 600 !important;
-}
-
+/* Search field still uses .header__search */
 .header__search,
 .text-field-container__text-field--dark,
 .text-field-container__text-field--primary,
@@ -194,25 +148,25 @@ body::before {
     0 0 18px rgba(0, 227, 219, 0.16) !important;
 }
 
-.header__action-button,
-.header__back-button {
-  background: linear-gradient(180deg, rgba(0, 120, 118, 0.28), rgba(0, 48, 50, 0.5)) !important;
-  border: 1px solid rgba(0, 227, 219, 0.18) !important;
-  box-shadow: var(--ag-bevel) !important;
-  color: var(--ag-frost) !important;
-  border-radius: var(--ag-radius-sm) !important;
-}
-.header__action-button:hover,
-.header__back-button--enabled:hover {
-  border-color: rgba(0, 227, 219, 0.45) !important;
-  background: linear-gradient(180deg, rgba(0, 184, 181, 0.32), rgba(0, 70, 72, 0.55)) !important;
+/* ========== SHARED TRANSPARENT PANELS ========== */
+.sidebar,
+.container__content,
+.settings__content,
+.catalogue__filters-container,
+.content-sidebar,
+.hero-panel,
+.game-details__description-container,
+.game-details__description-content,
+.description-header {
+  background: transparent !important;
+  border-color: rgba(0, 227, 219, 0.14) !important;
 }
 
 /* ========== SIDEBAR ========== */
 .sidebar {
   background: linear-gradient(180deg, rgba(0, 48, 50, 0.62), rgba(0, 26, 28, 0.78)) !important;
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   box-shadow:
     inset -1px 0 0 rgba(0, 227, 219, 0.12),
     inset 0 1px 0 rgba(0, 242, 235, 0.12),
@@ -258,29 +212,17 @@ body::before {
   color: var(--ag-bright) !important;
 }
 
-.sidebar-profile,
+.sidebar-profile {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
 .sidebar-profile__button {
   background: linear-gradient(180deg, rgba(0, 90, 92, 0.35), rgba(0, 36, 38, 0.55)) !important;
   border: 1px solid rgba(0, 227, 219, 0.16) !important;
   border-radius: var(--ag-radius) !important;
   box-shadow: var(--ag-bevel), var(--ag-raise) !important;
-}
-
-/* ========== BOTTOM PANEL ========== */
-.bottom-panel {
-  background: linear-gradient(180deg, rgba(0, 72, 74, 0.5), rgba(0, 26, 28, 0.78)) !important;
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-top: 1px solid rgba(0, 227, 219, 0.16) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(0, 242, 235, 0.18),
-    0 -10px 24px rgba(0, 8, 10, 0.28) !important;
-  color: var(--ag-muted) !important;
-}
-.bottom-panel__version-button,
-.bottom-panel__downloads-button,
-.bottom-panel__help-button {
-  color: var(--ag-frost) !important;
 }
 
 /* ========== BUTTONS ========== */
@@ -338,7 +280,8 @@ body::before {
 }
 
 .hero,
-.hero-panel {
+.hero-panel,
+.game-details__hero {
   border-radius: 16px !important;
   overflow: hidden !important;
   border: 1px solid rgba(0, 227, 219, 0.18) !important;
@@ -359,22 +302,22 @@ body::before {
 
 /* ========== CARDS ========== */
 .game-card,
-.vertical-cover-card {
+.vertical-cover-card,
+.library-game-card__wrapper {
   background: linear-gradient(180deg, rgba(0, 90, 92, 0.38), rgba(0, 32, 34, 0.78)) !important;
   border: 1px solid rgba(0, 227, 219, 0.16) !important;
-  border-radius: 14px !important;
+  border-radius: var(--ag-radius) !important;
   overflow: hidden !important;
   box-shadow:
     inset 0 1px 0 rgba(0, 242, 235, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.45),
     0 12px 28px rgba(0, 8, 10, 0.4) !important;
-  transform: translateZ(0);
-  transform-style: preserve-3d;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s, border-color 0.24s;
 }
 .game-card:hover,
-.vertical-cover-card:hover {
-  transform: translateY(-7px) rotateX(3deg) scale(1.02);
+.vertical-cover-card:hover,
+.library-game-card__wrapper:hover {
+  transform: translateY(-3px);
   border-color: rgba(0, 227, 219, 0.45) !important;
   box-shadow:
     inset 0 1px 0 rgba(0, 242, 235, 0.32),
@@ -392,7 +335,8 @@ body::before {
 }
 
 .game-item,
-.download-group__item,
+.download-group__simple-card,
+.download-group__item, /* legacy fallback */
 .settings-download-sources__item,
 .user-stats__box,
 .recent-games__box,
@@ -407,8 +351,8 @@ body::before {
   border-radius: var(--ag-radius) !important;
   color: var(--ag-frost) !important;
   box-shadow: var(--ag-bevel), var(--ag-raise) !important;
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(9px) saturate(130%);
+  -webkit-backdrop-filter: blur(9px) saturate(130%);
 }
 .game-item {
   margin-bottom: 10px;
@@ -427,6 +371,80 @@ body::before {
     0 12px 32px rgba(0, 227, 219, 0.12) !important;
 }
 
+/* ========== MENUS AND POPOVERS ========== */
+.dropdown-menu__content,
+.context-menu,
+.search-dropdown,
+.filter-dropdown__menu {
+  background: linear-gradient(155deg, rgba(8, 67, 70, 0.97), rgba(3, 34, 37, 0.98)) !important;
+  border: 1px solid rgba(112, 215, 207, 0.3) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(180, 238, 229, 0.12),
+    0 14px 34px rgba(0, 8, 10, 0.55),
+    0 0 18px rgba(0, 184, 181, 0.08) !important;
+  color: var(--ag-frost) !important;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+}
+
+.context-menu,
+.context-menu__submenu,
+.dropdown-menu__content {
+  border-radius: 0 !important;
+}
+
+.context-menu--modal-open {
+  box-shadow: none !important;
+}
+
+.dropdown-menu__title-bar,
+.context-menu__item,
+.search-dropdown__section-title,
+.search-dropdown__item,
+.filter-dropdown__option {
+  color: var(--ag-frost) !important;
+}
+
+.dropdown-menu__item:not(.dropdown-menu__item--danger):hover,
+.dropdown-menu__item:not(.dropdown-menu__item--danger):focus,
+.context-menu__item:not(.context-menu__item--danger):hover,
+.context-menu__item:not(.context-menu__item--danger):focus,
+.context-menu__item--active,
+.search-dropdown__item:hover,
+.search-dropdown__item--active,
+.filter-dropdown__option:hover,
+.filter-dropdown__option--active {
+  background: linear-gradient(90deg, rgba(53, 184, 178, 0.24), rgba(53, 184, 178, 0.08)) !important;
+  color: var(--ag-bright) !important;
+}
+
+.dropdown-menu__separator,
+.context-menu__separator,
+.search-dropdown__section:not(:last-child) {
+  border-color: rgba(112, 215, 207, 0.22) !important;
+}
+
+.select-field,
+.filter-dropdown__trigger,
+.search-dropdown__shop-switch {
+  background: linear-gradient(180deg, rgba(7, 57, 60, 0.92), rgba(3, 35, 38, 0.94)) !important;
+  border-color: rgba(112, 215, 207, 0.24) !important;
+  color: var(--ag-frost) !important;
+}
+
+.select-field__option,
+select option {
+  background-color: #07383b !important;
+  color: var(--ag-frost) !important;
+}
+
+.filter-dropdown__placeholder,
+.filter-dropdown__chevron,
+.search-dropdown__shop-button {
+  color: var(--ag-muted) !important;
+}
+
 /* ========== MODALS ========== */
 .modal,
 .modal__header,
@@ -437,8 +455,8 @@ body::before {
     var(--ag-bevel),
     0 30px 80px rgba(0, 0, 0, 0.55),
     0 0 40px rgba(0, 227, 219, 0.08) !important;
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   color: var(--ag-frost) !important;
 }
 
@@ -460,6 +478,34 @@ body::before {
   background: linear-gradient(180deg, rgba(0, 70, 72, 0.42), rgba(0, 26, 28, 0.7)) !important;
   border: 1px solid rgba(0, 227, 219, 0.16) !important;
   box-shadow: var(--ag-bevel) !important;
+}
+
+/* ========== PROFILE / GAME ACCORDIONS ========== */
+.profile-section,
+.sidebar-section {
+  background: linear-gradient(155deg, rgba(10, 72, 75, 0.96), rgba(4, 38, 41, 0.98)) !important;
+  border: 1px solid rgba(112, 215, 207, 0.26) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(180, 238, 229, 0.12),
+    0 8px 22px rgba(0, 8, 10, 0.3) !important;
+  color: var(--ag-frost) !important;
+}
+
+.profile-section__button,
+.sidebar-section__header {
+  background: linear-gradient(180deg, rgba(18, 88, 90, 0.76), rgba(7, 54, 57, 0.62)) !important;
+  color: var(--ag-frost) !important;
+}
+
+.profile-section__button:hover,
+.sidebar-section__header:hover {
+  background: linear-gradient(180deg, rgba(35, 120, 120, 0.62), rgba(8, 68, 70, 0.76)) !important;
+}
+
+.profile-section__content,
+.sidebar-section__content {
+  background: linear-gradient(180deg, rgba(6, 48, 51, 0.88), rgba(3, 32, 35, 0.94)) !important;
 }
 
 /* ========== BADGES / PROGRESS ========== */
@@ -522,11 +568,8 @@ textarea {
   backdrop-filter: blur(18px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
   border: 1px solid rgba(0, 227, 219, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow:
-    inset 0 1px 0 rgba(0, 242, 235, 0.2),
-    0 18px 40px rgba(0, 8, 10, 0.5),
-    0 0 28px rgba(0, 227, 219, 0.14) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   overflow: hidden !important;
 }
 
@@ -536,7 +579,7 @@ textarea {
     rgba(0, 90, 92, 0.78),
     rgba(0, 42, 44, 0.88)
   ) !important;
-  border-radius: 14px !important;
+  border-radius: 0 !important;
   color: var(--ag-frost) !important;
 }
 
@@ -552,18 +595,22 @@ textarea {
 }
 
 .achievement-notification__icon {
-  border-radius: 8px !important;
+  border-radius: 0 !important;
   border: 1px solid rgba(0, 227, 219, 0.28) !important;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(0, 242, 235, 0.15) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.achievement-notification__dark-overlay {
+  background: transparent !important;
+  border-radius: 0 !important;
 }
 
 /* Points chip — default teal */
 .achievement-notification__chip {
   background: linear-gradient(180deg, var(--ag-glow), var(--ag-mid)) !important;
   border: 1px solid rgba(0, 242, 235, 0.35) !important;
-  border-radius: 999px !important;
+  border-radius: 0 !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 2px 8px rgba(0, 0, 0, 0.35),
@@ -584,86 +631,68 @@ textarea {
 /* ----- RARE (gold / amber) ----- */
 .achievement-notification--rare .achievement-notification__outer-container {
   border-color: rgba(232, 173, 21, 0.45) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 220, 120, 0.25),
-    0 18px 40px rgba(0, 8, 10, 0.5),
-    0 0 32px var(--ag-gold-glow) !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--rare .achievement-notification__container {
   background: linear-gradient(
     180deg,
     rgba(90, 60, 10, 0.75),
-    rgba(40, 28, 6, 0.9)
+    rgba(40, 28, 8, 0.9)
   ) !important;
 }
 
 .achievement-notification--rare .achievement-notification__title {
-  color: #ffe08a !important;
-  text-shadow: 0 0 12px rgba(232, 173, 21, 0.45);
+  color: #ffd76a !important;
 }
 
 .achievement-notification--rare .achievement-notification__icon {
-  outline: 1px solid var(--ag-gold) !important;
-  border-color: rgba(232, 173, 21, 0.55) !important;
-  box-shadow:
-    0 0 16px var(--ag-gold-glow),
-    0 2px 10px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(232, 173, 21, 0.5) !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--rare .achievement-notification__chip {
-  background: linear-gradient(
-    160deg,
-    #e8ad15 0%,
-    #d5900f 28%,
-    #ecbe1a 50%,
-    #b3790d 78%,
-    #66470a 100%
-  ) !important;
-  border-color: rgba(255, 220, 120, 0.55) !important;
+  background: linear-gradient(180deg, #f0c84a, #b3790d) !important;
+  border-color: rgba(255, 220, 120, 0.45) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 2px 8px rgba(0, 0, 0, 0.35),
-    0 0 14px var(--ag-gold-glow) !important;
+    0 0 14px rgba(232, 173, 21, 0.4) !important;
+  color: #2a1a00 !important;
 }
 
 .achievement-notification--rare .achievement-notification__chip__label {
-  color: #fff !important;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  color: #2a1a00 !important;
 }
 
 .achievement-notification--rare .achievement-notification__chip__icon path {
-  fill: #fff !important;
+  fill: #2a1a00 !important;
 }
 
-/* ----- PLATINUM (bright cyan) ----- */
+/* ----- PLATINUM ----- */
 .achievement-notification--platinum .achievement-notification__outer-container {
-  border-color: rgba(0, 242, 235, 0.5) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(0, 242, 235, 0.3),
-    0 18px 40px rgba(0, 8, 10, 0.5),
-    0 0 36px rgba(0, 227, 219, 0.35) !important;
+  border-color: rgba(0, 242, 235, 0.55) !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--platinum .achievement-notification__container {
   background: linear-gradient(
     180deg,
-    rgba(0, 110, 105, 0.82),
-    rgba(0, 50, 52, 0.92)
+    rgba(0, 100, 95, 0.8),
+    rgba(0, 40, 42, 0.92)
   ) !important;
 }
 
 .achievement-notification--platinum .achievement-notification__title {
   color: var(--ag-bright) !important;
-  text-shadow: 0 0 14px rgba(0, 242, 235, 0.5);
+  text-shadow: 0 0 12px rgba(0, 242, 235, 0.5);
 }
 
 .achievement-notification--platinum .achievement-notification__icon {
-  outline: 1px solid var(--ag-bright) !important;
+  border: 1px solid var(--ag-bright) !important;
   border-color: rgba(0, 242, 235, 0.6) !important;
-  box-shadow:
-    0 0 18px rgba(0, 227, 219, 0.45),
-    0 2px 10px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--platinum .achievement-notification__chip {
@@ -694,10 +723,7 @@ textarea {
 /* ----- HIDDEN ----- */
 .achievement-notification--hidden .achievement-notification__outer-container {
   border-color: rgba(90, 150, 147, 0.35) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(0, 242, 235, 0.1),
-    0 18px 40px rgba(0, 8, 10, 0.5),
-    0 0 20px rgba(0, 80, 80, 0.2) !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--hidden .achievement-notification__container {
@@ -714,8 +740,9 @@ textarea {
 
 .achievement-notification--hidden .achievement-notification__icon {
   border-color: rgba(90, 150, 147, 0.4) !important;
+  border-radius: 0 !important;
   filter: brightness(0.85);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: none !important;
 }
 
 .achievement-notification--hidden .achievement-notification__chip {
@@ -739,7 +766,8 @@ textarea {
   .game-card,
   .game-item,
   .button,
-  .sidebar__menu-item {
+  .sidebar__menu-item,
+  .library-game-card__wrapper {
     transition: none !important;
     transform: none !important;
   }
