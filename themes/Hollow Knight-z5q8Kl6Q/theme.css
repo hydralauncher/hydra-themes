@@ -155,9 +155,17 @@ body {
 }
 
 /* BUTTONS */
-.home__buttons-list,
 .button.button--outline {
-  display: none !important;
+    display: inline-flex !important;
+    background: rgba(13, 26, 40, 0.85) !important;
+    border: 1px solid rgba(131, 201, 232, 0.35) !important;
+    color: #83c9e8 !important;
+    transition: all 0.2s ease;
+}
+
+.button.button--outline:hover {
+    background: rgba(131, 201, 232, 0.15) !important;
+    border-color: #83c9e8 !important;
 }
 
 .button {
@@ -215,8 +223,25 @@ body {
 }
 
 /* REQUIREMENTS */
+/* REQUIREMENTS */
 .button.button--primary.requirement__button {
-  display: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 26, 40, 0.25) !important;
+    color: #d4e1e9 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease;
+}
+
+.button.button--primary.requirement__button:hover {
+    background: rgba(131, 201, 232, 0.12) !important;
+    border: 0 !important;
+    box-shadow: none !important;
 }
 
 /* VOTE BUTTONS */
