@@ -1,4 +1,3 @@
-
 /* ==========================================
    HYDRA - HOLLOW KNIGHT THEME
    by pekkasz
@@ -54,6 +53,10 @@ body {
   border-bottom: 0 !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
+
+/*Profile*/
+
+
 
 /* SIDEBAR */
 .sidebar {
@@ -223,7 +226,6 @@ body {
 }
 
 /* REQUIREMENTS */
-/* REQUIREMENTS */
 .button.button--primary.requirement__button {
     display: inline-flex !important;
     align-items: center;
@@ -286,11 +288,13 @@ body {
 
 /* TOAST */
 .toast {
-  background: rgba(19, 36, 56, 0.95);
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  box-shadow: 0 0 20px rgba(75, 159, 202, 0.12);
+    background: rgba(10, 10, 12, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #e8e8e8 !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none !important;
 }
 
 /* SCROLLBAR */
@@ -362,10 +366,20 @@ body {
   box-shadow: none !important;
 }
 
-/* BANNER REMOVAL */
-.hero__media,
+/* BANNER OVERLAY */
 .hero {
-  display: none !important;
+  display: block !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.25);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* GAME ITEM */
@@ -463,4 +477,343 @@ body {
 .search-dropdown [aria-selected="true"],
 .search-dropdown [role="option"]:hover {
   background: rgba(75, 159, 202, 0.2) !important;
+}
+
+/* SIDEBAR FILTER MENU */
+.sidebar-filter-menu__content {
+  background: rgba(8, 18, 30, 0.35) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(131, 201, 232, 0.12) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  color: var(--text-main) !important;
+}
+
+.sidebar-filter-menu__column,
+.sidebar-filter-menu__group {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* SETTINGS EMULATION */
+.settings-emulation__cards {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* LOADING SKELETON */
+.react-loading-skeleton {
+  background-color: rgba(13, 26, 40, 0.45) !important;
+  background-image: none !important;
+  border: 1px solid rgba(131, 201, 232, 0.16) !important;
+}
+
+.react-loading-skeleton::after {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(13, 26, 40, 0),
+    rgba(131, 201, 232, 0.14),
+    rgba(13, 26, 40, 0)
+  ) !important;
+}
+
+/* GAME DETAILS HERO PANEL */
+.game-details__hero-panel,
+.hero-panel__container,
+.hero-panel__container > * {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.hero-panel__container {
+  background: rgba(8, 13, 22, 0.20) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0px solid rgba(131, 201, 232, 0.22) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.10) !important;
+}
+
+.hero-panel-actions__action.button--outline {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0px solid rgba(131, 201, 232, 0.35) !important;
+  color: #e6f6ff !important;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-panel-actions__action.button--outline * {
+  color: inherit !important;
+}
+
+.hero-panel-actions__action.button--outline:hover {
+  background: rgba(131, 201, 232, 0.12) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.modal {
+    background: rgba(8, 8, 12, 0.75) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.repacks-modal__repack-button {
+    background: rgba(15, 15, 18, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.repacks-modal__repack-button:hover {
+    background: rgba(35, 35, 40, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.text-field-container__text-field--primary {
+    background: rgba(15, 15, 18, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #e8e8e8 !important;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.text-field-container__text-field--primary:focus {
+    background: rgba(15, 15, 18, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    outline: none;
+}
+
+button.button.button--outline.repacks-modal__filter-toggle {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+}
+
+button.button.button--outline.repacks-modal__filter-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/*leaderboard*/
+
+.leaderboard-controls__selector.leaderboard-controls__selector--icons {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.10) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.leaderboard-controls__selector.leaderboard-controls__selector--icons:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/*Downloader*/
+.download-settings-modal__downloaders-list-wrapper {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none !important;
+}
+
+/*explorer*/
+
+button.button.button--outline.download-settings-modal__change-path-button {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-settings-modal__change-path-button:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--primary {
+    background: rgba(15, 15, 18, 0.55) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--primary:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/*Download*/
+.download-group__hero-content {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    box-shadow: none !important;
+    
+}
+
+button.button.button--outline.download-group__glass-btn {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-group__glass-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--outline.download-group__simple-menu-btn {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-group__simple-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--danger {
+    background: rgba(180, 35, 35, 0.35) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 100, 100, 0.25) !important;
+    color: #ffbaba !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--danger:hover {
+    background: rgba(180, 35, 35, 0.55) !important;
+    border-color: rgba(255, 100, 100, 0.45) !important;
+}
+
+button.button.button--outline {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/*library*/
+.library-category-filter__container {
+    background: rgba(15, 15, 18, 0.40) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: none;
+}
+
+.library-toolbar-menu__trigger {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.library-toolbar-menu__trigger:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/*radix*/
+
+[data-radix-popper-content-wrapper] > * {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/*leaderboard*/
+.leaderboards__selector-options {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 8px;
+    color: #e8e8e8;
+    box-shadow: none !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.leaderboard-row.leaderboard-row--with-action.leaderboard-row--strip.leaderboard-row--table {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #e8e8e8 !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: none !important;
+}
+
+.leaderboards__selector-option.leaderboards__selector-option--selected {
+    background: rgba(255, 255, 255, 0.10) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
