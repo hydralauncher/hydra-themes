@@ -66,7 +66,7 @@ body {
 }
 
 .sidebar-section {
-  background: rgba(8, 13, 22, 0.12) !important;
+  background: rgba(8, 13, 22, 0.25) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border: 0 !important;
@@ -75,7 +75,7 @@ body {
 }
 
 .sidebar-section__content {
-  background: rgba(8, 13, 22, 0.10) !important;
+  background: rgba(8, 13, 22, 0.65) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border: 0 !important;
@@ -377,7 +377,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(5, 10, 20, 0.25);
+  background: rgba(5, 10, 20, 0.50);
   pointer-events: none;
   z-index: 1;
 }
