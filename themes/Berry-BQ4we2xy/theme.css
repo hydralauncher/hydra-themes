@@ -1,0 +1,417 @@
+/*
+  Aerochrome: a KDE 4-era glass palette for Hydra.
+  Edit the --nf-* color values below to make your own colorway.
+*/
+:root {
+  --nf-void: #071827;
+  --nf-base: #0c2c41;
+  --nf-panel-top: #287d9b;
+  --nf-panel-mid: #20536f;
+  --nf-panel-bottom: #14374e;
+  --nf-well-top: #091a2b;
+  --nf-well-bottom: #14374e;
+  --nf-accent: #44ddf1;
+  --nf-accent-deep: #087f9d;
+  --nf-accent-text: #062735;
+  --nf-text: #f4fcff;
+  --nf-muted: #b8dce8;
+  --nf-edge: rgba(130, 226, 255, 0.4);
+  --nf-glint: rgba(255, 255, 255, 0.48);
+  --nf-shadow: rgba(2, 12, 21, 0.5);
+  --nf-panel: linear-gradient(180deg, var(--nf-panel-top), var(--nf-panel-mid) 48%, var(--nf-panel-bottom));
+  --nf-well: linear-gradient(180deg, var(--nf-well-top), var(--nf-well-bottom));
+  --nf-raised: 0 8px 22px var(--nf-shadow), inset 0 1px 0 var(--nf-glint), inset 0 -1px 0 rgba(5, 18, 24, 0.52);
+  --nf-inset: inset 0 2px 6px rgba(2, 13, 19, 0.48), inset 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+
+body,
+#root,
+.hydra-preview {
+  color: var(--nf-text);
+  background-color: var(--nf-void);
+  background-image: linear-gradient(145deg, #164b65, var(--nf-void) 74%);
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+}
+
+.title-bar,
+.sidebar,
+.sidebar__container,
+.bottom-nav {
+  color: var(--nf-text);
+  background: var(--nf-panel);
+  border-color: var(--nf-edge);
+  box-shadow: none;
+}
+
+.title-bar {
+  border-bottom: 1px solid var(--nf-edge);
+}
+
+.title-bar__brand h4,
+.title-bar__version,
+.navigation-arrows__button {
+  color: var(--nf-text);
+  text-shadow: 0 1px 1px rgba(5, 19, 26, 0.55);
+}
+
+.title-bar-search,
+.text-field-container__text-field,
+.select-field {
+  color: var(--nf-text);
+  background: var(--nf-well);
+  border: 1px solid var(--nf-edge);
+  box-shadow: var(--nf-inset);
+}
+
+.title-bar-search--focused,
+.text-field-container__text-field--focused,
+.select-field--focused {
+  border-color: var(--nf-accent);
+  box-shadow: var(--nf-inset), 0 0 0 1px var(--nf-accent);
+}
+
+.sidebar__menu-item-button,
+.sidebar-profile__button,
+.sidebar__play-button,
+.sidebar__add-button {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, rgba(222, 247, 252, 0.13), rgba(20, 47, 59, 0.2));
+  border: 1px solid rgba(202, 238, 247, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.sidebar__menu-item-button:hover,
+.sidebar-profile__button:hover {
+  background: linear-gradient(180deg, rgba(232, 250, 255, 0.24), rgba(45, 98, 116, 0.32));
+}
+
+.sidebar__menu-item--active .sidebar__menu-item-button,
+.sidebar__menu-item--active .sidebar__menu-item-button:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #4c9aab, #28687b);
+  border-color: var(--nf-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 2px 8px rgba(4, 22, 30, 0.34);
+}
+
+.sidebar__menu-item--active .sidebar__menu-item-button svg,
+.sidebar__menu-item--active .sidebar__menu-item-button span {
+  color: #ffffff;
+}
+
+.container__content,
+.settings__content,
+.settings__panel,
+.library__page-header {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, rgba(66, 104, 119, 0.28), rgba(16, 35, 45, 0.18) 30%, transparent 76%);
+}
+
+.button,
+.game-card,
+.library-game-card__wrapper,
+.library-game-card-large,
+.game-item,
+.modal,
+.dropdown-menu__content,
+.context-menu,
+.sidebar-section,
+.hero-panel {
+  color: var(--nf-text);
+  background: var(--nf-panel);
+  border: 1px solid var(--nf-edge);
+  box-shadow: var(--nf-raised);
+}
+
+.button {
+  border-radius: 7px;
+  text-shadow: 0 1px 1px rgba(6, 23, 30, 0.46);
+}
+
+.button--primary,
+.button--primary:hover {
+  color: var(--nf-accent-text);
+  background: linear-gradient(180deg, #d5f7fb, var(--nf-accent) 48%, var(--nf-accent-deep));
+  border-color: rgba(232, 253, 255, 0.78);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(14, 61, 72, 0.5), 0 3px 8px rgba(5, 20, 27, 0.32);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.button--outline,
+.button--dark {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, rgba(201, 235, 243, 0.17), rgba(22, 49, 61, 0.62));
+  border-color: var(--nf-edge);
+}
+
+.button--danger {
+  color: #fff3f2;
+  background: linear-gradient(180deg, #c87878, #82464f);
+  border-color: rgba(255, 222, 219, 0.44);
+}
+
+.game-card,
+.library-game-card__wrapper,
+.library-game-card-large,
+.game-item {
+  border-radius: 7px;
+}
+
+.game-card__backdrop {
+  background: linear-gradient(0deg, rgba(4, 17, 23, 0.9), rgba(5, 22, 29, 0.08) 78%);
+}
+
+.game-card__title,
+.game-card__title-container,
+.library-game-card__playtime,
+.library-game-card-large__info-bar {
+  color: #f3fbfc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.modal__header,
+.modal__content,
+.dropdown-menu__content,
+.context-menu {
+  border-color: var(--nf-edge);
+}
+
+.dropdown-menu__item:hover,
+.context-menu__item:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #548a9b, #315c6b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.dropdown-menu__separator,
+.context-menu__separator {
+  background: var(--nf-edge);
+}
+
+/* Profile sidebar accordions: Stats, Badges, Recent Activity, and Friends. */
+.profile-section,
+.user-stats__box,
+.recent-games__box,
+.friends-box__box {
+  color: var(--nf-text);
+  background: var(--nf-panel);
+  border: 1px solid var(--nf-edge);
+  box-shadow: var(--nf-raised);
+}
+
+.profile-section__button {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, var(--nf-panel-top), var(--nf-panel-mid));
+  border: 1px solid var(--nf-edge);
+  box-shadow: inset 0 1px 0 var(--nf-glint);
+}
+
+.profile-section__button:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #3699b8, var(--nf-accent-deep));
+}
+
+.user-stats__box,
+.recent-games__box,
+.friends-box__box,
+.badges-box__item {
+  background: linear-gradient(180deg, var(--nf-panel-mid), var(--nf-panel-bottom));
+  border: 1px solid var(--nf-edge);
+  box-shadow: inset 0 1px 0 var(--nf-glint), 0 4px 12px var(--nf-shadow);
+}
+
+.user-stats__list-title,
+.user-stats__list-description,
+.badges-box__item-title,
+.recent-games__game-title,
+.friends-box__friend-name {
+  color: var(--nf-text);
+}
+
+.user-stats__list-description,
+.recent-games__game-description {
+  color: var(--nf-muted);
+}
+
+.user-stats__link,
+.recent-games__list-item,
+.friends-box__list-item {
+  color: var(--nf-accent);
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.badge,
+.sidebar__game-badge,
+.catalogue__result-count {
+  color: var(--nf-accent-text);
+  background: linear-gradient(180deg, #d8f8fb, var(--nf-accent));
+  border: 1px solid rgba(245, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(4, 19, 26, 0.35);
+}
+
+.link,
+.content__link {
+  color: var(--nf-accent);
+}
+
+/* Detail pages and achievement screens use their own native theme slots. */
+.game-details__container,
+.game-details__description-container,
+.game-details__description-content,
+.game-details__reviews-section,
+.achievements-content__achievements-list__section,
+.achievements-content__achievements-list__section__container {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, #174c65, #0b2638 72%);
+  border: 1px solid var(--nf-edge);
+  box-shadow: var(--nf-raised);
+}
+
+.game-details__description-container,
+.game-details__description-content {
+  background: linear-gradient(180deg, #123b52, #0b2536 78%);
+}
+
+.game-details__description-title,
+.game-details__reviews-title,
+.achievements-content__user-summary__container,
+.achievements-content__user-summary__container h1 {
+  color: var(--nf-text);
+}
+
+.description-header,
+.description-header__info,
+.game-details__review-item,
+.game-details__review-content,
+.game-details__review-actions,
+.sidebar-section__content,
+.stats__section,
+.achievements-content__user-summary,
+.achievements-content__user-summary__container__stats__progress-track,
+.achievements__item {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, #16445b, #0c293b);
+  border: 1px solid var(--nf-edge);
+  box-shadow: inset 0 1px 0 var(--nf-glint), 0 4px 12px var(--nf-shadow);
+}
+
+.sidebar-section__header,
+.sidebar-section__button {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, #3588a3, #1a536f);
+  border-color: var(--nf-edge);
+  box-shadow: inset 0 1px 0 var(--nf-glint);
+}
+
+.sidebar-section__title,
+.game-details__review-display-name,
+.achievements__item-title,
+.achievements-content__user-summary__container__stats__trophy-count {
+  color: var(--nf-text);
+}
+
+.game-details__review-date,
+.game-details__review-playtime,
+.achievements__item-description,
+.achievements__item-percentage {
+  color: var(--nf-muted);
+}
+
+.game-details__review-score-stars,
+.achievements__item-points,
+.achievements-content__user-summary__container__stats__percentage {
+  color: var(--nf-accent);
+}
+
+.game-details__vote-button--active,
+.achievements__item--unlocked {
+  background: linear-gradient(180deg, #247c96, #12445e);
+  border-color: var(--nf-accent);
+  box-shadow: inset 0 1px 0 var(--nf-glint), 0 0 12px rgba(68, 221, 241, 0.18);
+}
+
+.achievements-content__user-summary__container__stats__progress-bar {
+  background: linear-gradient(180deg, #a4f5ff, var(--nf-accent) 48%, var(--nf-accent-deep));
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 10px rgba(68, 221, 241, 0.42);
+}
+
+.achievement-notification__outer-container,
+.achievement-notification__container {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, #236c86, #10344b);
+  border: 1px solid var(--nf-edge);
+  box-shadow: var(--nf-raised);
+}
+
+.achievement-notification__title,
+.achievement-notification__description {
+  color: var(--nf-text);
+}
+
+.achievement-notification__chip {
+  color: var(--nf-accent-text);
+  background: linear-gradient(180deg, #a4f5ff, var(--nf-accent) 55%, var(--nf-accent-deep));
+  border: 1px solid var(--nf-glint);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 8px var(--nf-shadow);
+}
+
+.achievement-notification__chip__label,
+.achievement-notification__chip__icon {
+  color: var(--nf-accent-text);
+  fill: var(--nf-accent-text);
+}
+
+.achievement-notification--rare .achievement-notification__container {
+  background: linear-gradient(180deg, #805528, #432c19);
+  border-color: #e8ad4c;
+}
+
+.achievement-notification--rare .achievement-notification__chip {
+  color: #382008;
+  background: linear-gradient(180deg, #ffe293, #e8ad4c 55%, #a9641a);
+}
+
+.achievement-notification--platinum .achievement-notification__container {
+  background: linear-gradient(180deg, #338b94, #12444e);
+  border-color: #8dfff2;
+}
+
+.achievement-notification--platinum .achievement-notification__chip {
+  color: #073432;
+  background: linear-gradient(180deg, #d6fff5, #50e8d1 55%, #168e87);
+}
+
+/* The tray popup is a native window; keep its painted surface square and solid. */
+.dropdown-menu__content,
+.context-menu,
+.search-dropdown {
+  color: var(--nf-text);
+  background: linear-gradient(180deg, #236c86, #12374e 70%, #0c293b);
+  border: 1px solid var(--nf-edge);
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 var(--nf-glint), 0 8px 18px var(--nf-shadow);
+}
+
+.dropdown-menu__item,
+.context-menu__item,
+.search-dropdown__item {
+  color: var(--nf-text);
+}
+
+.dropdown-menu__item:hover,
+.context-menu__item:hover,
+.search-dropdown__item--active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #3588a3, #20536f);
+  box-shadow: inset 0 1px 0 var(--nf-glint);
+}
+
+.dropdown-menu__separator,
+.context-menu__separator {
+  background: var(--nf-edge);
+}
