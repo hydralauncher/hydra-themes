@@ -1,0 +1,441 @@
+
+/* ==========================================
+   HYDRA - HOLLOW KNIGHT THEME
+   by pekkasz
+   ========================================== */
+
+/* VARIABLES */
+:root {
+  --bg-main: #080d16;
+  --bg-secondary: #0d1724;
+  --bg-card: rgba(13, 26, 40, 0.82);
+  --bg-hover: rgba(40, 75, 100, 0.75);
+
+  --accent: #83c9e8;
+  --accent-glow: #4b9fca;
+
+  --text-main: #d4e1e9;
+  --text-muted: #718697;
+
+  --border: rgba(131, 201, 232, 0.16);
+}
+
+/* GLOBAL */
+* {
+  font-family: "Inter", sans-serif;
+}
+
+html,
+body,
+#root,
+#app {
+  background: transparent !important;
+}
+
+/* WALLPAPER */
+body {
+  background-image:
+    linear-gradient(
+      rgba(5, 10, 18, 0.48),
+      rgba(5, 10, 18, 0.68)
+    ),
+    url("https://raw.githubusercontent.com/Pekkasz/hydra-hollow-knight/main/hollow-knight-blue-butterflies-htthva79qwf3msbg.jpg") !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* HEADER */
+.header,
+.auto-update-sub-header {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: rgba(8, 13, 22, 0.25) !important;
+  border-right: 0 !important;
+  color: var(--text-main);
+}
+
+.sidebar-section {
+  background: rgba(8, 13, 22, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+.sidebar-section__content {
+  background: rgba(8, 13, 22, 0.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* MAIN CONTENT */
+.container__content {
+  background: transparent !important;
+  color: var(--text-main);
+}
+
+/* BOTTOM PANEL */
+.bottom-panel {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-top: 0 !important;
+}
+
+/* SETTINGS */
+.settings__sidebar {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-right: 0 !important;
+  color: var(--text-main);
+}
+
+.settings__panel {
+  background: rgba(13, 23, 36, 0.45) !important;
+  color: var(--text-main);
+  border: 0 !important;
+}
+
+.settings__sidebar * {
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.settings__content {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border-color: var(--border) !important;
+}
+
+.settings__content * {
+  border-color: var(--border);
+}
+
+.settings-download-sources__item {
+  background: rgba(13, 26, 40, 0.35) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease;
+}
+
+.settings-download-sources__item:hover {
+  background: rgba(40, 75, 100, 0.55) !important;
+}
+
+.settings-download-sources__item * {
+  color: inherit;
+}
+
+/* SEARCH FIELD */
+.text-field-container__text-field,
+.text-field-container__text-field--dark {
+  background: rgba(11, 20, 32, 0.75) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.text-field-container__text-field:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.2);
+}
+
+.text-field-container__text-field::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* BUTTONS */
+.home__buttons-list,
+.button.button--outline {
+  display: none !important;
+}
+
+.button {
+  background: linear-gradient(135deg, #294d68, #183047);
+  color: #d9edf8;
+  border: 1px solid rgba(131, 201, 232, 0.2);
+  border-radius: 4px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #39799d, #244c69);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(75, 159, 202, 0.2);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SELECT FIELD */
+.select-field.select-field--primary {
+  background: rgba(131, 201, 232, 0.10) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.2) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+
+.select-field.select-field--primary:hover,
+.select-field.select-field--primary:focus {
+  background: rgba(131, 201, 232, 0.18) !important;
+  border-color: var(--accent) !important;
+}
+
+.select-field__option {
+  background: rgba(13, 26, 40, 0.95) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+}
+
+.select-field__option:hover,
+.select-field__option[aria-selected="true"],
+.select-field__option:checked {
+  background: rgba(57, 121, 157, 0.65) !important;
+  color: #ffffff !important;
+}
+
+.catalogue-mode-toggle {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* REQUIREMENTS */
+.button.button--primary.requirement__button {
+  display: none !important;
+}
+
+/* VOTE BUTTONS */
+.game-details__vote-button--upvote,
+.game-details__vote-button--downvote {
+  background: rgba(131, 201, 232, 0.12) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease;
+}
+
+.game-details__vote-button--upvote:hover,
+.game-details__vote-button--downvote:hover {
+  background: rgba(131, 201, 232, 0.25) !important;
+}
+
+/* DESCRIPTION */
+.description-header {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* CHECKBOX */
+.checkbox-field__checkbox {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  box-sizing: border-box !important;
+  background: rgba(131, 201, 232, 0.12) !important;
+  border: 1px solid rgba(131, 201, 232, 0.35) !important;
+  border-radius: 4px;
+  accent-color: var(--accent);
+}
+
+.checkbox-field__checkbox:checked {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* TOAST */
+.toast {
+  background: rgba(19, 36, 56, 0.95);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: 0 0 20px rgba(75, 159, 202, 0.12);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 13, 22, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #29445b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* TEXT SELECTION */
+::selection {
+  background: var(--accent);
+  color: #080d16;
+}
+
+/* TITLE BAR */
+.title-bar,
+.title-bar * {
+  color: var(--text-main) !important;
+}
+
+.title-bar {
+  background: rgba(8, 13, 22, 0.25) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.title-bar-search {
+  background: rgba(8, 13, 22, 0.25) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.title-bar-search input {
+  background: transparent !important;
+  color: var(--text-main) !important;
+}
+
+.title-bar-search input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.title-bar-search--focused {
+  background: rgba(131, 201, 232, 0.08) !important;
+  border-color: rgba(131, 201, 232, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 0 8px rgba(75, 159, 202, 0.12) !important;
+}
+
+/* HOTKEY */
+.settings-screenshots__keycap {
+  background: rgba(131, 201, 232, 0.12) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.25) !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+}
+
+/* BANNER REMOVAL */
+.hero__media,
+.hero {
+  display: none !important;
+}
+
+/* GAME ITEM */
+.game-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* FILTER SECTION */
+.filter-section__button,
+.filter-section__button * {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.filter-section__button {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+}
+
+.filter-section__button::before,
+.filter-section__button::after {
+  background: transparent !important;
+}
+
+.filter-section.proton-compatibility-section,
+.filter-section.release-year-section,
+.filter-section {
+  background: rgba(8, 13, 22, 0.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.filter-section__content {
+  background: rgba(8, 13, 22, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* RADIO */
+.radio-field__control {
+  background: rgba(131, 201, 232, 0.12) !important;
+  border: 1px solid rgba(131, 201, 232, 0.35) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  accent-color: var(--accent) !important;
+}
+
+.radio-field__control:checked {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* GAME DETAILS */
+.game-details__description-container {
+  background: rgba(8, 13, 22, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* SCROLLABLE CONTAINER */
+.scrollableDiv {
+  border: 1px solid rgba(131, 201, 232, 0.22) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.10) !important;
+}
+
+/* SEARCH DROPDOWN */
+.search-dropdown {
+  background: rgba(8, 18, 30, 0.25) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.12) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-dropdown * {
+  color: var(--text-main);
+}
+
+.search-dropdown [aria-selected="true"],
+.search-dropdown [role="option"]:hover {
+  background: rgba(75, 159, 202, 0.2) !important;
+}
