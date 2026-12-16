@@ -1,0 +1,982 @@
+/* ---------- Automatic dark background to glass conversion ---------- */
+.button--dark,
+.library-category-filter__container,
+.search-dropdown,
+.sidebar-filter-menu__content,
+.text-field-container__text-field--primary,
+.checkbox-field__checkbox,
+.radio-field__control,
+.select-field--primary,
+.select-field__option,
+.toast,
+.context-menu,
+.context-menu__submenu,
+.download-settings-modal__downloaders-list-wrapper,
+.download-settings-modal__torrent-files-feedback,
+.download-settings-modal__torrent-files-list,
+.playtime-breakdown-table__value,
+.game-options-modal__sidebar,
+.disc-field__trigger,
+.disc-field__menu,
+.drive-card,
+.cloud-sync-panel__artifact,
+.dropdown-menu__content,
+.emu-save-modal__target,
+.game-emulation-saves__card,
+.legacy-saves-section__card,
+.classics-scan-indicator--section,
+.error-fallback__stack,
+.rich-text-editor,
+.scan-games-modal__mode-toggle,
+.scan-games-modal__folders-list,
+.scan-games-modal__ambiguous-list,
+.scan-games-modal__games-list,
+.auto-update-sub-header,
+.setup-modal__stat,
+.cloud-gift-notification-modal__panel,
+.catalogue-mode-toggle,
+.recompilation-filter-toggle--checked .recompilation-filter-toggle__knob,
+.filter-section__content,
+.game-item,
+.game-item-classics,
+.recompilation-onboarding__mode-toggle,
+.disc-selection-modal__option,
+.gallery-lightbox__thumbnail,
+.sidebar-section__content,
+.screenshot-comments__empty-state-icon,
+.game-screenshots-modal__empty-icon,
+.leaderboard-controls__selector,
+.leaderboard-controls__tooltip,
+.recompilation-install__choice,.recompilation-install__picked,.recompilation-install__location,
+.settings-general__volume-slider,
+.settings-global-trackers__textarea,
+.settings-global-trackers__url-input,
+.settings-download-sources__item,
+.settings-screenshots__keycap,
+.console-card,
+.emulator-detail__row,
+.emulator-detail__stat,
+.emulator-detail__memcard-card,
+.emulator-detail__cloud-card,
+.emulator-detail__restore-target,
+.emulator-detail__exec-path-box,
+.profile-section__content,
+.filter-dropdown__menu,
+.profile-souvenir-lightbox__content,
+.achievements__table-header,
+.achievements__compare-global-badge,
+.achievements__set-header:hover,
+.achievements__item,
+.achievements__item-check,
+.achievement-select__content,
+.theme-editor__header,
+.theme-editor__footer,
+.library-toolbar-menu__content,
+.notification-item,
+.leaderboards__selector-options,
+.leaderboards__review-tip,
+.leaderboards__heat-tip,
+.friends-window__search,
+.friends-window__friend:hover,
+.chat-leaving-modal__destination,
+.chat-report-modal__textarea,
+.chat-window__sidebar,
+.chat-window__conversation-header,
+.chat-window__composer-box,
+.chat-window__read-only,
+.chat-window__emoji-search,
+.auth-window,
+.retroachievements-connection-window {
+  background-color: rgba(16, 92, 175, .45) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  border-color: rgba(255,255,255,.4) !important;
+}
+.profile-avatar,
+.search-dropdown__shop-switch,
+.search-dropdown__item:hover,.search-dropdown__item--active,
+.modal,
+.text-field-container__text-field--dark,
+.select-field--dark,
+.cancel-confirm-modal,
+.cloud-save-v2__browser-diff-header,
+.rich-text-editor__header,
+.scan-games-modal__mode-option--active,
+.scan-games-modal__choice--active,
+.scan-games-modal__game-icon,
+.setup-modal__numbered-list,
+.setup-modal__bios-path,
+.setup-modal__rom-card,
+.setup-modal__unmatched,
+.recompilation-filter-toggle,
+.filter-section,
+.filter-section__button,
+.recompilation-onboarding__filter-row,
+.recompilation-onboarding__section,
+.description-header,
+.gallery-lightbox__sidebar,
+.sidebar-section,
+.screenshot-card,
+.screenshot-comments__composer,
+.screenshot-lightbox__state,
+.screenshot-review-segmented__track,
+.leaderboard-row--table:not(.leaderboard-row--banner),
+.setup-modal__row-card,
+.setup-modal__download-card,
+.setup-modal__download-card--loading:hover,
+.recompilation-install__status,
+.recompilation-install__prepare-error,
+.settings__content,
+.edit-profile-modal__avatar-container,
+.all-badges-modal__item-icon,
+.badges-box__item-icon,
+.profile-section,
+.profile-section__header,
+.trails-board__trail--selected,
+.profile-content__souvenir-skeleton,
+.profile-content__souvenir,
+.profile-souvenir-lightbox__info,
+.achievements__toolbar,
+.achievements__compare-sticky,
+.achievements__compare-avatar--empty,
+.achievements__list,
+.achievements__item-icon--concealed,
+.achievements__profile-avatar,
+.achievement-select__trigger,
+.achievement-select__item[data-state=checked],
+.achievement-select__item:hover,.achievement-select__item[data-highlighted],
+.achievements-content__profile-avatar,
+.collapsed-menu__button,
+.library-toolbar-menu__trigger,
+.notification-item__picture,
+.notification-item__badge-picture,
+.shop__item,
+.shop-modal__ticket-cut i,
+.leaderboards__panel,
+.leaderboards__review,
+.leaderboards__mine,
+.leaderboards__badge,
+.friends-window,
+.friends-window__section-header,
+.chat-window,
+.chat-window__sidebar-search,
+.setup-modal__alert--neutral,
+.console-card__hint-box,
+.setup-modal__download-card:hover,
+.leaderboard-toast,
+.recompilation-onboarding__card,
+.recompilations-section__tip,
+.screenshot-comments__composer .screenshot-comments__editor,
+.friends-window__skeleton,
+.chat-window__empty-icon,
+.chat-window__jump,
+.chat-window__message,
+.chat-window__message-action-tooltip,
+.chat-window__toast,
+.chat-window__empty-retry,
+.chat-window__reaction,
+.chat-window__reaction-tooltip,
+.chat-window__reaction-bar,
+.chat-window__emoji-picker,
+.leaderboard-row--table:not(.leaderboard-row--banner):hover,
+.leaderboard-row__strip,
+.leaderboard-podium__card,
+.screenshot-comments__vote,
+.game-details__vote-button,
+.classics-onboarding__body {
+  background-color: rgba(30, 120, 210, .38) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  border-color: rgba(255,255,255,.45) !important;
+}
+.screenshot-comments__vote:hover,
+.game-details__review-score-select,
+.game-details__review-score-select option,
+.game-details__vote-button:hover,
+.screenshot-review-segmented__indicator,
+.leaderboard-controls__selector-indicator,
+.leaderboards__selector-option--selected,
+.recompilation-filter-toggle__switch,
+.recompilation-onboarding__switch {
+  background-color: rgba(90, 185, 245, .5) !important;
+}
+
+/* ==========================================================
+   FRUTIGER AERO GLASS  —  Hydra Launcher theme
+   Sky, light ribbons, glossy hills, liquid glass
+   ========================================================== */
+
+:root {
+  --aero-font: "Segoe UI", "Frutiger", "Myriad Pro", "Noto Sans", sans-serif;
+  --aero-text-shadow: 0 1px 2px rgba(0, 30, 80, .85), 0 0 8px rgba(0, 60, 140, .45);
+
+  /* liquid glass */
+  --lg-tint: rgba(40, 140, 225, .26);
+  --lg-tint-deep: rgba(10, 72, 150, .58);
+  --lg-blur: blur(24px) saturate(190%) brightness(1.06);
+  --lg-edge: rgba(255, 255, 255, .62);
+  --lg-spec:
+    radial-gradient(130% 90% at 0% 0%, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 45%),
+    radial-gradient(80% 60% at 100% 100%, rgba(160,240,255,.22) 0%, rgba(160,240,255,0) 60%),
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.06) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.08) 100%);
+  --lg-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95),
+    inset 0 -1px 1px rgba(255,255,255,.28),
+    inset 1px 0 1px rgba(255,255,255,.35),
+    inset -1px 0 1px rgba(255,255,255,.15),
+    inset 0 0 24px rgba(255,255,255,.10),
+    0 10px 34px rgba(0, 45, 110, .38),
+    0 0 0 1px rgba(0, 70, 150, .25);
+
+  /* orb button */
+  --orb:
+    linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 48%, rgba(255,255,255,0) 50%),
+    radial-gradient(120% 90% at 50% 120%, #7ff6ff 0%, #22b6f5 45%, #0b74d0 100%);
+
+  /* Hydra native variables */
+  --background: rgba(14, 82, 160, .55);
+  --surface: rgba(40, 140, 225, .35);
+  --secondary: rgba(255, 255, 255, .14);
+  --secondary-border: rgba(255, 255, 255, .35);
+  --secondary-hover: rgba(255, 255, 255, .24);
+  --text: #f6fcff;
+  --text-secondary: #d6efff;
+}
+
+/* ---------- Wallpaper ---------- */
+html, body, #root { font-family: var(--aero-font) !important; }
+
+body {
+  color: #f2faff !important;
+  background: #2a9be8 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201080%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230753b8%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%231890ec%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%235cc8ff%22%2F%3E%3Cstop%20offset%3D%22.80%22%20stop-color%3D%22%23bdefff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9fbff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22sun%22%20cx%3D%221500%22%20cy%3D%22120%22%20r%3D%22700%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%22.08%22%20stop-color%3D%22%23fffbe0%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22ray%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ribbon%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23e6fbff%22%20stop-opacity%3D%22.55%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%238ff0ff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ribbon2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b8ff7a%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23d4ff9e%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237ff0ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b6f25a%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%236fd22e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f8a1a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d4ff7c%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%2386e03a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f9e1c%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gloss%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22bub%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.75%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%22.12%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23bff3ff%22%20stop-opacity%3D%22.08%22%2F%3E%3Cstop%20offset%3D%22.92%22%20stop-color%3D%22%23e8fdff%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22cloud%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2218%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22soft2%22%3E%3CfeGaussianBlur%20stdDeviation%3D%226%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23sun%29%22%2F%3E%3C!--%20rayons%20de%20soleil%20--%3E%3Cg%20transform%3D%22translate%281500%20120%29%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23soft2%29%22%3E%3Cpolygon%20points%3D%220%2C0%20-1500%2C520%20-1500%2C640%22%20fill%3D%22url%28%23ray%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-1300%2C900%20-1180%2C980%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-900%2C1100%20-780%2C1120%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20-420%2C1100%20-330%2C1100%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3Cpolygon%20points%3D%220%2C0%20200%2C1100%20280%2C1100%22%20fill%3D%22url%28%23ray%29%22%2F%3E%3C%2Fg%3E%3C!--%20nuages%20doux%20--%3E%3Cg%20filter%3D%22url%28%23soft%29%22%3E%3Cellipse%20cx%3D%22320%22%20cy%3D%22200%22%20rx%3D%22300%22%20ry%3D%2270%22%20fill%3D%22url%28%23cloud%29%22%2F%3E%3Cellipse%20cx%3D%22480%22%20cy%3D%22170%22%20rx%3D%22200%22%20ry%3D%2260%22%20fill%3D%22url%28%23cloud%29%22%2F%3E%3Cellipse%20cx%3D%22980%22%20cy%3D%22120%22%20rx%3D%22260%22%20ry%3D%2255%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.7%22%2F%3E%3Cellipse%20cx%3D%221700%22%20cy%3D%22420%22%20rx%3D%22320%22%20ry%3D%2270%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.8%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22560%22%20rx%3D%22380%22%20ry%3D%2280%22%20fill%3D%22url%28%23cloud%29%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C!--%20rubans%20lumineux%20--%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-100%20700%20C%20400%20520%2C%20900%20820%2C%201400%20560%20S%202000%20420%2C%202100%20470%22%20stroke%3D%22url%28%23ribbon%29%22%20stroke-width%3D%2290%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23soft2%29%22%2F%3E%3Cpath%20d%3D%22M-100%20740%20C%20450%20580%2C%20900%20860%2C%201420%20610%20S%202000%20480%2C%202100%20520%22%20stroke%3D%22url%28%23ribbon%29%22%20stroke-width%3D%2210%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M-100%20650%20C%20500%20470%2C%201000%20760%2C%201450%20520%20S%201950%20380%2C%202100%20420%22%20stroke%3D%22url%28%23ribbon2%29%22%20stroke-width%3D%2240%22%20opacity%3D%22.6%22%20filter%3D%22url%28%23soft2%29%22%2F%3E%3Cpath%20d%3D%22M-100%20800%20C%20400%20640%2C%201000%20900%2C%201500%20680%20S%202000%20560%2C%202100%20600%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C!--%20collines%20--%3E%3Cpath%20d%3D%22M0%20900%20C%20300%20820%2C%20600%20860%2C%20900%20930%20S%201500%201000%2C%201920%20880%20L1920%201080%20L0%201080%20Z%22%20fill%3D%22url%28%23hill2%29%22%2F%3E%3Cpath%20d%3D%22M0%20960%20C%20400%20880%2C%20800%20900%2C%201150%20980%20S%201700%201040%2C%201920%20960%20L1920%201080%20L0%201080%20Z%22%20fill%3D%22url%28%23hill1%29%22%2F%3E%3Cpath%20d%3D%22M0%20905%20C%20300%20828%2C%20600%20866%2C%20900%20935%20S%201500%201004%2C%201920%20886%20L1920%20920%20C%201500%201030%2C%201100%20960%2C%20900%20960%20S%20300%20860%2C%200%20940%20Z%22%20fill%3D%22url%28%23gloss%29%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M0%20965%20C%20400%20886%2C%20800%20906%2C%201150%20986%20S%201700%201046%2C%201920%20966%20L1920%20990%20C%201700%201060%2C%201100%201010%2C%20900%20960%20S%20300%20920%2C%200%20990%20Z%22%20fill%3D%22url%28%23gloss%29%22%20opacity%3D%22.4%22%2F%3E%3C!--%20bulles%20--%3E%3Cg%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22760%22%20r%3D%2246%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22660%22%20r%3D%2222%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22820%22%20r%3D%2214%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221720%22%20cy%3D%22700%22%20r%3D%2260%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221600%22%20cy%3D%22820%22%20r%3D%2226%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221840%22%20cy%3D%22560%22%20r%3D%2218%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Ccircle%20cx%3D%221120%22%20cy%3D%22300%22%20r%3D%2230%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22420%22%20r%3D%2216%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22300%22%20r%3D%2210%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%221380%22%20cy%3D%22420%22%20r%3D%2212%22%20fill%3D%22url%28%23bub%29%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C!--%20%C3%A9tincelles%20--%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%221500%22%20cy%3D%22120%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22260%22%20r%3D%222.5%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221650%22%20cy%3D%22300%22%20r%3D%222%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22640%22%20r%3D%222.5%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22700%22%20r%3D%222%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / cover no-repeat fixed !important;
+}
+
+#root { background: transparent !important; position: relative; z-index: 0; isolation: isolate; }
+
+/* animated bubbles over the wallpaper */
+#root::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 22px, rgba(235,253,255,.45) 26px, transparent 28px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 14px, rgba(235,253,255,.45) 17px, transparent 19px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 3px, rgba(255,255,255,.35) 4px, rgba(170,235,255,.08) 36px, rgba(235,253,255,.45) 41px, transparent 44px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 10px, rgba(235,253,255,.45) 13px, transparent 15px),
+    radial-gradient(circle at 32% 30%, #fff 0, #fff 2px, rgba(255,255,255,.35) 3px, rgba(170,235,255,.08) 24px, rgba(235,253,255,.45) 28px, transparent 30px);
+  background-position: 12% 78%, 31% 46%, 86% 62%, 66% 24%, 52% 88%;
+  background-size: 60px 60px, 40px 40px, 90px 90px, 32px 32px, 64px 64px;
+  background-repeat: no-repeat;
+  animation: aero-rise 22s ease-in-out infinite alternate;
+}
+@keyframes aero-rise {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(14px, -30px); }
+  100% { transform: translate(-12px, -60px); }
+}
+
+/* ---------- Windows 7 style title bar ---------- */
+.title-bar,
+.window-title-bar,
+.friends-window__title-bar,
+.theme-editor__header {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 45%, rgba(255,255,255,0) 52%, rgba(255,255,255,.12) 100%),
+    linear-gradient(90deg, rgba(20,110,200,.55), rgba(60,180,245,.45) 50%, rgba(20,110,200,.55)) !important;
+  backdrop-filter: var(--lg-blur);
+  border-bottom: 1px solid rgba(255,255,255,.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 14px rgba(0,50,120,.35) !important;
+  text-shadow: var(--aero-text-shadow);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background:
+    var(--lg-spec),
+    linear-gradient(180deg, rgba(40,150,230,.42), rgba(14,90,170,.50)) !important;
+  backdrop-filter: var(--lg-blur);
+  border-right: 1px solid rgba(255,255,255,.6) !important;
+  box-shadow: inset -1px 0 1px rgba(255,255,255,.4), 6px 0 24px rgba(0,40,100,.30) !important;
+}
+
+.sidebar__menu-item {
+  border-radius: 8px !important;
+  border: 1px solid transparent;
+  text-shadow: var(--aero-text-shadow);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+.sidebar__menu-item:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.12) 50%, rgba(255,255,255,.02) 51%, rgba(255,255,255,.18)) !important;
+  border-color: rgba(255,255,255,.65);
+  box-shadow: 0 0 14px rgba(140,230,255,.55), inset 0 1px 0 #fff;
+}
+.sidebar__menu-item--active {
+  background: var(--orb) !important;
+  border-color: rgba(255,255,255,.9) !important;
+  box-shadow: 0 0 16px rgba(80,215,255,.75), inset 0 1px 0 #fff, inset 0 -2px 6px rgba(0,60,140,.35) !important;
+}
+
+/* ---------- Content ---------- */
+.container__content,
+.game-details__description-container,
+.achievements-content__achievements-list__section__container,
+.error-fallback,
+.release-rail__preview-card,
+.game-launcher {
+  background: transparent !important;
+}
+
+/* ---------- Liquid glass panels ---------- */
+.settings__content,
+.modal,
+.cancel-confirm-modal,
+.profile-section,
+.sidebar-section,
+.filter-section,
+.description-header,
+.achievements__list,
+.achievements__toolbar,
+.leaderboards__panel,
+.friends-window,
+.chat-window,
+.toast,
+.context-menu,
+.dropdown-menu__content,
+.search-dropdown,
+.library-toolbar-menu__content,
+.notification-item,
+.profile-hero__hero-panel,
+.achievements-content__comparison__container,
+.settings-integration-card,
+.achievements-placeholder {
+  background: var(--lg-spec), var(--lg-tint-deep) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--lg-shadow) !important;
+}
+
+.sidebar-section__content {
+  background: rgba(255,255,255,.06) !important;
+  border-top: 1px solid rgba(255,255,255,.25) !important;
+}
+
+.settings__sidebar,
+.game-options-modal__sidebar {
+  border-right: 1px solid rgba(255,255,255,.35) !important;
+}
+.game-options-modal__sidebar { background: rgba(255,255,255,.08) !important; }
+.settings__sidebar { background: rgba(8, 60, 130, .30) !important; }
+
+.backdrop {
+  background-color: rgba(20, 90, 170, .30) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+}
+
+/* small dark round buttons -> glass */
+.similar-games__control,
+.library-game-card__action-button,
+.library-game-card__playtime,
+.library-game-card__installed-badge,
+.library-game-card-large__playtime,
+.library-game-card-large__installed-badge,
+.library-game-card-large__size-badges,
+.user-library-game__playtime,
+.game-visibility-badge,
+.steam-library-badge,
+.steam-library-badge--sidebar,
+.achievements-content__compare-button:not(:hover),
+.sidebar-profile__dropdown,
+.game-details__vote-button,
+.game-details__review-score-stars,
+.game-details__review-playtime {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.40), rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.12)),
+    rgba(20, 110, 200, .55) !important;
+  backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.6) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0,40,100,.35) !important;
+  color: #fff !important;
+}
+
+/* ---------- Hero / cards ---------- */
+.hero,
+.game-details__hero {
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(0,70,150,.3), 0 14px 36px rgba(0,40,100,.45) !important;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 30%, rgba(255,255,255,0) 31%);
+  z-index: 4;
+}
+
+.game-item,
+.vertical-cover-card,
+.library-game-card__wrapper,
+.catalogue-card,
+.screenshot-card,
+.drive-card {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,45,110,.35);
+}
+.game-item:hover,
+.vertical-cover-card:hover,
+.library-game-card__wrapper:hover,
+.catalogue-card:hover,
+.screenshot-card:hover {
+  border-color: #fff !important;
+  box-shadow: 0 0 22px rgba(100,225,255,.85), inset 0 1px 0 #fff, 0 12px 26px rgba(0,45,110,.40);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font-family: var(--aero-font) !important;
+  border-radius: 8px !important;
+}
+
+.button--primary {
+  color: #0b3a6e !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f0f9ff 46%, #d2ecfd 50%, #e9f7ff 100%) !important;
+  border: 1px solid #6fb0e2 !important;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px rgba(120,200,250,.35), 0 0 0 1px rgba(255,255,255,.5), 0 2px 6px rgba(0,50,110,.35) !important;
+  text-shadow: 0 1px 0 #fff;
+}
+.button--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f4fcff 0%, #c6ecff 46%, #84d4ff 50%, #b8ecff 100%) !important;
+  border-color: #2f9de6 !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 16px rgba(60,200,255,.9) !important;
+}
+.button--primary:active:not(:disabled) {
+  background: linear-gradient(180deg, #a5dcff, #64c0f5 50%, #3caaf0 51%, #8fd2fb) !important;
+}
+
+.button--outline,
+.button--dark,
+.button--secondary {
+  color: #fff !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.48) 0%, rgba(255,255,255,.14) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.14) 100%),
+    rgba(20, 110, 200, .55) !important;
+  backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.7) !important;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 6px rgba(0,50,130,.25), 0 2px 8px rgba(0,45,110,.35) !important;
+  text-shadow: var(--aero-text-shadow);
+}
+.button--outline:hover:not(:disabled),
+.button--dark:hover:not(:disabled),
+.button--secondary:hover:not(:disabled) {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.2) 100%),
+    rgba(40, 170, 245, .70) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 16px rgba(90,220,255,.85) !important;
+}
+
+.button--danger {
+  background-color: #b5321a !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.10) 48%, rgba(0,0,0,.06) 50%, rgba(255,255,255,.06) 100%) !important;
+  border: 1px solid #ffe0d8 !important;
+  color: #fff !important;
+  text-shadow: 0 1px 1px rgba(90,10,0,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 8px rgba(120,20,0,.35) !important;
+}
+
+/* ---------- Fields ---------- */
+.text-field-container__text-field,
+.text-field-container__text-field--primary,
+.text-field-container__text-field--dark,
+.select-field--primary,
+.select-field--dark,
+.title-bar-search,
+.disc-field__trigger,
+.rich-text-editor,
+.game-details__review-score-select {
+  background: linear-gradient(180deg, rgba(0,40,95,.40), rgba(20,100,185,.25)) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 2px 5px rgba(0,25,70,.45), 0 1px 0 rgba(255,255,255,.35) !important;
+}
+.text-field-container__text-field:focus-within {
+  border-color: #aef0ff !important;
+  box-shadow: inset 0 2px 5px rgba(0,25,70,.45), 0 0 14px rgba(110,230,255,.9) !important;
+}
+
+.checkbox-field__checkbox,
+.radio-field__control {
+  background: linear-gradient(180deg, #ffffff, #d6ecfb) !important;
+  border: 1px solid #5a9bd0 !important;
+  box-shadow: inset 0 1px 2px rgba(0,40,90,.3) !important;
+  color: #0a6ad0 !important;
+}
+
+/* ---------- Text ---------- */
+h1, h2, h3, h4,
+.settings-section__title,
+.description-header,
+.sidebar-section__header {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,35,90,.7), 0 0 14px rgba(150,230,255,.45);
+}
+p, span, label, li { text-shadow: 0 1px 2px rgba(0, 35, 90, .35); }
+a { color: #c8f4ff; }
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,.24)) !important;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #f0faff 0%, #bfe4fb 48%, #8ccbf2 52%, #cbeafc 100%) !important;
+  border: 1px solid #5ba3da;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #f6fdff 0%, #a8e6ff 48%, #4fc2f6 52%, #a8e6ff 100%) !important;
+}
+
+::selection { background-color: #0a5fb4; color: #fff; }
+
+/* ---------- Field readability ---------- */
+input, textarea { color: #ffffff !important; }
+input::placeholder,
+textarea::placeholder {
+  color: rgba(225, 245, 255, .85) !important;
+  text-shadow: 0 1px 2px rgba(0, 35, 90, .6);
+}
+
+/* collapsed description fade: blue instead of black */
+.game-details__description--collapsed::after,
+.epic-install-modal__extras-scroll::after {
+  background: linear-gradient(transparent, rgba(60, 160, 235, .55)) !important;
+}
+
+/* text contrast on glass */
+.settings__sidebar *, .sidebar *, .settings__content *:not(.button--primary) {
+  text-shadow: 0 1px 2px rgba(0, 30, 80, .8), 0 0 8px rgba(0, 60, 140, .4);
+}
+
+/* ---------- Game hero panel: clear transparent glass (no blue) ---------- */
+.hero-panel,
+.hero-panel--stuck {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.05) 100%),
+    rgba(255, 255, 255, .04) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.85),
+    inset 0 -1px 1px rgba(255,255,255,.2),
+    0 8px 24px rgba(0,0,0,.25) !important;
+  border-radius: 14px !important;
+}
+.hero-panel { border-radius: 0 0 14px 14px !important; }
+.hero-panel--stuck { background-color: rgba(255,255,255,.08) !important; }
+
+.hero-panel .button,
+.hero-panel .button--outline,
+.hero-panel .button--dark,
+.hero-panel .button--secondary,
+.hero-panel .button--primary,
+.game-details__cloud-sync-button,
+.game-details__edit-custom-game-button {
+  color: #fff !important;
+  background-color: rgba(0, 0, 0, .38) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.06) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.06) 100%) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  border: 1px solid rgba(255,255,255,.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 8px rgba(0,0,0,.3) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+.hero-panel .button:hover:not(:disabled),
+.game-details__cloud-sync-button:hover,
+.game-details__edit-custom-game-button:hover {
+  background-color: rgba(0, 0, 0, .28) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.36) 0%, rgba(255,255,255,.12) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.10) 100%) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 14px rgba(255,255,255,.45) !important;
+}
+.hero-panel * { text-shadow: 0 1px 2px rgba(0,0,0,.65); }
+
+/* ---------- Motion effects (only when the user allows motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .game-item,
+  .vertical-cover-card,
+  .library-game-card__wrapper,
+  .catalogue-card,
+  .screenshot-card,
+  .drive-card {
+    transition: transform .22s cubic-bezier(.2,.9,.3,1.3), box-shadow .22s ease, border-color .22s ease !important;
+  }
+  .game-item:hover,
+  .vertical-cover-card:hover,
+  .library-game-card__wrapper:hover,
+  .catalogue-card:hover,
+  .screenshot-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* ==========================================================
+   ACHIEVEMENT NOTIFICATION — liquid glass "Aero bubble"
+   1) a round bubble bounces in (trophy inside)
+   2) it stretches into a glass capsule
+   3) a light sweep crosses the capsule, bubbles rise
+   ========================================================== */
+
+/* ---------- Animations ---------- */
+@keyframes aero-bubble-in {
+  0%   { width: 84px; opacity: 0; transform: scale(.2) translateY(30px); border-radius: 50%; }
+  55%  { width: 84px; opacity: 1; transform: scale(1.12) translateY(-4px); border-radius: 50%; }
+  75%  { width: 84px; transform: scale(.94) translateY(0); border-radius: 50%; }
+  100% { width: 84px; opacity: 1; transform: scale(1); border-radius: 50%; }
+}
+@keyframes aero-bubble-hold {
+  0%, 100% { width: 84px; border-radius: 50%; }
+  50%      { width: 84px; border-radius: 50%; transform: scale(1.04, .97); }
+}
+@keyframes aero-stretch {
+  0%   { width: 84px;  border-radius: 50%; }
+  60%  { width: 372px; border-radius: 26px; }
+  80%  { width: 356px; border-radius: 26px; }
+  100% { width: 360px; border-radius: 26px; }
+}
+@keyframes aero-sweep {
+  0%, 55% { transform: translateX(-160%) skewX(-22deg); opacity: 0; }
+  60%     { opacity: 1; }
+  100%    { transform: translateX(420%) skewX(-22deg); opacity: 0; }
+}
+@keyframes aero-bubbles-rise {
+  from { background-position: 18% 120%, 34% 135%, 62% 125%, 80% 140%, 92% 118%; }
+  to   { background-position: 22% -40%, 30% -60%, 66% -45%, 76% -70%, 95% -35%; }
+}
+@keyframes aero-glow-pulse {
+  0%, 100% { box-shadow: var(--ach-glow-a); }
+  50%      { box-shadow: var(--ach-glow-b); }
+}
+@keyframes aero-label-in {
+  0%   { opacity: 0; transform: translateY(-6px); letter-spacing: .5em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: .14em; }
+}
+@keyframes aero-icon-pop {
+  0%   { transform: scale(.6) rotate(-12deg); }
+  70%  { transform: scale(1.08) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes aero-chip-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(.5); }
+  70%  { opacity: 1; transform: translateY(-3px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Palette per variant ---------- */
+.achievement-notification {
+  --ach-top: #7fdcff;
+  --ach-mid: #1f9ae8;
+  --ach-deep: #0a5fbf;
+  --ach-low: #2dc2e8;
+  --ach-grass: rgba(150, 240, 80, .75);
+  --ach-ink: #ffffff;
+  --ach-sub: #e8f9ff;
+  --ach-label: "ACHIEVEMENT UNLOCKED!";
+  --ach-label-color: #fff3a8;
+  --ach-rim: rgba(255,255,255,.95);
+  --ach-glow-a: 0 0 0 1px rgba(0,80,170,.55), 0 0 18px rgba(90,210,255,.55), 0 10px 26px rgba(0,30,80,.45);
+  --ach-glow-b: 0 0 0 1px rgba(0,80,170,.55), 0 0 30px rgba(140,235,255,.9),  0 10px 26px rgba(0,30,80,.45);
+  font-family: "Segoe UI", "Frutiger", "Noto Sans", sans-serif !important;
+}
+.achievement-notification--rare {
+  --ach-top: #b8ff9a;
+  --ach-mid: #2fc46a;
+  --ach-deep: #0c8a4c;
+  --ach-low: #22c7b0;
+  --ach-grass: rgba(255, 245, 130, .6);
+  --ach-label: "RARE ACHIEVEMENT!";
+  --ach-label-color: #fffbd0;
+  --ach-glow-a: 0 0 0 1px rgba(10,110,60,.6), 0 0 18px rgba(140,255,160,.6), 0 10px 26px rgba(0,40,20,.45);
+  --ach-glow-b: 0 0 0 1px rgba(10,110,60,.6), 0 0 32px rgba(190,255,170,.95), 0 10px 26px rgba(0,40,20,.45);
+}
+.achievement-notification--platinum {
+  --ach-top: #ffffff;
+  --ach-mid: #dbe7f3;
+  --ach-deep: #a9bfd6;
+  --ach-low: #e9f2fb;
+  --ach-grass: rgba(255, 190, 245, .6);
+  --ach-ink: #123a63;
+  --ach-sub: #2d5480;
+  --ach-label: "✦ PLATINUM ✦";
+  --ach-label-color: #7a4fb8;
+  --ach-glow-a: 0 0 0 1px rgba(120,140,175,.7), 0 0 20px rgba(255,255,255,.8), 0 10px 26px rgba(0,30,80,.4);
+  --ach-glow-b: 0 0 0 1px rgba(120,140,175,.7), 0 0 34px rgba(255,230,255,1), 0 10px 26px rgba(0,30,80,.4);
+}
+
+/* ---------- The capsule ---------- */
+.achievement-notification__outer-container {
+  position: relative;
+  width: 360px;
+  border: 1.5px solid var(--ach-rim) !important;
+  border-radius: 26px;
+  overflow: hidden !important;
+  animation:
+    aero-bubble-in .5s cubic-bezier(.3,1.4,.5,1),
+    aero-bubble-hold .4s ease-in-out .5s,
+    aero-stretch .55s cubic-bezier(.3,1.2,.4,1) .9s,
+    aero-glow-pulse 2.4s ease-in-out 1.5s infinite;
+  box-shadow: var(--ach-glow-a);
+}
+
+.achievement-notification__container {
+  position: relative;
+  width: 360px !important;
+  min-height: 84px;
+  padding: 10px 18px 10px 10px !important;
+  overflow: hidden;
+  background:
+    /* Aero light ribbon */
+    radial-gradient(120% 40% at 70% 118%, rgba(255,255,255,.55), transparent 60%),
+    /* grass glow, bottom left */
+    radial-gradient(70% 70% at 6% 130%, var(--ach-grass), transparent 65%),
+    /* sky glint, top right */
+    radial-gradient(60% 90% at 104% -20%, rgba(255,255,255,.7), transparent 60%),
+    /* glass body */
+    linear-gradient(180deg, var(--ach-top) 0%, var(--ach-mid) 40%, var(--ach-deep) 62%, var(--ach-low) 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.95),
+    inset 0 -2px 2px rgba(255,255,255,.45),
+    inset 2px 0 2px rgba(255,255,255,.35),
+    inset -2px 0 2px rgba(255,255,255,.25),
+    inset 0 -14px 24px rgba(255,255,255,.18),
+    inset 0 0 30px rgba(0,40,110,.18);
+}
+
+/* curved specular highlight (top half) */
+.achievement-notification__container::before {
+  content: "";
+  position: absolute;
+  left: 6px; right: 6px; top: 3px;
+  height: 46%;
+  border-radius: 22px 22px 60% 60% / 22px 22px 18px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.18) 70%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* light sweep */
+.achievement-notification__container::after {
+  content: "";
+  position: absolute;
+  top: -20%; bottom: -20%;
+  left: 0;
+  width: 70px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  animation: aero-sweep 3.2s ease-in-out 1.3s infinite;
+}
+
+/* rising bubbles */
+.achievement-notification__outer-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 7px, rgba(255,255,255,.55) 8.5px, transparent 9.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 4px, rgba(255,255,255,.55) 5.5px, transparent 6.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1.5px, rgba(255,255,255,.35) 2.5px, rgba(255,255,255,.08) 9px, rgba(255,255,255,.55) 10.5px, transparent 11.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 3px, rgba(255,255,255,.55) 4.5px, transparent 5.5px),
+    radial-gradient(circle at 35% 35%, #fff 0, #fff 1px, rgba(255,255,255,.35) 2px, rgba(255,255,255,.08) 5px, rgba(255,255,255,.55) 6.5px, transparent 7.5px);
+  background-size: 20px 20px, 13px 13px, 24px 24px, 11px 11px, 15px 15px;
+  background-repeat: no-repeat;
+  animation: aero-bubbles-rise 4.5s linear 1.2s infinite;
+  opacity: .9;
+}
+
+/* ---------- Content ---------- */
+.achievement-notification__content {
+  position: relative;
+  z-index: 2;
+  gap: 14px !important;
+}
+
+/* icon in a curved glass bezel */
+.achievement-notification__icon {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  flex: 0 0 64px !important;
+  border-radius: 18px !important;
+  border: 2px solid #fff !important;
+  background-color: rgba(255,255,255,.25) !important;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.35),
+    0 0 0 4px rgba(0,70,150,.45),
+    0 4px 10px rgba(0,30,80,.55),
+    0 0 16px rgba(170,240,255,.8) !important;
+  object-fit: cover;
+  animation: aero-icon-pop .5s cubic-bezier(.3,1.5,.5,1) .95s both;
+}
+/* icon reflection */
+.achievement-notification__content::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 2px;
+  width: 64px; height: 30px;
+  border-radius: 16px 16px 50% 50% / 16px 16px 10px 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.05));
+  pointer-events: none;
+  z-index: 3;
+  animation: aero-icon-pop .5s cubic-bezier(.3,1.5,.5,1) .95s both;
+}
+
+.achievement-notification__text-container { gap: 2px !important; }
+
+/* custom label */
+.achievement-notification__text-container::before {
+  content: var(--ach-label);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--ach-label-color);
+  text-shadow: 0 1px 1px rgba(0,25,70,.95), 0 0 6px rgba(0,40,110,.75), 0 0 12px rgba(255,255,255,.35);
+  animation: aero-label-in .5s ease-out 1s both;
+}
+
+.achievement-notification__title {
+  color: var(--ach-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0,40,100,.75), 0 0 10px rgba(200,245,255,.6);
+}
+.achievement-notification__description {
+  color: var(--ach-sub) !important;
+  font-size: 13px !important;
+  text-shadow: 0 1px 1px rgba(0,40,100,.6);
+}
+.achievement-notification--platinum .achievement-notification__title,
+.achievement-notification--platinum .achievement-notification__description {
+  text-shadow: 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* ---------- "Bubble" phase: shiny trophy ---------- */
+.achievement-notification__dark-overlay {
+  top: 10px !important; left: 10px !important;
+  width: 64px !important; height: 64px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--ach-top) 30%, var(--ach-deep) 100%) !important;
+}
+.achievement-notification__trophy-overlay {
+  top: 24px !important; left: 24px !important;
+  background: linear-gradient(180deg, #fff8c8 0%, #ffd23f 50%, #f0a400 100%) !important;
+  filter: drop-shadow(0 0 6px rgba(255,240,160,.95));
+}
+.achievement-notification__ellipses-overlay {
+  top: 10px !important; left: 10px !important;
+  filter: hue-rotate(160deg) brightness(1.6) saturate(1.4);
+}
+
+/* ---------- Points chip: glossy orb ---------- */
+.achievement-notification__chip {
+  height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background-color: #0a5fb4 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #2bb8f5 0%, #0a74d0 55%, #0a5fb4 100%) !important;
+  border: 1.5px solid #fff !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(0,80,170,.6), 0 0 12px rgba(100,220,255,.9), 0 3px 6px rgba(0,30,80,.4) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .achievement-notification__chip {
+    animation: chip-stand-by .9s ease-in-out, aero-chip-in .5s cubic-bezier(.3,1.5,.5,1) 1.1s both !important;
+  }
+}
+.achievement-notification__chip__icon { color: #fff !important; filter: drop-shadow(0 1px 1px rgba(0,40,100,.6)); }
+.achievement-notification__chip__label {
+  color: #fff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0,40,100,.8);
+}
+.achievement-notification--platinum .achievement-notification__chip {
+  background-color: #5a3fb0 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #b98cf0 0%, #6a4fc8 55%, #5a3fb0 100%) !important;
+}
+.achievement-notification--rare .achievement-notification__chip {
+  background-color: #0b7040 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #3fcf6a 0%, #0c8a4c 55%, #0b7040 100%) !important;
+}
+
+/* closing: the capsule floats away and fades */
+.achievement-notification--closing .achievement-notification__outer-container {
+  animation: content-out .45s ease-in-out forwards !important;
+}
+
+.achievement-notification--platinum .achievement-notification__text-container::before {
+  text-shadow: 0 1px 0 #fff, 0 0 8px rgba(255, 200, 255, .9);
+}
+
+/* ---- HIDDEN achievement: sky -> grass gradient, like the wallpaper ---- */
+.achievement-notification--hidden {
+  --ach-label: "✧ SECRET ACHIEVEMENT ✧";
+  --ach-label-color: #f4ffd8;
+  --ach-glow-a: 0 0 0 1px rgba(10,90,140,.6), 0 0 18px rgba(120,240,200,.6), 0 10px 26px rgba(0,40,60,.45);
+  --ach-glow-b: 0 0 0 1px rgba(10,90,140,.6), 0 0 32px rgba(170,255,190,.95), 0 10px 26px rgba(0,40,60,.45);
+}
+.achievement-notification--hidden .achievement-notification__container {
+  background:
+    /* glossy hills at the bottom */
+    radial-gradient(90% 55% at 25% 135%, rgba(215,255,140,.95) 0%, rgba(120,215,50,.85) 45%, transparent 70%),
+    radial-gradient(80% 50% at 90% 140%, rgba(190,255,110,.9) 0%, rgba(70,180,40,.8) 45%, transparent 72%),
+    /* sun, top right */
+    radial-gradient(45% 80% at 100% -10%, rgba(255,255,240,.85), transparent 60%),
+    /* sky */
+    linear-gradient(180deg, #1a7fe0 0%, #35aef2 35%, #6fd6f8 58%, #7fe08a 80%, #3fae2a 100%) !important;
+}
+.achievement-notification--hidden .achievement-notification__chip {
+  background-color: #0a5fb4 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
+    radial-gradient(120% 120% at 50% 120%, #2fc4a8 0%, #0a74d0 55%, #0a5fb4 100%) !important;
+}
+.achievement-notification--hidden .achievement-notification__hidden-icon { opacity: .9 !important; }
+.achievement-notification--hidden .achievement-notification__dark-overlay {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #7fe6ff 30%, #3fae2a 100%) !important;
+}
+.achievement-notification--hidden .achievement-notification__description {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 60, 20, .9), 0 0 6px rgba(0, 80, 40, .7);
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .achievement-notification,
+  .achievement-notification *,
+  .achievement-notification *::before,
+  .achievement-notification *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+  #root::before,
+  .achievement-notification__container::after,
+  .achievement-notification__outer-container::after { animation: none !important; }
+}
