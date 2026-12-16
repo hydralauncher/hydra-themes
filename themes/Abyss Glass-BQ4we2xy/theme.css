@@ -1,20 +1,4 @@
-/*
-  Abyss Glass — volumetric teal glass theme for Hydra Launcher (Neo / v5+)
-  Original prompted with grok :p
-  Updated for Hydra Neo class map (title-bar only, no bottom-panel, simple-card, etc.)
 
-  Palette: abyss #063437 → mid #087678 → cyan #35B8B2 → glow #70D7CF → frost #E5F4EF
-
-  Achievement rarities:
-    default  → teal glass
-    rare     → gold / amber
-    platinum → bright cyan
-    hidden   → muted deep teal
-
-  Apply (dev):
-    HYDRA_DEV_THEME_CSS=path/to/theme.css cargo run -p hydra-gpui
-  Or paste into the theme editor once Appearance settings return.
-*/
 
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 
@@ -771,4 +755,15 @@ textarea {
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* Keep the game-details side rail free of composited blur/shadow flicker. */
+.content-sidebar,
+.content-sidebar *,
+.content-sidebar *::before,
+.content-sidebar *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
