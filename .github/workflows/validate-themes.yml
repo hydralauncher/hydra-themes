@@ -4,7 +4,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# No `paths` filter: `validate-themes` is a required status check, so it has to
+# report on every PR. Author lookups against the API are limited to the theme
+# folders changed by the PR, so PRs that don't touch themes make no API calls.
 on: pull_request
+
+permissions:
+  contents: read
 
 jobs:
   validate-themes:
@@ -13,6 +19,23 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # setup-yarn checks the repository out again with --depth=1, which makes it
+      # shallow and drops the merge base, so list the changed themes before it runs.
+      - name: List changed themes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Fail the check if `git diff` fails instead of validating nothing.
+          set -o pipefail
+          # Theme folders touched by the PR (renames show up as delete + add).
+          git diff --name-only --no-renames -z "$BASE_SHA...$HEAD_SHA" -- themes/ \
+            | cut -z -d/ -f2 | sort -zu | tr '\0' '\n' > "$RUNNER_TEMP/changed-themes"
+          printf 'Changed theme folders:\n'
+          cat "$RUNNER_TEMP/changed-themes"
 
       - name: Install Node.js
         uses: actions/setup-node@v4
@@ -24,4 +47,7 @@ jobs:
 
       - name: Validate themes
         run: |
+          # Written by "List changed themes"; a missing file fails the check.
+          CHANGED_THEMES="$(cat "$RUNNER_TEMP/changed-themes")"
+          export CHANGED_THEMES
           yarn validate-themes
