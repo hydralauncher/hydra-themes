@@ -1,0 +1,819 @@
+/* ==========================================
+   HYDRA - HOLLOW KNIGHT THEME
+   by pekkasz
+   ========================================== */
+
+/* VARIABLES */
+:root {
+  --bg-main: #080d16;
+  --bg-secondary: #0d1724;
+  --bg-card: rgba(13, 26, 40, 0.82);
+  --bg-hover: rgba(40, 75, 100, 0.75);
+
+  --accent: #83c9e8;
+  --accent-glow: #4b9fca;
+
+  --text-main: #d4e1e9;
+  --text-muted: #718697;
+
+  --border: rgba(131, 201, 232, 0.16);
+}
+
+/* GLOBAL */
+* {
+  font-family: "Inter", sans-serif;
+}
+
+html,
+body,
+#root,
+#app {
+  background: transparent !important;
+}
+
+/* WALLPAPER */
+body {
+  background-image:
+    linear-gradient(
+      rgba(5, 10, 18, 0.48),
+      rgba(5, 10, 18, 0.68)
+    ),
+    url("https://raw.githubusercontent.com/Pekkasz/hydra-hollow-knight/main/hollow-knight-blue-butterflies-htthva79qwf3msbg.jpg") !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* HEADER */
+.header,
+.auto-update-sub-header {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/*Profile*/
+
+
+
+/* SIDEBAR */
+.sidebar {
+  background: rgba(8, 13, 22, 0.25) !important;
+  border-right: 0 !important;
+  color: var(--text-main);
+}
+
+.sidebar-section {
+  background: rgba(8, 13, 22, 0.25) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+.sidebar-section__content {
+  background: rgba(8, 13, 22, 0.65) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* MAIN CONTENT */
+.container__content {
+  background: transparent !important;
+  color: var(--text-main);
+}
+
+/* BOTTOM PANEL */
+.bottom-panel {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-top: 0 !important;
+}
+
+/* SETTINGS */
+.settings__sidebar {
+  background: rgba(8, 13, 22, 0.35) !important;
+  border-right: 0 !important;
+  color: var(--text-main);
+}
+
+.settings__panel {
+  background: rgba(13, 23, 36, 0.45) !important;
+  color: var(--text-main);
+  border: 0 !important;
+}
+
+.settings__sidebar * {
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.settings__content {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border-color: var(--border) !important;
+}
+
+.settings__content * {
+  border-color: var(--border);
+}
+
+.settings-download-sources__item {
+  background: rgba(13, 26, 40, 0.35) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease;
+}
+
+.settings-download-sources__item:hover {
+  background: rgba(40, 75, 100, 0.55) !important;
+}
+
+.settings-download-sources__item * {
+  color: inherit;
+}
+
+/* SEARCH FIELD */
+.text-field-container__text-field,
+.text-field-container__text-field--dark {
+  background: rgba(11, 20, 32, 0.75) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.text-field-container__text-field:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.2);
+}
+
+.text-field-container__text-field::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* BUTTONS */
+.button.button--outline {
+    display: inline-flex !important;
+    background: rgba(13, 26, 40, 0.85) !important;
+    border: 1px solid rgba(131, 201, 232, 0.35) !important;
+    color: #83c9e8 !important;
+    transition: all 0.2s ease;
+}
+
+.button.button--outline:hover {
+    background: rgba(131, 201, 232, 0.15) !important;
+    border-color: #83c9e8 !important;
+}
+
+.button {
+  background: linear-gradient(135deg, #294d68, #183047);
+  color: #d9edf8;
+  border: 1px solid rgba(131, 201, 232, 0.2);
+  border-radius: 4px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #39799d, #244c69);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(75, 159, 202, 0.2);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SELECT FIELD */
+.select-field.select-field--primary {
+  background: rgba(131, 201, 232, 0.10) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.2) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+
+.select-field.select-field--primary:hover,
+.select-field.select-field--primary:focus {
+  background: rgba(131, 201, 232, 0.18) !important;
+  border-color: var(--accent) !important;
+}
+
+.select-field__option {
+  background: rgba(13, 26, 40, 0.95) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+}
+
+.select-field__option:hover,
+.select-field__option[aria-selected="true"],
+.select-field__option:checked {
+  background: rgba(57, 121, 157, 0.65) !important;
+  color: #ffffff !important;
+}
+
+.catalogue-mode-toggle {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* REQUIREMENTS */
+.button.button--primary.requirement__button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 26, 40, 0.25) !important;
+    color: #d4e1e9 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease;
+}
+
+.button.button--primary.requirement__button:hover {
+    background: rgba(131, 201, 232, 0.12) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* VOTE BUTTONS */
+.game-details__vote-button--upvote,
+.game-details__vote-button--downvote {
+  background: rgba(131, 201, 232, 0.12) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease;
+}
+
+.game-details__vote-button--upvote:hover,
+.game-details__vote-button--downvote:hover {
+  background: rgba(131, 201, 232, 0.25) !important;
+}
+
+/* DESCRIPTION */
+.description-header {
+  background: transparent !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* CHECKBOX */
+.checkbox-field__checkbox {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  box-sizing: border-box !important;
+  background: rgba(131, 201, 232, 0.12) !important;
+  border: 1px solid rgba(131, 201, 232, 0.35) !important;
+  border-radius: 4px;
+  accent-color: var(--accent);
+}
+
+.checkbox-field__checkbox:checked {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* TOAST */
+.toast {
+    background: rgba(10, 10, 12, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #e8e8e8 !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none !important;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 13, 22, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #29445b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* TEXT SELECTION */
+::selection {
+  background: var(--accent);
+  color: #080d16;
+}
+
+/* TITLE BAR */
+.title-bar,
+.title-bar * {
+  color: var(--text-main) !important;
+}
+
+.title-bar {
+  background: rgba(8, 13, 22, 0.25) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.title-bar-search {
+  background: rgba(8, 13, 22, 0.25) !important;
+  color: var(--text-main) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.title-bar-search input {
+  background: transparent !important;
+  color: var(--text-main) !important;
+}
+
+.title-bar-search input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.title-bar-search--focused {
+  background: rgba(131, 201, 232, 0.08) !important;
+  border-color: rgba(131, 201, 232, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 0 8px rgba(75, 159, 202, 0.12) !important;
+}
+
+/* HOTKEY */
+.settings-screenshots__keycap {
+  background: rgba(131, 201, 232, 0.12) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.25) !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+}
+
+/* BANNER OVERLAY */
+.hero {
+  display: block !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.50);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* GAME ITEM */
+.game-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* FILTER SECTION */
+.filter-section__button,
+.filter-section__button * {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.filter-section__button {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+}
+
+.filter-section__button::before,
+.filter-section__button::after {
+  background: transparent !important;
+}
+
+.filter-section.proton-compatibility-section,
+.filter-section.release-year-section,
+.filter-section {
+  background: rgba(8, 13, 22, 0.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.filter-section__content {
+  background: rgba(8, 13, 22, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* RADIO */
+.radio-field__control {
+  background: rgba(131, 201, 232, 0.12) !important;
+  border: 1px solid rgba(131, 201, 232, 0.35) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  accent-color: var(--accent) !important;
+}
+
+.radio-field__control:checked {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* GAME DETAILS */
+.game-details__description-container {
+  background: rgba(8, 13, 22, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* SCROLLABLE CONTAINER */
+.scrollableDiv {
+  border: 1px solid rgba(131, 201, 232, 0.22) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.10) !important;
+}
+
+/* SEARCH DROPDOWN */
+.search-dropdown {
+  background: rgba(8, 18, 30, 0.25) !important;
+  color: var(--text-main) !important;
+  border: 1px solid rgba(131, 201, 232, 0.12) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-dropdown * {
+  color: var(--text-main);
+}
+
+.search-dropdown [aria-selected="true"],
+.search-dropdown [role="option"]:hover {
+  background: rgba(75, 159, 202, 0.2) !important;
+}
+
+/* SIDEBAR FILTER MENU */
+.sidebar-filter-menu__content {
+  background: rgba(8, 18, 30, 0.35) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(131, 201, 232, 0.12) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  color: var(--text-main) !important;
+}
+
+.sidebar-filter-menu__column,
+.sidebar-filter-menu__group {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+}
+
+/* SETTINGS EMULATION */
+.settings-emulation__cards {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* LOADING SKELETON */
+.react-loading-skeleton {
+  background-color: rgba(13, 26, 40, 0.45) !important;
+  background-image: none !important;
+  border: 1px solid rgba(131, 201, 232, 0.16) !important;
+}
+
+.react-loading-skeleton::after {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    90deg,
+    rgba(13, 26, 40, 0),
+    rgba(131, 201, 232, 0.14),
+    rgba(13, 26, 40, 0)
+  ) !important;
+}
+
+/* GAME DETAILS HERO PANEL */
+.game-details__hero-panel,
+.hero-panel__container,
+.hero-panel__container > * {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.hero-panel__container {
+  background: rgba(8, 13, 22, 0.20) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 0px solid rgba(131, 201, 232, 0.22) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 10px rgba(75, 159, 202, 0.10) !important;
+}
+
+.hero-panel-actions__action.button--outline {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0px solid rgba(131, 201, 232, 0.35) !important;
+  color: #e6f6ff !important;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-panel-actions__action.button--outline * {
+  color: inherit !important;
+}
+
+.hero-panel-actions__action.button--outline:hover {
+  background: rgba(131, 201, 232, 0.12) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.modal {
+    background: rgba(8, 8, 12, 0.75) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.repacks-modal__repack-button {
+    background: rgba(15, 15, 18, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.repacks-modal__repack-button:hover {
+    background: rgba(35, 35, 40, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.text-field-container__text-field--primary {
+    background: rgba(15, 15, 18, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #e8e8e8 !important;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.text-field-container__text-field--primary:focus {
+    background: rgba(15, 15, 18, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    outline: none;
+}
+
+button.button.button--outline.repacks-modal__filter-toggle {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+}
+
+button.button.button--outline.repacks-modal__filter-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/*leaderboard*/
+
+.leaderboard-controls__selector.leaderboard-controls__selector--icons {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.10) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.leaderboard-controls__selector.leaderboard-controls__selector--icons:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/*Downloader*/
+.download-settings-modal__downloaders-list-wrapper {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none !important;
+}
+
+/*explorer*/
+
+button.button.button--outline.download-settings-modal__change-path-button {
+    background-color: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-settings-modal__change-path-button:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--primary {
+    background: rgba(15, 15, 18, 0.55) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--primary:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/*Download*/
+.download-group__hero-content {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    box-shadow: none !important;
+    
+}
+
+button.button.button--outline.download-group__glass-btn {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-group__glass-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--outline.download-group__simple-menu-btn {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline.download-group__simple-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+button.button.button--danger {
+    background: rgba(180, 35, 35, 0.35) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 100, 100, 0.25) !important;
+    color: #ffbaba !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--danger:hover {
+    background: rgba(180, 35, 35, 0.55) !important;
+    border-color: rgba(255, 100, 100, 0.45) !important;
+}
+
+button.button.button--outline {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.button.button--outline:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/*library*/
+.library-category-filter__container {
+    background: rgba(15, 15, 18, 0.40) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: none;
+}
+
+.library-toolbar-menu__trigger {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e8e8e8 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.library-toolbar-menu__trigger:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/*radix*/
+
+[data-radix-popper-content-wrapper] > * {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/*leaderboard*/
+.leaderboards__selector-options {
+    background: rgba(15, 15, 18, 0.45) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 8px;
+    color: #e8e8e8;
+    box-shadow: none !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.leaderboard-row.leaderboard-row--with-action.leaderboard-row--strip.leaderboard-row--table {
+    background: rgba(15, 15, 18, 0.40) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #e8e8e8 !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: none !important;
+}
+
+.leaderboards__selector-option.leaderboards__selector-option--selected {
+    background: rgba(255, 255, 255, 0.10) !important;
+    background-image: none !important;
+    border: 0px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
