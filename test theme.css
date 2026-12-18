@@ -1,0 +1,20 @@
+:root {
+  --bg-primary: #0f1117;
+  --bg-secondary: #181b24;
+  --accent-color: #7c5cff;
+  --text-primary: #f3f4f8;
+  --border-radius: 10px;
+}
+
+body,
+#root,
+.app-container {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+button,
+.btn,
+[role="button"] {
+  border-radius: var(--border-radius);
+}
