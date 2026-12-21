@@ -1,0 +1,210 @@
+/*
+ * Xbox Night | Unofficial PC theme for Hydra Neo 5
+ * Xbox mark: Microsoft, via https://commons.wikimedia.org/wiki/File:Xbox_2019_horizontal.svg
+ * The vector is embedded so the launcher can draw the brand offline.
+ */
+:root {
+  --canvas: #070808;
+  --rail: #101111;
+  --surface: #181919;
+  --raised: #222323;
+  --hover: #2c2e2d;
+  --line: #303231;
+  --text: #fafafa;
+  --secondary: #c4c8c5;
+  --green: #52e45e;
+  --selected: #19331f;
+  --action: #107c10;
+}
+
+html, body, #root, main, .container, .container__content {
+  background-color: var(--canvas);
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  color: var(--secondary);
+}
+h2, h3, .sidebar-profile__button-title, .home__title, .game-card__title,
+.game-item__details > span, .download-group__simple-title, .filter-section__title,
+.profile-hero__display-name, .achievements__item-title, .notification-item__title {
+  color: var(--text);
+}
+a.link:hover, .home__title-icon, .home__icon-wrapper,
+.game-details__vote-button--active, .sidebar-profile__button-game-running-title small {
+  color: var(--green);
+}
+
+/* Title bar and search */
+.title-bar, .window-title-bar {
+  background-color: #090a09;
+  border-bottom: 1px solid #232623;
+}
+.title-bar__brand h4 { font-size: 0px; }
+.title-bar__brand h4::before {
+  content: "";
+  display: inline-block;
+  width: 89px;
+  height: 26px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDI5MS45Nzk2NSIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjkxLjk3OTY1Ij48ZyB0cmFuc2Zvcm09InNjYWxlKDEuMTU4MDg1NSkiPjxwYXRoIGZpbGw9IiNmYWZhZmEiIGQ9Im0gNDQwLjc0MTk4LDIwNC40MTQxMSBoIC0yNS45Mjc5NSBsIC00NC41ODM0NCwtNjEuNjU3OTMgLTQ0Ljg5OTYyLDYxLjY1NzkzIGggLTI1LjkyNzk1IGwgNTcuNTQ3NCwtNzkuMzY0ODIgLTUyLjgwNDQ5LC03My4wNDA5NCBoIDI1LjkyNzk2IGwgNDAuMTU2Nyw1NS4zMzQwNCA0MC4xNTY3MiwtNTUuMzM0MDQgaCAyNS45Mjc5NSBsIC01My4xMjA2OSw3My4wNDA5NCB6IG0gMTM0LjY5ODg3LC00My4zMTg2NSBjIDAsMTMuMjgwMTcgLTQuNDI2NzIsMjQuMDMwNzkgLTEzLjI4MDE3LDMxLjYxOTQ1IC04Ljg1MzQ0LDcuNTg4NjcgLTIxLjUwMTIzLDExLjY5OTIgLTM3Ljk0MzM0LDExLjY5OTIgaCAtNzEuMTQzNzggdiAtNjcuOTgxODIgaCAtMzQuMTQ5MDEgbCAxNC4yMjg3NiwtMTkuNjA0MDYgaCAxOS45MjAyNSBWIDUyLjAwODM1IGggNjguMjk4MDIgYyAxNS40OTM1MywwIDI3LjE5MjczLDMuNzk0MzQgMzUuNDEzNzksMTEuMDY2OCA4LjIyMTA2LDcuMjcyNDggMTIuMzMxNTksMTcuMDc0NTEgMTIuMzMxNTksMjguNzczNzEgMCwxNC41NDQ5NCAtNi42NDAwOSwyNS45Mjc5NSAtMTkuOTIwMjUsMzMuMjAwNDMgOC41MzcyNSwzLjE2MTk0IDE0Ljg2MTE0LDguMjIxMDUgMTkuMjg3ODYsMTQuMjI4NzUgNC43NDI5Miw2LjAwNzY5IDYuOTU2MjgsMTMuNTk2MzYgNi45NTYyOCwyMS44MTc0MiB6IG0gLTk5LjI4NTA5LC00My45NTEwNCBoIDQzLjYzNDg2IGMgOC44NTM0NCwwIDE1LjQ5MzUyLC0xLjg5NzE2IDE5LjkyMDI1LC02LjAwNzY5IDQuNDI2NzIsLTMuNzk0MzQgNi42NDAwOCwtOS44MDIwMyA2LjY0MDA4LC0xNy43MDY5IDAsLTYuNjQwMDkgLTIuMjEzMzYsLTEyLjAxNTM5IC02Ljk1NjI3LC0xNS44MDk3MiAtNC40MjY3MywtMy43OTQzNCAtMTEuMDY2ODEsLTUuNjkxNSAtMTkuNjA0MDYsLTUuNjkxNSBoIC00My42MzQ4NiB6IG0gNzUuODg2Nyw0My4zMTg2NSBjIDAsLTcuOTA0ODYgLTIuNTI5NTYsLTE0LjIyODc1IC03LjI3MjQ4LC0xOC4wMjMwOCAtNC43NDI5MiwtNC4xMTA1MyAtMTIuMDE1MzksLTYuMDA3NyAtMjEuNTAxMjMsLTYuMDA3NyBoIC00Ny4xMTI5OSB2IDQ3Ljc0NTM3IGggNDYuNzk2OCBjIDkuMTY5NjQsMCAxNi40NDIxMiwtMi4yMTMzNiAyMS41MDEyMiwtNi4wMDc2OSA1LjA1OTEyLC00LjExMDUzIDcuNTg4NjgsLTEwLjExODIzIDcuNTg4NjgsLTE3LjcwNjkgeiBtIDE4MC4yMzA4NywtMzIuMjUxODQgYyAwLDExLjY5OTE5IC0xLjU4MDk2LDIyLjc2NjAxIC01LjA1OTExLDMyLjI1MTg0IC0zLjQ3ODEzLDkuNDg1ODQgLTguNTM3MjQsMTguMDIzMDkgLTE1LjE3NzMzLDI1LjI5NTU3IC02Ljk1NjI4LDcuMjcyNDggLTE0Ljg2MTE0LDEyLjk2Mzk3IC0yMy43MTQ1OSwxNi40NDIxMSAtOC44NTM0NSwzLjc5NDM0IC0xOC45NzE2Nyw1LjM3NTMxIC0zMC4zNTQ2OCw1LjM3NTMxIC0xMS4wNjY4MSwwIC0yMS41MDEyMiwtMS44OTcxNyAtMzAuMzU0NjcsLTUuMzc1MzEgLTguODUzNDUsLTMuNzk0MzMgLTE2Ljc1ODMxLC05LjE2OTYzIC0yMy43MTQ2LC0xNi40NDIxMSAtNi45NTYyNywtNy4yNzI0OCAtMTIuMDE1MzksLTE1LjgwOTczIC0xNS40OTM1MiwtMjUuMjk1NTcgLTMuNDc4MTQsLTkuNDg1ODMgLTUuMDU5MTIsLTIwLjU1MjY1IC01LjA1OTEyLC0zMi4yNTE4NCAwLC0xMS42OTkxOSAxLjU4MDk4LC0yMi43NjYgNS4wNTkxMiwtMzIuMjUxODQgMy40NzgxMywtOS40ODU4NCA4LjUzNzI1LC0xOC4zMzkyOCAxNS40OTM1MiwtMjUuNjExNzYgNi42NDAxLC03LjI3MjQ4IDE0LjU0NDk2LC0xMi42NDc3OSAyMy43MTQ2LC0xNi40NDIxMSA4Ljg1MzQ1LC0zLjQ3ODE0IDE5LjI4Nzg2LC01LjM3NTMxIDMwLjM1NDY3LC01LjM3NTMxIDExLjA2NjgyLDAgMjEuMTg1MDQsMS44OTcxNyAzMC4zNTQ2OCw1LjM3NTMxIDguODUzNDUsMy40NzgxMyAxNy4wNzQ1LDkuMTY5NjMgMjMuNzE0NTksMTYuNDQyMTEgNi42NDAwOSw3LjI3MjQ4IDEyLjAxNTM5LDE2LjEyNTkyIDE1LjE3NzMzLDI1LjYxMTc2IDMuMTYxOTUsOS40ODU4NCA1LjA1OTExLDIwLjIzNjQ1IDUuMDU5MTEsMzIuMjUxODQgeiBtIC0xMjQuODk2ODMsMCBjIDAsMTguMDIzMDkgNC43NDI5MiwzMi4yNTE4NCAxMy45MTI1Niw0Mi42ODYyNiA5LjE2OTY0LDEwLjQzNDQzIDIxLjE4NTAzLDE1LjgwOTczIDM2LjY3ODU2LDE1LjgwOTczIDE1LjE3NzM0LDAgMjcuNTA4OTMsLTUuMzc1MyAzNi42Nzg1NywtMTUuODA5NzMgOS4xNjk2NCwtMTAuNDM0NDIgMTMuNTk2MzcsLTI0LjY2MzE3IDEzLjU5NjM3LC00Mi42ODYyNiAwLC0xOC4wMjMwOSAtNC40MjY3MywtMzIuNTY4MDMgLTEzLjU5NjM3LC00My4wMDI0NSAtOS4xNjk2NCwtMTAuNDM0NDMgLTIxLjUwMTIzLC0xNS44MDk3NCAtMzYuNjc4NTcsLTE1LjgwOTc0IC0xNS4xNzczNCwwIC0yNy41MDg5Miw1LjM3NTMxIC0zNi42Nzg1NiwxNS44MDk3NCAtOS4xNjk2NCwxMC43NTA2MSAtMTMuOTEyNTYsMjQuOTc5MzYgLTEzLjkxMjU2LDQzLjAwMjQ1IHogbSAxOTguMjUzOTUsLTMuMTYxOTQgNTMuMTIwNzUsLTczLjA0MDk0IGggLTI1LjkyODAyIGwgLTQwLjE1NjcsNTUuMzM0MDQgLTQwLjE1NjcxLC01NS4zMzQwNCBoIC0yNS45Mjc5MyBsIDUzLjEyMDY2LDczLjA0MDk0IC01Ny41NDczOCw3OS4zNjQ4MiBoIDI1LjkyNzkzIGwgNDQuNTgzNDMsLTYxLjY1NzkzIDQ0Ljg5OTYzLDYxLjY1NzkzIGggMjUuOTI3OTkgeiIvPjxwYXRoIGZpbGw9IiM1MmU0NWUiIGQ9Im0gMTI1LjkwNDM1LDEwMS4xMDAyNiBjIDAsMCAwLjMxMzk4LDAgMCwwIDM3Ljk5MTEsMjguODg1NzggMTAyLjM1NjE2LDk5Ljg0NDM1IDgyLjg4OTY1LDExOS45Mzg4MiAtMjIuMjkyMjgsMTkuNDY2NSAtNTEuMTc4MDcsMzEuMDgzNjEgLTgyLjg4OTY1LDMxLjA4MzYxIC0zMS43MTE1NiwwIC02MC45MTEzMywtMTEuNjE3MTEgLTgyLjg4OTY1LC0zMS4wODM2MSAtMTkuNzgwNDksLTIwLjA5NDQ3IDQ0Ljg5ODU2LC05MS4wNTMwNCA4Mi41NzU2OSwtMTE5LjYyNDg1IDAsLTAuMzEzOTcgMC4zMTM5NiwtMC4zMTM5NyAwLjMxMzk2LC0wLjMxMzk3IHogTSAxOTEuNTI1MzIsMTguNTI0NTggQyAxNzIuMzcyOCw2LjkwNzQ3IDE1MS4zMzY0MSwwIDEyNS45MDQzNSwwIDEwMC40NzIzMSwwIDc5LjQzNTkyLDYuOTA3NDcgNjAuMjgzMzgsMTguNTI0NTggYyAtMC4zMTM5OCwwIC0wLjMxMzk4LDAuMzEzOTggLTAuMzEzOTgsMC42Mjc5NiAwLDAuMzEzOTcgMC4zMTM5OCwwLjMxMzk3IDAuNjI3OTYsMC4zMTM5NyAyNC40OTAxMiwtNS4zMzc1OSA2MS41MzkyOCwxNS42OTg4IDY0Ljk5MzAzLDE3Ljg5NjYzIGggMC4zMTM5NiAwLjMxMzk4IGMgMy40NTM3MywtMi4xOTc4MyA0MC41MDI4OSwtMjMuMjM0MjIgNjQuOTkzMDMsLTE3Ljg5NjYzIDAuMzEzOTYsMCAwLjYyNzk1LDAgMC42Mjc5NSwtMC4zMTM5NyAwLC0wLjMxMzk4IDAsLTAuNjI3OTYgLTAuMzEzOTksLTAuNjI3OTYgeiBNIDM3LjY3NzExLDM2LjEwNzI0IGMgLTAuMzEzOTgsMCAtMC4zMTM5OCwwLjMxMzk3IC0wLjYyNzk0LDAuMzEzOTcgQyAxNC4xMjg5Miw1OS4zNDE0NiAwLDkxLjA1MzAzIDAsMTI1LjkwNDM2IGMgMCwyOC41NzE4MiA5LjczMzI1LDU1LjI1OTc3IDI1Ljc0NjAzLDc2LjI5NjE1IDAsMC4zMTM5OCAwLjMxMzk3LDAuMzEzOTggMC42Mjc5NCwwLjMxMzk4IDAuMzEzOTksMCAwLjMxMzk5LC0wLjMxMzk4IDAsLTAuNjI3OTUgQyAxNi42NDA3MiwxNzIuMDU4ODIgNjUuOTM0OTUsMTAwLjE1ODMzIDkxLjM2Nyw3MC4wMTY2NCBsIDAuMzEzOTcsLTAuMzEzOTcgYyAwLC0wLjMxMzk5IDAsLTAuMzEzOTkgLTAuMzEzOTcsLTAuMzEzOTkgQyA1Mi43NDc5NiwzMS4wODM2MSAzOS44NzQ5NCwzNS4xNjUzMSAzNy42NzcxMSwzNi4xMDcyNCBaIG0gMTIyLjc2NDYsMzIuOTY3NDcgLTAuMzEzOTgsMC4zMTM5NyBjIDAsMCAwLDAuMzEzOTkgMC4zMTM5OCwwLjMxMzk5IDI1LjQzMjA1LDMwLjE0MTY4IDc0LjQxMjMsMTAyLjA0MjE4IDY0Ljk5MzAzLDEzMS44Njk5IHYgMC42Mjc5NCBjIDAuMzEzOTcsMCAwLjYyNzk0LDAgMC42Mjc5NCwtMC4zMTM5NyAxNi4wMTI3OCwtMjEuMDM2MzkgMjUuNzQ2MDMsLTQ3LjcyNDM1IDI1Ljc0NjAzLC03Ni4yOTYxNSAwLC0zNC44NTEzNCAtMTQuMTI4OTIsLTY2LjU2MjkxIC0zNy4zNjMxNCwtODkuNDgzMTUgLTAuMzEzOTYsLTAuMzEzOTkgLTAuMzEzOTYsLTAuMzEzOTkgLTAuNjI3OTUsLTAuMzEzOTkgLTEuODgzODUsLTAuNjI3OTQgLTE0Ljc1Njg3LC00LjcwOTY0IC01My4zNzU5MSwzMy4yODE0NiB6Ii8+PC9nPjwvc3ZnPg==");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.navigation-arrows__button, .title-bar__big-picture { color: var(--secondary); }
+.navigation-arrows__button:hover, .title-bar__big-picture:hover {
+  color: var(--green);
+  background-color: var(--raised);
+}
+.header__search, .text-field-container__text-field, .select-field {
+  background-color: var(--raised);
+  border: 1px solid #393b39;
+  border-radius: 6px;
+  color: var(--text);
+}
+.header__search:focus, .header__search--focused,
+.text-field-container__text-field:focus, .select-field:focus {
+  background-color: #101310;
+  border-color: var(--green);
+}
+.header__search-input, .text-field-container__text-field-input { color: var(--text); }
+.header__search-input::placeholder, .text-field-container__text-field-input::placeholder {
+  color: #b1b5b2;
+}
+
+/* Navigation */
+.sidebar {
+  background-color: var(--rail);
+  border-right: 1px solid #222423;
+}
+.sidebar-profile__button, .sidebar__menu-item, .settings__sidebar-button,
+.game-options-modal__sidebar-button {
+  border-radius: 6px;
+  color: #e5e8e6;
+}
+.sidebar-profile__button:hover, .sidebar__menu-item:hover,
+.settings__sidebar-button:hover, .game-options-modal__sidebar-button:hover {
+  background-color: var(--raised);
+  color: var(--text);
+}
+.sidebar__menu-item--active, .settings__sidebar-button--active,
+.game-options-modal__sidebar-button--active, .catalogue-mode-toggle__option--active {
+  background-color: var(--selected);
+  color: var(--text);
+}
+.sidebar__menu-item--active .octicon, .sidebar__menu-item--active span,
+.settings__sidebar-button--active .settings__sidebar-button-label,
+.sidebar__play-button--active, .catalogue-mode-toggle__option--active {
+  color: var(--green);
+}
+.sidebar__menu-item--active::before, .settings__sidebar-button--active::before {
+  content: "";
+  position: absolute;
+  left: 0px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--green);
+  z-index: -1;
+}
+.sidebar__menu-item--active:hover { background-color: #23472b; }
+.sidebar__handle:hover, .profile-content__tab-underline, .notifications__tab-underline,
+.download-group__progress-fill, .hero-panel__progress-bar,
+.achievements-content__user-summary__container__stats__progress-bar {
+  background-color: var(--green);
+}
+
+/* Actions */
+.button--primary, .button--dark, .button--outline {
+  border-radius: 5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.button--primary, .checkbox-field__checkbox.checked {
+  background-color: var(--action);
+  border: 1px solid #169319;
+  color: #ffffff;
+}
+.button--primary:hover { background-color: #128512; border-color: #51ca56; }
+.button--primary:active { background-color: #0b610e; }
+.button--dark, .button--outline {
+  background-color: var(--raised);
+  border: 1px solid #414341;
+}
+.button--dark:hover, .button--outline:hover, .library__action:hover {
+  background-color: var(--hover);
+  border-color: var(--green);
+}
+.button--primary:disabled, .button--outline:disabled, .button--dark:disabled {
+  background-color: #252726;
+  color: #a3a7a4;
+  border-color: var(--line);
+}
+.badge, .filter-section__header-count, .notifications__tab-badge,
+.game-details__reviews-badge {
+  background-color: #193620;
+  border-color: #2c5c35;
+  color: #a3f4ab;
+  border-radius: 4px;
+}
+
+/* Store, library and details. Leave cover art and hero images untouched. */
+.game-card, .game-item, .library-game-card__wrapper, .library-game-card-large,
+.user-library-game__wrapper, .download-group__simple-card {
+  background-color: var(--surface);
+  border: 1px solid #282a29;
+  border-radius: 8px;
+}
+.game-card:hover, .game-item:hover, .library-game-card__wrapper:hover,
+.library-game-card-large:hover, .user-library-game__wrapper:hover,
+.download-group__simple-card:hover, .gallery-slider__preview-button--active {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+.game-item__genres, .catalogue__filters-hint, .catalogue__sort-label,
+.notification-item__description, .achievements__item-description {
+  color: var(--secondary);
+}
+.hero-panel, .library-game-card-large__info-bar {
+  background-color: rgba(16, 18, 17, 0.96);
+  color: var(--text);
+}
+.filter-section, .catalogue-mode-toggle, .sidebar-section, .game-details__review-item,
+.settings-download-sources__item, .user-stats__box, .recent-games__box,
+.friends-box__box, .notification-item, .achievements__item {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.settings__content, .settings__sidebar, .game-options-modal__sidebar {
+  background-color: var(--rail);
+  border-color: var(--line);
+}
+.profile-content__tab--active, .notifications__tab--active,
+.review-sort-options__option.active, .achievements__item--unlocked .achievements__item-points {
+  color: var(--green);
+}
+.download-group__progress-bar, .release-year-section__track {
+  background-color: #363936;
+}
+
+/* Floating surfaces and feedback */
+.modal, .toast, .context-menu, .dropdown-menu__content, .sidebar-profile__dropdown,
+.search-dropdown, .react-tooltip, .achievement-notification__container {
+  background-color: #1b1d1c;
+  border: 1px solid #3c3f3d;
+  border-radius: 9px;
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.dropdown-menu__item:not(.dropdown-menu__item--danger):hover,
+.context-menu__item:not(.context-menu__item--danger):hover,
+.sidebar-profile__dropdown-item:not(.sidebar-profile__dropdown-item--danger):hover,
+.search-dropdown__item--active, .search-dropdown__item:hover,
+.filter-section__button:hover, .filter-section__item:hover, .notification-item:hover {
+  background-color: var(--hover);
+  color: var(--text);
+}
+.achievement-notification__chip { background-color: var(--action); color: white; }
+::-webkit-scrollbar-thumb { background-color: #555956; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background-color: #858b86; }
