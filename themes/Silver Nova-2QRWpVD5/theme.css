@@ -1,0 +1,208 @@
+/* Silver Nova — midnight slate, soft stars, and a spacious library */
+:root{--night-bg:#0b111d;--night-panel:#111a28;--night-raised:#182334;--night-line:#2a374a;--night-text:#e3e8ef;--night-muted:#a9b4c4;--night-silver:#c4cedb;--night-blue:#8299bb}
+html{--sidebar-width:306px!important}
+html,body,#root{background-color:var(--night-bg)!important;color:var(--night-text)!important}
+body{background-image:radial-gradient(circle at 7% 19%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 19% 73%,#d7e4f012 0 1px,transparent 1.7px),radial-gradient(circle at 31% 36%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 43% 88%,#d7e4f010 0 1px,transparent 1.8px),radial-gradient(circle at 56% 14%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 68% 61%,#d7e4f012 0 1px,transparent 1.7px),radial-gradient(circle at 79% 29%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 91% 78%,#d7e4f014 0 1px,transparent 1.7px),radial-gradient(ellipse at 80% 0%,#34486628,transparent 37%),radial-gradient(ellipse at 15% 100%,#26354c24,transparent 45%)}
+.title-bar{height:64px!important;padding-inline:22px!important;background:linear-gradient(100deg,#111a28,#0b111d 74%,#141d2b)!important;border-bottom:1px solid var(--night-line)!important}
+.title-bar__brand h4{font-size:17px!important;letter-spacing:.3px;color:var(--night-silver)!important}
+.header__search{width:clamp(360px,46vw,620px)!important;height:48px!important;margin-left:auto!important;margin-right:auto!important;padding-inline:18px!important;background:linear-gradient(110deg,#172234,#131d2d)!important;border:1px solid #3a4b63!important;border-radius:15px!important;box-shadow:0 7px 24px #0005!important;color:var(--night-text)!important;transition:border-color .18s ease,box-shadow .18s ease}
+.header__search:focus{border-color:#91a7c5!important;box-shadow:0 0 0 3px #91a7c528,0 9px 26px #0006!important}
+.header__search::placeholder{color:var(--night-muted)!important}
+.sidebar{width:var(--sidebar-width)!important;min-width:var(--sidebar-width)!important;padding:16px 12px!important;background:linear-gradient(180deg,#111a28,#0e1623 58%,#111a28)!important;border-right:1px solid var(--night-line)!important}
+.sidebar__content{gap:12px!important}
+.sidebar__section--games{display:flex!important;min-height:0!important}
+.sidebar__search-row{padding:2px 4px 6px!important}
+.sidebar__game-list{margin-right:0!important}
+.sidebar__game-list-scroll{padding:4px 4px 16px 0!important}
+.sidebar__section--games .sidebar__menu{gap:8px!important;overflow:visible!important}
+.sidebar__section--games .sidebar__menu-item{min-height:78px!important;margin:0!important;border:1px solid #2c394c!important;border-radius:15px!important;background:linear-gradient(130deg,#172234,#121c2b)!important;color:var(--night-text)!important;box-shadow:0 5px 16px #0003!important;transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.sidebar__section--games .sidebar__menu-item:hover{background:linear-gradient(130deg,#1d2a3d,#162235)!important;border-color:#627690!important;box-shadow:0 9px 22px #0005!important;transform:translateX(2px)}
+.sidebar__section--games .sidebar__menu-item--active{border-color:#879bb8!important;background:linear-gradient(125deg,#26364d,#172437)!important;box-shadow:inset 3px 0 #aab9cd,0 7px 20px #0004!important;color:#f1f4f8!important}
+.sidebar__section--games .sidebar__menu-item-button{min-height:76px!important;padding:8px!important;gap:11px!important}
+.sidebar__game-icon-container{width:62px!important;height:60px!important;min-width:62px!important;min-height:60px!important;border-radius:10px!important;overflow:hidden!important;background:#263247!important}
+.sidebar__section--games .sidebar__game-icon{width:62px!important;height:60px!important;min-width:62px!important;min-height:60px!important;border-radius:10px!important;object-fit:cover!important}
+.sidebar__section--games .sidebar__menu-item-button-label{font-size:13px!important;font-weight:600!important;line-height:1.35!important;white-space:normal!important;color:inherit!important}
+.sidebar__game-favorite-icon{color:#d4dae3!important;filter:drop-shadow(0 0 5px #d7e4f080)!important}
+.sidebar__menu-item{min-height:44px!important;padding:0 12px!important;margin:3px 0!important;border:1px solid transparent!important;border-radius:12px!important;color:var(--night-muted)!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.sidebar__menu-item:hover{background:#1a2637!important;border-color:#2d3b50!important;color:#f1f4f8!important}
+.sidebar__menu-item--active{background:linear-gradient(105deg,#243249,#1b2738)!important;border-color:#465a75!important;color:#eef2f7!important;box-shadow:inset 3px 0 #9eafc7,0 5px 18px #0003!important}
+.container__content{padding:28px 34px!important;background:transparent!important;color:var(--night-text)!important}
+.library-game-card__wrapper,.game-card,.game-item{background:linear-gradient(145deg,#172234,#111a28)!important;color:var(--night-text)!important;border:1px solid #2a374a!important;border-radius:20px!important;box-shadow:0 10px 30px #0004!important;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.library-game-card__wrapper:hover,.game-card:hover,.game-item:hover{border-color:#7488a4!important;box-shadow:0 16px 38px #0006,0 0 22px #95a8c414!important;transform:translateY(-3px)}
+.game-details__hero{min-height:300px!important;border:1px solid #40516a!important;border-radius:22px!important;overflow:hidden}
+.hero-panel{padding:20px!important;background:#101a28e8!important;border:1px solid #35455b!important;border-radius:16px!important;backdrop-filter:blur(12px)}
+.settings__content{padding:24px!important;background:linear-gradient(145deg,#172234,#111a28)!important;border:1px solid #2a374a!important;border-radius:20px!important}
+.text-field-container__text-field--dark,.text-field-container__text-field--primary{background:#172234!important;color:var(--night-text)!important;border:1px solid #35455b!important;border-radius:12px!important}
+.button--primary{background:linear-gradient(105deg,#9eafc7,#7186a5)!important;color:#111a28!important;border:0!important;border-radius:12px!important;box-shadow:0 7px 20px #8299bb26!important}
+.button--outline,.button--dark{background:#172234!important;color:var(--night-text)!important;border:1px solid #35455b!important;border-radius:12px!important}
+.container__content .button--outline:hover,.container__content .button--dark:hover{border-color:#91a7c5!important;color:#e7edf5!important}
+.modal,.dropdown-menu,.context-menu{background:#172234!important;color:var(--night-text)!important;border:1px solid #3a4b63!important;border-radius:16px!important}
+.toast{background:#192538!important;color:var(--night-text)!important;border:1px solid #3a4b63!important;border-radius:12px!important}
+.achievement-notification{background:linear-gradient(110deg,#1a2637,#202a3a)!important;border:1px solid #8299bb55!important;border-radius:14px!important}
+@media(max-width:900px){html{--sidebar-width:240px!important}.container__content{padding:18px!important}.header__search{width:clamp(230px,38vw,440px)!important}.sidebar__section--games .sidebar__menu-item{min-height:68px!important}.sidebar__game-icon-container,.sidebar__section--games .sidebar__game-icon{width:52px!important;min-width:52px!important;height:52px!important;min-height:52px!important}}
+
+/* Top navigation layout: keep the launcher controls in a full-width row */
+main{display:grid!important;grid-template-columns:306px minmax(0,1fr)!important;grid-template-rows:68px minmax(0,1fr)!important;min-width:0!important}
+.sidebar{display:contents!important}
+.sidebar__container,.sidebar__content{display:contents!important}
+.sidebar-profile{display:flex!important;grid-column:1!important;grid-row:1!important;align-self:stretch!important;align-items:center!important;min-width:0!important;padding:6px 14px!important;margin:0!important;z-index:20!important;border-right:1px solid #34373d!important;border-bottom:1px solid #34373d!important;background:linear-gradient(100deg,#1b1d21,#141619)!important}
+.sidebar-profile__button{border-radius:12px!important;padding:8px 10px!important;color:#e8e9ec!important}
+.sidebar-profile__button:hover,.sidebar-profile__button--active{background:#292c31!important}
+.sidebar-profile__dropdown{background:#1a1c20!important;border-color:#44474e!important;z-index:100!important}
+.sidebar__section:not(.sidebar__section--games){grid-column:2!important;grid-row:1!important;align-self:stretch!important;display:flex!important;align-items:center!important;padding:6px 16px!important;margin:0!important;border-bottom:1px solid #34373d!important;background:linear-gradient(100deg,#141619,#1b1d21 55%,#141619)!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:100%!important;overflow:visible!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item{flex:0 1 154px!important;min-width:112px!important;min-height:48px!important;margin:0!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button{justify-content:center!important;gap:9px!important;padding:10px 13px!important}
+.sidebar__section--games{grid-column:1!important;grid-row:2!important;min-width:0!important;min-height:0!important;border-right:1px solid #2a374a!important}
+.container{display:contents!important}
+.header{display:none!important}
+.container__content{grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important}
+@media(max-width:900px){main{grid-template-columns:240px minmax(0,1fr)!important;grid-template-rows:60px minmax(0,1fr)!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu{gap:4px!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item{min-width:0!important;flex-basis:120px!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button{gap:5px!important;padding:8px 5px!important}}
+
+/* Compact game rows with small portrait covers */
+.sidebar__section--games .sidebar__menu{gap:4px!important}
+.sidebar__section--games .sidebar__menu-item{min-height:54px!important;margin:0!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+.sidebar__section--games .sidebar__menu-item:hover{background:#172336!important;border-color:#30415a!important;box-shadow:0 4px 12px #0003!important;transform:none!important}
+.sidebar__section--games .sidebar__menu-item--active{background:linear-gradient(110deg,#1b2a3e,#172338)!important;border-color:#455a76!important;box-shadow:inset 3px 0 #a9b9cf!important}
+.sidebar__section--games .sidebar__menu-item-button{min-height:52px!important;padding:5px 8px!important;gap:10px!important}
+.sidebar__game-icon-container{width:38px!important;height:44px!important;min-width:38px!important;min-height:44px!important;border-radius:7px!important;overflow:hidden!important;background:#263247!important;box-shadow:0 2px 8px #0004!important}
+.sidebar__section--games .sidebar__game-icon{width:38px!important;height:44px!important;min-width:38px!important;min-height:44px!important;border-radius:7px!important;object-fit:cover!important}
+.sidebar__section--games .sidebar__menu-item-button-label{font-size:12px!important;font-weight:500!important;line-height:1.25!important;white-space:nowrap!important;color:inherit!important}
+.sidebar__game-favorite-icon{color:#d4dae3!important;filter:drop-shadow(0 0 4px #d7e4f060)!important}
+
+/* More legible settings panel and calmer category navigation */
+.settings__container{padding:18px!important}
+.settings__content{background:linear-gradient(145deg,#141f2f,#101927)!important;border:1px solid #34445b!important;border-radius:22px!important;box-shadow:0 18px 44px #0005!important}
+.settings__sidebar{min-width:238px!important;max-width:268px!important;gap:6px!important;padding:16px!important;background:linear-gradient(180deg,#111a28,#141f2f 60%,#111a28)!important;border-right:1px solid #2a374a!important}
+.settings__sidebar-button{min-height:44px!important;padding:10px 12px!important;gap:11px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#a9b4c4!important;font-size:13px!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important}
+.settings__sidebar-button:hover{background:#1a2739!important;border-color:#34455c!important;color:#e3e8ef!important;transform:translateX(2px)!important}
+.settings__sidebar-button--active{background:linear-gradient(110deg,#25354b,#1a2739)!important;border-color:#465b77!important;color:#eef2f7!important;box-shadow:inset 3px 0 #a9b9cf,0 4px 14px #0003!important}
+.settings__sidebar-button-icon{color:#b8c4d3!important}
+.settings__sidebar-button--active .settings__sidebar-button-icon{color:#e2e8f0!important}
+.settings__sidebar-group{gap:8px!important;padding:12px 4px 3px!important}
+.settings__sidebar-divider{background:#34445b!important;opacity:.75!important}
+.settings__sidebar-group-label{padding-inline:9px!important;color:#8997aa!important;letter-spacing:1px!important}
+.settings__panel{gap:20px!important;padding:26px!important}
+.settings__panel h2{font-size:24px!important;line-height:1.25!important;color:#e7edf5!important;letter-spacing:.15px!important}
+.settings-context-panel{gap:14px!important}
+.settings-context-panel__group{gap:12px!important;padding:16px!important;border:1px solid #2b3a4f!important;border-radius:14px!important;background:linear-gradient(145deg,#172335,#131e2d)!important}
+.settings-context-panel__divider{border-top-color:#33445b!important;opacity:.8!important}
+.settings__panel .text-field-container__text-field--dark,.settings__panel .text-field-container__text-field--primary{min-height:44px!important;background:#121d2b!important;border-color:#394b63!important;border-radius:11px!important}
+.settings__panel .button--outline,.settings__panel .button--dark{min-height:40px!important;border-radius:11px!important}
+@media(max-width:900px){.sidebar__section--games .sidebar__menu-item{min-height:50px!important}.sidebar__section--games .sidebar__menu-item-button{min-height:48px!important}.sidebar__game-icon-container,.sidebar__section--games .sidebar__game-icon{width:34px!important;min-width:34px!important;height:40px!important;min-height:40px!important}.settings__container{padding:10px!important}.settings__sidebar{min-width:196px!important;max-width:210px!important;padding:10px!important}.settings__panel{padding:18px!important}}
+
+/* Respect Hydra's native Arabic RTL direction */
+html[dir="rtl"] .sidebar__menu-item--active{box-shadow:inset -3px 0 #9eafc7,0 5px 18px #0003!important}
+html[dir="rtl"] .settings__sidebar-button--active{box-shadow:inset -3px 0 #a9b9cf,0 4px 14px #0003!important}
+html[dir="rtl"] .settings__sidebar-button:hover{transform:translateX(-2px)!important}
+html[dir="rtl"] .sidebar__section:not(.sidebar__section--games) .sidebar__menu-item--active{box-shadow:inset -3px 0 #a9b9cf,0 4px 14px #0003!important}
+/* Silver Nova: graphite night with a quiet silver starfield */
+:root{--night-bg:#0d0e11;--night-panel:#15171b;--night-raised:#202328;--night-line:#34373d;--night-text:#e8e9ec;--night-muted:#a6a9af;--night-silver:#d0d2d6;--night-blue:#a9adb5}
+html,body,#root{background-color:#0d0e11!important;color:var(--night-text)!important}
+body{background-image:radial-gradient(circle at 7% 19%,#f3f4f618 0 1px,transparent 1.6px),radial-gradient(circle at 19% 73%,#f3f4f612 0 1px,transparent 1.7px),radial-gradient(circle at 31% 36%,#f3f4f618 0 1px,transparent 1.6px),radial-gradient(circle at 43% 88%,#f3f4f610 0 1px,transparent 1.8px),radial-gradient(circle at 56% 14%,#f3f4f618 0 1px,transparent 1.6px),radial-gradient(circle at 68% 61%,#f3f4f612 0 1px,transparent 1.7px),radial-gradient(circle at 79% 29%,#f3f4f618 0 1px,transparent 1.6px),radial-gradient(circle at 91% 78%,#f3f4f614 0 1px,transparent 1.7px),radial-gradient(ellipse at 80% 0%,#e5e7eb12,transparent 38%),radial-gradient(ellipse at 15% 100%,#9ca3af10,transparent 45%)!important}
+.title-bar,.sidebar,.sidebar__section:not(.sidebar__section--games){background:linear-gradient(110deg,#17191d,#101114 62%,#1b1d21)!important;border-color:#35383e!important}
+.header__search,.sidebar__section--games .sidebar__menu-item,.settings__content,.settings__sidebar,.settings__context-panel__group,.settings-context-panel__group{background:linear-gradient(135deg,#202227,#151619)!important;border-color:#3c3f45!important}
+.sidebar__section--games .sidebar__menu-item:hover,.sidebar__section--games .sidebar__menu-item--active,.sidebar__menu-item:hover,.sidebar__menu-item--active,.settings__sidebar-button:hover,.settings__sidebar-button--active{background:linear-gradient(110deg,#303238,#1d1f23)!important;border-color:#696d75!important;color:#f4f5f6!important}
+.sidebar__section--games .sidebar__menu-item--active,.sidebar__menu-item--active,.settings__sidebar-button--active{box-shadow:inset 3px 0 #d0d2d6,0 5px 18px #0005!important}
+.button--primary{background:linear-gradient(110deg,#d1d3d7,#92969e)!important;color:#111216!important;box-shadow:0 7px 22px #c2c5cc20!important}
+.button--outline,.button--dark,.text-field-container__text-field--dark,.text-field-container__text-field--primary{background:#1d1f23!important;border-color:#44474e!important;color:#e8e9ec!important}
+.modal,.dropdown-menu,.context-menu{background:#1b1d21!important;border-color:#4a4d54!important;color:#e8e9ec!important}
+/* Silver achievement toast: charcoal glass, silver rim, restrained glow */
+.achievement-notification{background:linear-gradient(115deg,#25272b 0%,#17191d 58%,#101114 100%)!important;border:1px solid #777b83!important;border-radius:15px!important;box-shadow:0 14px 42px #0009,0 0 22px #d9dce40d,inset 0 1px #ffffff18!important;color:#f0f1f3!important;backdrop-filter:blur(16px)!important}
+.achievement-notification::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:15px 0 0 15px;background:linear-gradient(180deg,#e2e4e8,#737780 55%,#d2d4d8);box-shadow:0 0 14px #d9dce455}
+.achievement-notification__icon,.achievement-notification img{filter:drop-shadow(0 0 8px #d9dce42a)!important}
+.achievement-notification__title,.achievement-notification__name{color:#f4f5f6!important;font-weight:650!important;letter-spacing:.15px!important}
+.achievement-notification__description,.achievement-notification__game{color:#bfc2c8!important}
+html[dir="rtl"] .sidebar__menu-item--active,html[dir="rtl"] .settings__sidebar-button--active{box-shadow:inset -3px 0 #d0d2d6,0 5px 18px #0005!important}
+/* Trophy card detailing: precise charcoal shell and brushed-silver accents */
+.achievement-notification{width:360px!important;height:180px!important;background:transparent!important}
+.achievement-notification__outer-container{width:320px!important;border:1px solid #74777e!important;border-radius:14px!important;background:linear-gradient(135deg,#292b30,#16181c 70%,#111216)!important;box-shadow:0 14px 36px #0009,0 0 18px #d9dce412,inset 0 1px #ffffff1c!important}
+.achievement-notification__container{width:100%!important;min-height:88px!important;padding:12px 16px 12px 12px!important;align-items:center!important;gap:12px!important;background:linear-gradient(115deg,#292b30,#191b1f 62%,#121316)!important}
+.achievement-notification__content{gap:12px!important;align-items:center!important}
+.achievement-notification__icon{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;flex:0 0 62px!important;border-radius:50%!important;object-fit:cover!important;outline:1px solid #c8cbd288!important;box-shadow:0 0 0 4px #ffffff0a,0 0 18px #d6d8de20!important}
+.achievement-notification__text-container{gap:5px!important}
+.achievement-notification__title{font-size:14px!important;font-weight:700!important;line-height:1.35!important;color:#f2f3f5!important;letter-spacing:.1px!important}
+.achievement-notification__description{font-size:12px!important;line-height:1.4!important;color:#b9bcc2!important}
+.achievement-notification__chip{right:12px!important;height:25px!important;padding:0 9px!important;gap:5px!important;background:linear-gradient(135deg,#e0e1e4,#a7aab1)!important;border:1px solid #f4f5f660!important;border-radius:999px!important;box-shadow:0 3px 12px #0006!important}
+.achievement-notification__chip__icon{width:15px!important;height:15px!important}
+.achievement-notification__chip__icon path{fill:#222429!important}
+.achievement-notification__chip__label{font-size:11px!important;font-weight:750!important;color:#222429!important}
+.achievement-notification--rare .achievement-notification__container,.achievement-notification--platinum .achievement-notification__container{background:linear-gradient(115deg,#292b30,#191b1f 62%,#121316)!important}
+.achievement-notification--rare .achievement-notification__icon,.achievement-notification--platinum .achievement-notification__icon{outline-color:#d4d6da!important;box-shadow:0 0 0 4px #ffffff0a,0 0 18px #e3e5eb35!important}
+.achievement-notification--rare .achievement-notification__chip,.achievement-notification--platinum .achievement-notification__chip{background:linear-gradient(135deg,#e0e1e4,#a7aab1)!important}
+
+/* Remove the oversized notification frame; keep only the compact trophy card */
+.achievement-notification{width:360px!important;height:120px!important;min-height:120px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.achievement-notification__outer-container{width:320px!important;max-width:320px!important;height:auto!important;min-height:88px!important;margin:52px 0 0 40px!important;border:1px solid #8b8e95!important;border-radius:15px!important;background:linear-gradient(130deg,#292b30,#17191d 68%,#121316)!important;box-shadow:0 12px 32px #0009,0 0 20px #e5e7eb12,inset 0 1px #ffffff18!important}
+.achievement-notification__container{width:100%!important;min-height:88px!important;border-radius:14px!important;background:linear-gradient(130deg,#292b30,#17191d 68%,#121316)!important}
+.achievement-notification__chip{background:linear-gradient(135deg,#e5e7eb,#a5a8af)!important}
+
+/* Quiet PS5-like graphite starfield */
+body{background-color:#0d0e11!important;background-image:radial-gradient(circle at 4% 13%,#f3f4f625 0 1px,transparent 1.5px),radial-gradient(circle at 12% 62%,#f3f4f51d 0 1px,transparent 1.7px),radial-gradient(circle at 19% 28%,#f3f4f522 0 1px,transparent 1.6px),radial-gradient(circle at 25% 84%,#f3f4f51a 0 1px,transparent 1.7px),radial-gradient(circle at 32% 47%,#f3f4f526 0 1px,transparent 1.6px),radial-gradient(circle at 39% 9%,#f3f4f51b 0 1px,transparent 1.8px),radial-gradient(circle at 46% 71%,#f3f4f520 0 1px,transparent 1.7px),radial-gradient(circle at 52% 31%,#f3f4f51e 0 1px,transparent 1.5px),radial-gradient(circle at 59% 92%,#f3f4f524 0 1px,transparent 1.8px),radial-gradient(circle at 66% 17%,#f3f4f520 0 1px,transparent 1.6px),radial-gradient(circle at 72% 56%,#f3f4f51b 0 1px,transparent 1.7px),radial-gradient(circle at 79% 35%,#f3f4f526 0 1px,transparent 1.6px),radial-gradient(circle at 86% 78%,#f3f4f51e 0 1px,transparent 1.8px),radial-gradient(circle at 93% 22%,#f3f4f524 0 1px,transparent 1.7px),radial-gradient(ellipse at 78% 0%,#d9dce410,transparent 42%),radial-gradient(ellipse at 13% 100%,#c4c7ce0c,transparent 48%)!important;background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%!important}
+
+/* Let the silver starfield sit on the full app surface */
+#root{background-color:transparent!important;background-image:inherit!important}
+
+/* Star points rendered over transparent app panels so the silver sky stays visible */
+#root{background:transparent!important;position:relative!important}
+#root::after{content:""!important;position:fixed!important;inset:68px 0 0 0!important;z-index:9999!important;pointer-events:none!important;opacity:.48!important;mix-blend-mode:screen!important;background-image:radial-gradient(circle at 4% 8%,#dfe3eb9c 0 1px,transparent 1.8px),radial-gradient(circle at 11% 42%,#dfe3eb79 0 1px,transparent 1.8px),radial-gradient(circle at 18% 17%,#dfe3eb8c 0 1px,transparent 1.8px),radial-gradient(circle at 23% 76%,#dfe3eb70 0 1px,transparent 1.8px),radial-gradient(circle at 29% 31%,#dfe3eb98 0 1px,transparent 1.8px),radial-gradient(circle at 35% 91%,#dfe3eb78 0 1px,transparent 1.8px),radial-gradient(circle at 41% 13%,#dfe3eb88 0 1px,transparent 1.8px),radial-gradient(circle at 47% 58%,#dfe3eb70 0 1px,transparent 1.8px),radial-gradient(circle at 53% 25%,#dfe3eb9b 0 1px,transparent 1.8px),radial-gradient(circle at 59% 83%,#dfe3eb7c 0 1px,transparent 1.8px),radial-gradient(circle at 65% 7%,#dfe3eb86 0 1px,transparent 1.8px),radial-gradient(circle at 71% 48%,#dfe3eb75 0 1px,transparent 1.8px),radial-gradient(circle at 77% 21%,#dfe3eb98 0 1px,transparent 1.8px),radial-gradient(circle at 83% 88%,#dfe3eb79 0 1px,transparent 1.8px),radial-gradient(circle at 89% 38%,#dfe3eb8b 0 1px,transparent 1.8px),radial-gradient(circle at 96% 68%,#dfe3eb7c 0 1px,transparent 1.8px),radial-gradient(circle at 8% 94%,#dfe3eb7a 0 1px,transparent 1.8px),radial-gradient(circle at 33% 49%,#dfe3eb82 0 1px,transparent 1.8px),radial-gradient(circle at 68% 72%,#dfe3eb8c 0 1px,transparent 1.8px),radial-gradient(circle at 92% 11%,#dfe3eb78 0 1px,transparent 1.8px)!important;animation:aurora-stars 6s ease-in-out infinite alternate!important}
+@keyframes aurora-stars{from{opacity:.28}to{opacity:.62}}
+
+/* Graphite PS-style backdrop and light motion so scrolling stays responsive */
+:root{--night-bg:#0d0e11;--night-panel:#17191d;--night-raised:#222429;--night-line:#3a3d44;--night-silver:#d8dbe1;--night-blue:#aeb5c0}
+html,body,#root{background-color:#0d0e11!important}
+body{background-image:radial-gradient(ellipse at 50% -20%,#bfc5d00d,transparent 56%),radial-gradient(ellipse at 88% 42%,#8892a20b,transparent 44%),linear-gradient(145deg,#101216,#0d0e11 48%,#121317)!important}
+#root::after{opacity:.38!important;mix-blend-mode:normal!important;will-change:transform,opacity!important;animation:aurora-drift-a 8s ease-in-out infinite!important}
+#root::before{content:""!important;position:fixed!important;inset:68px 0 0 0!important;z-index:9998!important;pointer-events:none!important;opacity:.3!important;will-change:transform,opacity!important;background-image:radial-gradient(circle at 7% 27%,#e5e8ef 0 1px,transparent 1.8px),radial-gradient(circle at 16% 89%,#d9dde6 0 1px,transparent 1.8px),radial-gradient(circle at 27% 12%,#e5e8ef 0 1px,transparent 1.8px),radial-gradient(circle at 38% 69%,#d9dde6 0 1px,transparent 1.8px),radial-gradient(circle at 49% 37%,#e5e8ef 0 1px,transparent 1.8px),radial-gradient(circle at 61% 95%,#d9dde6 0 1px,transparent 1.8px),radial-gradient(circle at 73% 16%,#e5e8ef 0 1px,transparent 1.8px),radial-gradient(circle at 84% 57%,#d9dde6 0 1px,transparent 1.8px),radial-gradient(circle at 94% 31%,#e5e8ef 0 1px,transparent 1.8px)!important;animation:aurora-drift-b 11s ease-in-out infinite!important}
+@keyframes aurora-drift-a{0%,100%{opacity:.24;transform:translate3d(0,0,0)}50%{opacity:.56;transform:translate3d(2px,-3px,0)}}
+@keyframes aurora-drift-b{0%,100%{opacity:.22;transform:translate3d(0,0,0)}50%{opacity:.5;transform:translate3d(-3px,2px,0)}}
+.sidebar__game-list-scroll{scroll-behavior:auto!important;overscroll-behavior:contain!important}
+button,a,[role="button"],[role="tab"]{transition-duration:.08s!important}
+.sidebar__section--games .sidebar__menu-item,.library-game-card__wrapper,.game-card,.game-item{transition:background-color .08s ease,border-color .08s ease,color .08s ease!important;box-shadow:0 2px 8px #0003!important}
+.sidebar__section--games .sidebar__menu-item:hover,.library-game-card__wrapper:hover,.game-card:hover,.game-item:hover{transform:none!important;box-shadow:0 3px 10px #0004!important}
+.hero-panel{backdrop-filter:none!important}
+.achievement-notification{backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){#root::before,#root::after{animation:none!important;will-change:auto!important}*{scroll-behavior:auto!important;transition-duration:0s!important}}
+
+/* Search field matches the graphite and silver theme */
+.header__search{background:linear-gradient(145deg,#282a2f,#191b1f 70%,#141518)!important;border-color:#4a4d54!important;color:#eceef1!important;box-shadow:0 3px 12px #0005!important}
+.header__search input{background:transparent!important;color:#eceef1!important;caret-color:#d8dbe1!important}
+.header__search input::placeholder,.header__search::placeholder{color:#a6a9af!important}
+.header__search:focus,.header__search:focus-within{background:linear-gradient(145deg,#2b2d32,#1b1d21 70%,#151619)!important;border-color:#aeb2ba!important;box-shadow:0 0 0 2px #c4c7ce22,0 4px 14px #0006!important}
+/* Make the two star layers visibly drift and twinkle on different rhythms */
+#root::after{animation:aurora-drift-a 5.4s ease-in-out infinite!important}
+#root::before{animation:aurora-drift-b 7.2s ease-in-out infinite!important}
+@keyframes aurora-drift-a{0%,100%{opacity:.2;transform:translate3d(0,0,0)}25%{opacity:.52;transform:translate3d(10px,-7px,0)}50%{opacity:.34;transform:translate3d(20px,-13px,0)}75%{opacity:.6;transform:translate3d(8px,4px,0)}}
+@keyframes aurora-drift-b{0%,100%{opacity:.18;transform:translate3d(0,0,0)}25%{opacity:.48;transform:translate3d(-12px,8px,0)}50%{opacity:.3;transform:translate3d(-23px,14px,0)}75%{opacity:.55;transform:translate3d(-6px,-6px,0)}}
+
+/* Clearer star travel with individual twinkle phases */
+#root::after{animation:aurora-drift-a 6.2s ease-in-out infinite!important}
+#root::before{animation:aurora-drift-b 8.4s ease-in-out infinite!important}
+@keyframes aurora-drift-a{0%,100%{opacity:.14;transform:translate3d(0,0,0)}22%{opacity:.68;transform:translate3d(32px,-18px,0)}48%{opacity:.24;transform:translate3d(58px,-32px,0)}72%{opacity:.62;transform:translate3d(22px,24px,0)}}
+@keyframes aurora-drift-b{0%,100%{opacity:.12;transform:translate3d(0,0,0)}27%{opacity:.62;transform:translate3d(-36px,22px,0)}53%{opacity:.2;transform:translate3d(-64px,34px,0)}78%{opacity:.55;transform:translate3d(-18px,-26px,0)}}
+
+/* Remove the remaining blue catalogue cards and colored filter accents */
+:root{--night-blue:#b7bac1!important;--night-panel:#17191d!important;--night-raised:#23252a!important;--night-line:#3b3e45!important}
+.game-card,.game-item,.library-game-card__wrapper,.catalogue__filters-container{background:linear-gradient(145deg,#25272c,#191b1f 68%,#141518)!important;border-color:#41444b!important;color:#eceef1!important}
+.game-card:hover,.game-item:hover,.library-game-card__wrapper:hover{background:linear-gradient(145deg,#2b2d32,#1d1f23 68%,#17181b)!important;border-color:#777b83!important}
+.game-card button,.game-item button,.library-game-card__wrapper button{background:linear-gradient(135deg,#32343a,#25272c)!important;border-color:#50535a!important;color:#e4e6ea!important}
+.filter-section__header-count,.filter-section__group-tab-count{background:#303238!important;color:#d8dbe1!important}.filter-section__count{background:transparent!important}
+.filter-section__orb{background:#a0a4ac!important}.release-year-section__track{filter:grayscale(1)!important}
+input[type="range"],[role="slider"]{accent-color:#c7c9ce!important;filter:grayscale(1)!important}
+main svg{filter:grayscale(1)!important}
+
+/* Align the account, library filter and game rows with consistent spacing. */
+.sidebar-profile{border-right:1px solid #34363c!important;border-bottom:1px solid #34363c!important}
+.sidebar__section--games{display:flex!important;flex-direction:column!important;gap:10px!important;padding:12px 14px 0!important;margin:0!important;border-right:1px solid #34363c!important;overflow:hidden!important}
+.sidebar__section--games .sidebar__search-row{display:flex!important;align-items:center!important;gap:6px!important;padding:0 0 10px!important;margin:0!important;border-bottom:1px solid #303238!important}
+.sidebar__section--games .sidebar__search-row .text-field-container{flex:1 1 0!important;min-width:0!important;margin:0!important}
+.sidebar__section--games .sidebar__play-button,.sidebar__section--games .sidebar__filter-button{flex-shrink:0!important}
+.sidebar__section--games .sidebar__game-list{min-height:0!important;margin:0!important;overflow:hidden!important}
+.sidebar__section--games .sidebar__game-list-scroll{padding:0 4px 14px 0!important;scrollbar-width:thin!important;scrollbar-color:#555860 transparent!important;overscroll-behavior:contain!important}
+.sidebar__section--games .sidebar__menu{display:flex!important;flex-direction:column!important;gap:6px!important;overflow:visible!important;margin:0!important;padding:0!important}
+.sidebar__section--games .sidebar__menu-item{box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex-shrink:0!important;margin:0!important;padding:0!important;border:1px solid #303238!important;border-radius:8px!important;background:linear-gradient(115deg,#1d1f23,#17191d)!important;box-shadow:none!important;overflow:hidden!important;transform:none!important}
+.sidebar__section--games .sidebar__menu-item-button{box-sizing:border-box!important;height:34px!important;min-height:34px!important;padding:2px 7px!important;gap:9px!important}
+.sidebar__section--games .sidebar__menu-item .sidebar__game-icon-container,.sidebar__section--games .sidebar__menu-item .sidebar__game-icon{width:27px!important;min-width:27px!important;height:30px!important;min-height:30px!important;border-radius:5px!important;object-fit:cover!important}
+.sidebar__section--games .sidebar__menu-item:hover{background:linear-gradient(115deg,#282a2f,#202227)!important;border-color:#62656d!important;box-shadow:none!important;transform:none!important}
+.sidebar__section--games .sidebar__menu-item--active{background:linear-gradient(115deg,#303238,#212328)!important;border-color:#747880!important;box-shadow:inset 3px 0 #c5c8ce!important}
+html[dir="rtl"] .sidebar__section--games .sidebar__menu-item--active{box-shadow:inset -3px 0 #c5c8ce!important}
