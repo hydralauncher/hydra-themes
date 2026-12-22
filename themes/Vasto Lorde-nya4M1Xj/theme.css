@@ -1,0 +1,350 @@
+/*
+ * Vasto Lorde - Hydra Launcher 5
+ * Background art: Tite Kubo, BLEACH
+ *
+ * 1. Variables   2. Stage and layout   3. Glass   4. Navigation
+ * 5. Controls    6. Cards              7. Pages   8. Overlays   9. Motion
+ */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap");
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --vl-teal: #7ecebf;
+  --vl-bone: #d2decc;
+  --vl-text: #f2f5ea;
+  --vl-soft: #dbe5dc;
+  --vl-ink: #132428;
+
+  /* One tone for menu, top bar and content, so they read as a single sheet */
+  --vl-dock: rgba(11, 34, 41, 0.6);
+  --vl-glass: rgba(11, 34, 41, 0.72);
+  --vl-glass-deep: rgba(8, 25, 31, 0.78);
+  --vl-well: rgba(8, 25, 31, 0.55);
+  --vl-lift: rgba(126, 206, 191, 0.2);
+  --vl-line: rgba(210, 222, 204, 0.2);
+  --vl-line-strong: rgba(210, 222, 204, 0.34);
+  --vl-sheen: linear-gradient(135deg, rgba(210, 222, 204, 0.09) 0%, rgba(210, 222, 204, 0.02) 38%, rgba(8, 25, 31, 0.14) 100%);
+  --vl-edge: inset 0 1px 0 rgba(242, 245, 234, 0.16);
+  --vl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 2. Stage and layout ---------- */
+body {
+  font-family: "Barlow", "Segoe UI", sans-serif;
+  font-weight: 500;
+  color: var(--vl-text);
+}
+#root {
+  background: #7ecebf url("./assets/background.webp") right bottom / cover no-repeat;
+}
+main, .container, .home__content, .library__content,
+.catalogue, .settings__container, .game-details__container, .downloads__container,
+.notifications, .profile-content__section, .game-details__description-container, .content-sidebar,
+.achievements-content__achievements-list__section, .achievements-content__achievements-list__section__container {
+  background-color: transparent;
+}
+
+/* The right side of every page stays free for the character. Behind the content
+   column a veil keeps Hydra's fixed light text readable, and fades out before him. */
+.container__content {
+  padding-right: 34vw;
+  background-color: rgba(11, 34, 41, 0);
+  background-image: linear-gradient(90deg, rgba(11, 34, 41, 0.6) 0%, rgba(11, 34, 41, 0.6) 56%, rgba(11, 34, 41, 0) 70%);
+}
+.home__cards { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1250px) {
+  .container__content { padding-right: 28vw; }
+  .home__cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1000px) {
+  .container__content { padding-right: 0; background-image: linear-gradient(rgba(11, 34, 41, 0.62), rgba(11, 34, 41, 0.62)); }
+}
+
+h2, h3, h4, .game-card__title, .home__title, .achievements__item-title,
+.sidebar-profile__button-title, .profile-hero__display-name, .notification-item__title,
+.achievement-notification__title, .modal__header-title h3 {
+  font-family: "Chakra Petch", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: var(--vl-text);
+}
+/* Hydra 5 does not inherit font-weight, so body text gets it here */
+p, small, label, input, .sidebar__menu-item-button-label, .game-details__description, .game-item__details span,
+.context-menu__item-label, .stats__category p, .list__item p { font-weight: 500; }
+small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-label {
+  color: var(--vl-soft);
+}
+
+/* ---------- 3. Glass ---------- */
+.sidebar-section, .settings__content,
+.catalogue__filters-container, .download-group,
+.profile-section, .notification-item, .achievements__item, .game-item {
+  background-color: var(--vl-glass);
+  background-image: var(--vl-sheen);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--vl-line);
+  box-shadow: var(--vl-edge);
+  border-radius: 0;
+}
+
+/* Settings: one sheet of glass, not three */
+.settings__sidebar, .settings__panel, .game-options-modal__sidebar,
+.filter-section, .filter-section__button, .filter-section__content { background-color: transparent; border-radius: 0; }
+.settings__sidebar, .game-options-modal__sidebar { border-right: 1px solid var(--vl-line); }
+.filter-section { border: 0 solid transparent; border-bottom: 1px solid var(--vl-line); box-shadow: none; }
+.description-header { background-color: rgba(210, 222, 204, 0.06); border: 1px solid var(--vl-line); border-radius: 0; box-shadow: none; }
+/* Hydra paints its own blur here, over background-color: the tint is a layer */
+.hero-panel {
+  background: linear-gradient(rgba(11, 34, 41, 0.66), rgba(11, 34, 41, 0.66));
+  border: 1px solid var(--vl-line-strong);
+  border-radius: 0;
+}
+.game-details__edit-custom-game-button, .game-details__cloud-sync-button {
+  background: linear-gradient(rgba(11, 34, 41, 0.72), rgba(11, 34, 41, 0.72));
+  font-weight: 600;
+  border: 1px solid var(--vl-line-strong);
+  border-radius: 0;
+  color: var(--vl-text);
+}
+.gallery-slider__viewport, .gallery-slider__media, .gallery-slider__preview-button, .gallery-slider__preview-image,
+.gallery-slider__button, .game-details__hero, .subscription-required-button { border-radius: 0; }
+.gallery-slider__preview-button--active { border-color: var(--vl-teal); }
+
+/* ---------- 4. Navigation ---------- */
+/* The window buttons and arrows have a fixed light color, so the bar stays dark */
+.title-bar, .window-title-bar {
+  background-color: var(--vl-dock);
+  border-bottom: 1px solid transparent;
+}
+.title-bar__brand h4, .title-bar__big-picture, .window-title-bar__control { color: var(--vl-text); font-weight: 600; }
+.title-bar__big-picture { opacity: 0.9; border-radius: 0; }
+.navigation-arrows__button { border-radius: 0; }
+.navigation-arrows__button:hover, .title-bar__big-picture:hover { background-color: var(--vl-lift); }
+.title-bar__version {
+  color: var(--vl-text);
+  background-color: var(--vl-glass);
+  border: 1px solid var(--vl-line);
+  border-radius: 0;
+}
+.title-bar-search {
+  color: var(--vl-text);
+  background-color: var(--vl-glass-deep);
+  border: 1px solid var(--vl-line);
+  border-radius: 0;
+  transition: border-color 200ms var(--vl-ease);
+}
+.title-bar-search:hover, .title-bar-search--focused { border-color: var(--vl-bone); }
+.title-bar-search__input { color: var(--vl-text); }
+.title-bar-search__input::placeholder, .text-field-container__text-field-input::placeholder { color: var(--vl-soft); }
+
+/* Compact side menu: icon over label */
+.sidebar {
+  width: 92px;
+  background-color: var(--vl-dock);
+  border-right: 0 solid transparent;
+}
+.sidebar__content { padding-left: 13px; padding-right: 16px; }
+.sidebar-profile { padding-bottom: 8px; }
+.sidebar-profile__button { justify-content: center; padding: 0; border-radius: 0; }
+.sidebar-profile__button-information { display: none; }
+.profile-avatar { background-color: rgba(8, 25, 31, 0); border: 1px solid var(--vl-bone); border-radius: 0; }
+
+.sidebar__menu-item, .settings__sidebar-button, .game-options-modal__sidebar-button {
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  color: var(--vl-text);
+  font-weight: 600;
+  transition: background-color 180ms var(--vl-ease), border-color 180ms var(--vl-ease), color 180ms var(--vl-ease);
+}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item { height: 52px; }
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button {
+  height: 52px;
+  padding: 9px 0 0;
+  gap: 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button span {
+  font-size: 11px;
+  text-align: center;
+}
+.sidebar__game-list .sidebar__menu-item-button { justify-content: center; padding: 8px 0; }
+.sidebar__menu-item-button-label, .sidebar__search-row .text-field-container { display: none; }
+
+.sidebar__menu-item:hover, .settings__sidebar-button:hover, .game-options-modal__sidebar-button:hover,
+.sidebar-profile__button:hover {
+  background-color: var(--vl-lift);
+  border-color: var(--vl-teal);
+}
+.sidebar__menu-item--active, .settings__sidebar-button--active, .game-options-modal__sidebar-button--active,
+.sidebar__menu-item--active:hover, .settings__sidebar-button--active:hover, .game-options-modal__sidebar-button--active:hover {
+  background-color: var(--vl-bone);
+  border-color: var(--vl-teal);
+  color: var(--vl-ink);
+}
+.sidebar__menu-item--active span, .sidebar__menu-item--active svg,
+.settings__sidebar-button--active .settings__sidebar-button-label { color: var(--vl-ink); }
+.sidebar__play-button, .sidebar__add-button { color: var(--vl-text); }
+.sidebar__play-button--active { color: var(--vl-teal); }
+
+/* ---------- 5. Controls ---------- */
+.button, .library__action {
+  border-radius: 0;
+  font-weight: 600;
+  transition: background-color 180ms var(--vl-ease), border-color 180ms var(--vl-ease), color 180ms var(--vl-ease), box-shadow 180ms var(--vl-ease), transform 180ms var(--vl-ease);
+}
+.button--primary {
+  background-color: var(--vl-bone);
+  border: 1px solid var(--vl-bone);
+  color: var(--vl-ink);
+}
+.button--primary:hover {
+  background-color: var(--vl-teal);
+  border-color: var(--vl-teal);
+  box-shadow: 0 0 22px rgba(126, 206, 191, 0.55);
+}
+.button--outline, .button--dark {
+  background-color: var(--vl-glass);
+  border: 1px solid var(--vl-line-strong);
+  color: var(--vl-text);
+}
+.button--outline:hover, .button--dark:hover, .library__action:hover {
+  background-color: rgba(43, 84, 86, 0.9);
+  border-color: var(--vl-teal);
+  box-shadow: 0 0 18px rgba(126, 206, 191, 0.35);
+}
+.button--danger {
+  background-color: rgba(120, 32, 32, 0.72);
+  border: 1px solid rgba(255, 160, 148, 0.5);
+  color: #ffd9d3;
+}
+.button--danger:hover { background-color: #8f2a2a; border-color: #ffa094; }
+.button:active, .library__action:active { transform: scale(0.96); }
+
+.text-field-container__text-field, .select-field {
+  background-color: var(--vl-well);
+  border: 1px solid var(--vl-line);
+  border-radius: 0;
+  color: var(--vl-text);
+  transition: border-color 200ms var(--vl-ease);
+}
+.text-field-container__text-field:hover, .select-field:hover,
+.text-field-container__text-field--focused, .select-field--focused { border-color: var(--vl-teal); }
+.text-field-container__text-field-input { color: var(--vl-text); }
+.select-field__option { border-radius: 0; color: var(--vl-text); }
+/* Hydra 5 paints these near-black inside: a matching square fill plus opacity turns them into glass */
+.select-field { background-color: #0d1f24; border: 1px solid var(--vl-line-strong); opacity: 0.85; }
+.select-field:hover { opacity: 0.95; }
+.library__toolbar { background-color: #0d1f24; border-radius: 0; opacity: 0.85; }
+.library__action { background-color: rgba(8, 25, 31, 0); border: 1px solid transparent; color: var(--vl-text); }
+.checkbox-field__checkbox {
+  background-color: var(--vl-well);
+  border: 1px solid var(--vl-bone);
+  border-radius: 0;
+}
+.checkbox-field__checkbox:hover { border-color: var(--vl-teal); }
+.checkbox-field__checkbox.checked { background-color: var(--vl-teal); border-color: var(--vl-teal); }
+.checkbox-field__icon.checked { color: var(--vl-ink); }
+.badge {
+  background-color: var(--vl-glass-deep);
+  border: 1px solid rgba(126, 206, 191, 0.5);
+  border-radius: 0;
+  color: var(--vl-text);
+  font-weight: 600;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar, ::-webkit-scrollbar-track { background-color: rgba(8, 25, 31, 0); }
+::-webkit-scrollbar-thumb { background-color: rgba(210, 222, 204, 0.14); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--vl-teal); }
+
+/* ---------- 6. Cards ---------- */
+.hero, .game-card, .library-game-card__wrapper {
+  border: 1px solid rgba(210, 222, 204, 0.3);
+  border-radius: 0;
+  /* below only: Hydra clips the grid, and a shadow above it would show as a cut line */
+  box-shadow: 0 14px 12px -8px rgba(5, 14, 17, 0.45);
+}
+.game-card, .library-game-card__wrapper {
+  transition: transform 240ms var(--vl-ease), box-shadow 240ms var(--vl-ease), border-color 240ms var(--vl-ease);
+}
+.game-card:hover, .library-game-card__wrapper:hover {
+  transform: scale(1.02);
+  border-color: var(--vl-bone);
+  box-shadow: 0 18px 14px -8px rgba(5, 14, 17, 0.6);
+}
+.library-game-card__game-image, .game-item__cover, .list__item-image, .sidebar__game-icon { border-radius: 0; }
+.library-game-card__playtime {
+  background-color: var(--vl-glass-deep);
+  border: 1px solid rgba(126, 206, 191, 0.5);
+  border-radius: 0;
+  color: var(--vl-text);
+  font-weight: 600;
+}
+.game-item, .notification-item, .achievements__item { transition: background-color 180ms var(--vl-ease), border-color 180ms var(--vl-ease); }
+.game-item:hover, .notification-item:hover, .achievements__item:hover {
+  background-color: rgba(43, 84, 86, 0.86);
+  border-color: var(--vl-teal);
+}
+
+/* The 1px ring around a cover is the card's own background */
+.game-card { background-color: #5d827c; border: 0 solid transparent; }
+.game-card__backdrop {
+  background: linear-gradient(0deg, rgba(8, 25, 31, 0.94) 0%, rgba(8, 25, 31, 0.78) 36%, rgba(8, 25, 31, 0) 66%);
+}
+
+/* ---------- 7. Pages ---------- */
+.home__title { font-weight: 700; }
+
+.sidebar-section__header { background-color: rgba(210, 222, 204, 0.08); border-bottom: 1px solid var(--vl-line); border-radius: 0; }
+.sidebar-section__content { background-color: transparent; }
+.game-details__description { color: var(--vl-text); }
+.settings-context-panel__group { border-top: 1px solid var(--vl-line); }
+.theme-card { background-color: var(--vl-well); border: 1px solid var(--vl-line); border-radius: 0; }
+.theme-card--active { background-color: var(--vl-lift); border-color: var(--vl-bone); }
+.hero-panel__progress-bar::-webkit-progress-value, .download-group__progress-fill,
+.achievements-content__user-summary__container__stats__progress-bar { background-color: var(--vl-teal); }
+.review-sort-options__option.active, .profile-content__tab--active, .notifications__tab--active { color: var(--vl-teal); }
+.profile-content__tab-underline, .notifications__tab-underline { background-color: var(--vl-teal); }
+.catalogue-mode-toggle { background-color: var(--vl-well); border: 1px solid var(--vl-line-strong); border-radius: 0; }
+.catalogue-mode-toggle__option { border-radius: 0; color: var(--vl-text); }
+.catalogue-mode-toggle__option--active { background-color: var(--vl-bone); color: var(--vl-ink); }
+
+/* ---------- 8. Overlays ---------- */
+.modal, .dropdown-menu__content, .context-menu, .sidebar-profile__dropdown, .search-dropdown, .toast,
+.react-tooltip, .achievement-notification__container {
+  background-color: var(--vl-glass-deep);
+  background-image: var(--vl-sheen);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--vl-line-strong);
+  border-radius: 0;
+  color: var(--vl-text);
+}
+.modal, .dropdown-menu__content, .context-menu, .sidebar-profile__dropdown, .search-dropdown {
+  box-shadow: var(--vl-edge), 0 24px 60px rgba(5, 14, 17, 0.55);
+}
+.backdrop { background-color: rgba(8, 25, 31, 0.3); backdrop-filter: blur(2px); }
+.modal__header { background-color: rgba(210, 222, 204, 0.08); border-bottom: 1px solid var(--vl-line); }
+.modal__close-button-icon { color: var(--vl-text); }
+.dropdown-menu__item, .context-menu__item, .sidebar-profile__dropdown-item, .search-dropdown__item {
+  border-radius: 0;
+  color: var(--vl-text);
+  font-weight: 600;
+}
+.dropdown-menu__item:hover, .context-menu__item:hover, .sidebar-profile__dropdown-item:hover,
+.search-dropdown__item:hover, .search-dropdown__item--active { background-color: var(--vl-lift); }
+.dropdown-menu__item--danger, .context-menu__item--danger, .sidebar-profile__dropdown-item--danger { color: #ffb3a8; }
+.dropdown-menu__separator, .context-menu__separator, .sidebar-profile__dropdown-separator { background-color: var(--vl-line); }
+.toast__progress::-webkit-progress-value { background-color: var(--vl-teal); }
+.achievement-notification__chip { background-color: var(--vl-bone); border-radius: 0; }
+.achievement-notification__chip__label, .achievement-notification__chip__icon { color: var(--vl-ink); font-weight: 700; }
+.achievement-notification__icon { border: 1px solid var(--vl-bone); border-radius: 0; }
+
+/* ---------- 9. Motion ---------- */
+@keyframes vl-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home__header { animation: vl-rise 380ms var(--vl-ease) backwards; }
+.home__title { animation: vl-rise 420ms var(--vl-ease) backwards; }
+.home__cards { animation: vl-rise 480ms var(--vl-ease) backwards; }
