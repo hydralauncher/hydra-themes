@@ -3,7 +3,7 @@
 html{--sidebar-width:306px!important}
 html,body,#root{background-color:var(--night-bg)!important;color:var(--night-text)!important}
 body{background-image:radial-gradient(circle at 7% 19%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 19% 73%,#d7e4f012 0 1px,transparent 1.7px),radial-gradient(circle at 31% 36%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 43% 88%,#d7e4f010 0 1px,transparent 1.8px),radial-gradient(circle at 56% 14%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 68% 61%,#d7e4f012 0 1px,transparent 1.7px),radial-gradient(circle at 79% 29%,#d7e4f018 0 1px,transparent 1.6px),radial-gradient(circle at 91% 78%,#d7e4f014 0 1px,transparent 1.7px),radial-gradient(ellipse at 80% 0%,#34486628,transparent 37%),radial-gradient(ellipse at 15% 100%,#26354c24,transparent 45%)}
-.title-bar{height:64px!important;padding-inline:22px!important;background:linear-gradient(100deg,#111a28,#0b111d 74%,#141d2b)!important;border-bottom:1px solid var(--night-line)!important}
+.title-bar{height:64px!important;min-height:64px!important;background:linear-gradient(100deg,#1b1d21,#111316 74%,#1b1d21)!important;border-bottom:1px solid var(--night-line)!important}
 .title-bar__brand h4{font-size:17px!important;letter-spacing:.3px;color:var(--night-silver)!important}
 .header__search{width:clamp(360px,46vw,620px)!important;height:48px!important;margin-left:auto!important;margin-right:auto!important;padding-inline:18px!important;background:linear-gradient(110deg,#172234,#131d2d)!important;border:1px solid #3a4b63!important;border-radius:15px!important;box-shadow:0 7px 24px #0005!important;color:var(--night-text)!important;transition:border-color .18s ease,box-shadow .18s ease}
 .header__search:focus{border-color:#91a7c5!important;box-shadow:0 0 0 3px #91a7c528,0 9px 26px #0006!important}
@@ -55,7 +55,6 @@ main{display:grid!important;grid-template-columns:306px minmax(0,1fr)!important;
 .sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button{justify-content:center!important;gap:9px!important;padding:10px 13px!important}
 .sidebar__section--games{grid-column:1!important;grid-row:2!important;min-width:0!important;min-height:0!important;border-right:1px solid #2a374a!important}
 .container{display:contents!important}
-.header{display:none!important}
 .container__content{grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important}
 @media(max-width:900px){main{grid-template-columns:240px minmax(0,1fr)!important;grid-template-rows:60px minmax(0,1fr)!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu{gap:4px!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item{min-width:0!important;flex-basis:120px!important}.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button{gap:5px!important;padding:8px 5px!important}}
 
@@ -162,7 +161,6 @@ button,a,[role="button"],[role="tab"]{transition-duration:.08s!important}
 .sidebar__section--games .sidebar__menu-item:hover,.library-game-card__wrapper:hover,.game-card:hover,.game-item:hover{transform:none!important;box-shadow:0 3px 10px #0004!important}
 .hero-panel{backdrop-filter:none!important}
 .achievement-notification{backdrop-filter:none!important}
-@media(prefers-reduced-motion:reduce){#root::before,#root::after{animation:none!important;will-change:auto!important}*{scroll-behavior:auto!important;transition-duration:0s!important}}
 
 /* Search field matches the graphite and silver theme */
 .header__search{background:linear-gradient(145deg,#282a2f,#191b1f 70%,#141518)!important;border-color:#4a4d54!important;color:#eceef1!important;box-shadow:0 3px 12px #0005!important}
@@ -206,3 +204,23 @@ main svg{filter:grayscale(1)!important}
 .sidebar__section--games .sidebar__menu-item:hover{background:linear-gradient(115deg,#282a2f,#202227)!important;border-color:#62656d!important;box-shadow:none!important;transform:none!important}
 .sidebar__section--games .sidebar__menu-item--active{background:linear-gradient(115deg,#303238,#212328)!important;border-color:#747880!important;box-shadow:inset 3px 0 #c5c8ce!important}
 html[dir="rtl"] .sidebar__section--games .sidebar__menu-item--active{box-shadow:inset -3px 0 #c5c8ce!important}
+
+/* Style the native title-bar search and leave navigation controls visible. */
+.sidebar__section:not(.sidebar__section--games){min-width:0!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu{justify-content:safe center!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item{flex:0 0 auto!important;min-width:max-content!important}
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button{white-space:nowrap!important}
+.title-bar__navigation{flex-shrink:0!important;-webkit-app-region:no-drag!important}
+.title-bar__search{min-width:0!important;-webkit-app-region:no-drag!important}
+.title-bar-search{width:100%!important;max-width:620px!important;min-width:0!important;height:40px!important;padding:0 14px!important;background:linear-gradient(145deg,#282a2f,#191b1f 70%,#141518)!important;border:1px solid #4a4d54!important;border-radius:12px!important;box-shadow:0 3px 12px #0005!important;-webkit-app-region:no-drag!important}
+.title-bar-search:hover,.title-bar-search--focused,.title-bar-search:focus-within{border-color:#aeb2ba!important}
+.title-bar-search--focused,.title-bar-search:focus-within{box-shadow:0 0 0 2px #c4c7ce22,0 4px 14px #0006!important}
+.title-bar-search__input{min-width:0!important;background:transparent!important;color:#eceef1!important;caret-color:#d8dbe1!important}
+.title-bar-search__input::placeholder,.title-bar-search__icon,.title-bar-search__clear{color:#a6a9af!important}
+@media(max-width:900px){.title-bar-search{height:34px!important;padding:0 8px!important}.title-bar__search{padding:0 6px!important}}
+
+/* Keep this after the star animation declarations. */
+@media(prefers-reduced-motion:reduce){
+  #root::before,#root::after{animation:none!important;will-change:auto!important;transform:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important}
+}
