@@ -1239,7 +1239,8 @@ textarea::placeholder {
   .achievement-notification__outer-container::after {
     animation: aero-bubbles-rise 4.5s linear 1.2s infinite;
   }
-  .achievement-notification__icon {
+  /* 4.x only (its card is inside #root): Neo's icon keeps its own transform */
+  #root .achievement-notification__icon {
     animation: aero-icon-pop .5s cubic-bezier(.3,1.5,.5,1) .95s both;
   }
   .achievement-notification__content::before {
