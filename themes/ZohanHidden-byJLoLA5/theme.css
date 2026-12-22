@@ -1,0 +1,863 @@
+/* ============================================================================
+ * Zon Dock — Obsidian Black Floating Dock Theme for Hydra
+ * Designed for lightness (zero backdrop-blur, zero heavy shadow repaints,
+ * fast GPU transitions) and spacious full-width browsing.
+ * Scoped to desktop mode: body:not(:has(#big-picture))
+ * ============================================================================ */
+
+:root {
+  --zd-bg: #000000;
+  --zd-bg-deep: #000000;
+  --zd-bg-sidebar: #050505;
+  --zd-surface: #0a0a0a;
+  --zd-surface-2: #141414;
+  --zd-surface-hover: #1f1f1f;
+  --zd-border: transparent;
+  --zd-border-strong: rgba(255, 255, 255, 0.35);
+  --zd-text: #ffffff;
+  --zd-text-sec: #b3b3b3;
+  --zd-text-muted: #737373;
+  --zd-accent: #ffffff;
+  --zd-accent-hover: #e5e5e5;
+  --zd-accent-soft: rgba(255, 255, 255, 0.12);
+  --zd-accent-border: rgba(255, 255, 255, 0.45);
+  --zd-accent-text: #ffffff;
+  --zd-dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 1. Typography & Base Canvas ---------- */
+body:not(:has(#big-picture)) {
+  background-color: var(--zd-bg) !important;
+  color: var(--zd-text) !important;
+  font-family: "Inter", "IBM Plex Sans Arabic", "Noto Sans", system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  line-height: 1.45 !important;
+}
+
+body:not(:has(#big-picture)) #root,
+body:not(:has(#big-picture)) main {
+  background-color: var(--zd-bg) !important;
+}
+
+body:not(:has(#big-picture)) .container {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  background-color: var(--zd-bg) !important;
+}
+
+body:not(:has(#big-picture)) .container__content {
+  background: var(--zd-bg) !important;
+  padding-bottom: 0 !important;
+}
+
+/* ---------- 2. Lightweight Performance Pass ---------- */
+/* Strip expensive Chromium backdrop-filters across desktop UI */
+body:not(:has(#big-picture)) * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Strip costly spread box-shadows on cards/panels */
+body:not(:has(#big-picture)) .game-card,
+body:not(:has(#big-picture)) .hero,
+body:not(:has(#big-picture)) .hero-panel,
+body:not(:has(#big-picture)) .hero-panel--stuck,
+body:not(:has(#big-picture)) .settings__content,
+body:not(:has(#big-picture)) .library-game-card__wrapper,
+body:not(:has(#big-picture)) .library-game-card-large,
+body:not(:has(#big-picture)) .catalogue-card,
+body:not(:has(#big-picture)) .button--cloud,
+body:not(:has(#big-picture)) .button--cloud:hover,
+body:not(:has(#big-picture)) .header,
+body:not(:has(#big-picture)) .bottom-panel,
+body:not(:has(#big-picture)) .sidebar__game-badge,
+body:not(:has(#big-picture)) .library__scroll-shadow {
+  box-shadow: none !important;
+}
+
+body:not(:has(#big-picture)) .library__scroll-shadow {
+  display: none !important;
+}
+
+/* Remove expensive large blur filters inside card covers */
+body:not(:has(#big-picture)) .library-game-card__classics-backdrop,
+body:not(:has(#big-picture)) .library-game-card-large--classics .library-game-card-large__background {
+  filter: saturate(0.85) brightness(0.45) !important;
+  transform: scale(1.04) !important;
+}
+
+/* Remove diagonal glossy ::before shimmer repaints on library cards */
+body:not(:has(#big-picture)) .library-game-card__wrapper::before,
+body:not(:has(#big-picture)) .library-game-card-large::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Fast GPU-composited transitions only */
+body:not(:has(#big-picture)) .game-card,
+body:not(:has(#big-picture)) .button,
+body:not(:has(#big-picture)) .header__search,
+body:not(:has(#big-picture)) .header__action-button,
+body:not(:has(#big-picture)) .sidebar__menu-item,
+body:not(:has(#big-picture)) .sidebar-profile__button,
+body:not(:has(#big-picture)) .settings__sidebar-button,
+body:not(:has(#big-picture)) .library-game-card__wrapper,
+body:not(:has(#big-picture)) .library-game-card-large,
+body:not(:has(#big-picture)) .text-field-container__text-field,
+body:not(:has(#big-picture)) .select-field,
+body:not(:has(#big-picture)) .catalogue-mode-toggle__option,
+body:not(:has(#big-picture)) .library-view-options__option {
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.14s ease, opacity 0.12s ease !important;
+}
+
+/* ---------- 3. Slim Scrollbars ---------- */
+body:not(:has(#big-picture)) ::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+  background-color: transparent !important;
+}
+
+body:not(:has(#big-picture)) ::-webkit-scrollbar-track {
+  background-color: transparent !important;
+}
+
+body:not(:has(#big-picture)) ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+}
+
+body:not(:has(#big-picture)) ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 122, 47, 0.6) !important;
+}
+
+/* ---------- 4. Top Bar, Update Notice & Header ---------- */
+body:not(:has(#big-picture)) .title-bar {
+  background-color: var(--zd-bg-deep) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  color: var(--zd-text-sec) !important;
+}
+
+body:not(:has(#big-picture)) .auto-update-sub-header {
+  background-color: var(--zd-bg-sidebar) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 5px 28px !important;
+}
+
+body:not(:has(#big-picture)) .header {
+  background-color: var(--zd-bg) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 14px 28px !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .header__title {
+  color: var(--zd-text) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+body:not(:has(#big-picture)) .header__back-button {
+  color: var(--zd-text-sec) !important;
+}
+
+body:not(:has(#big-picture)) .header__back-button:hover {
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .header__action-button--outlined {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 10px !important;
+  color: var(--zd-text-sec) !important;
+}
+
+body:not(:has(#big-picture)) .header__action-button--outlined:hover {
+  background-color: var(--zd-surface-2) !important;
+  border-color: var(--zd-accent-border) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .header__search {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 12px !important;
+  height: 38px !important;
+  padding: 0 4px !important;
+}
+
+body:not(:has(#big-picture)) .header__search:hover {
+  border-color: var(--zd-border-strong) !important;
+}
+
+body:not(:has(#big-picture)) .header__search--focused {
+  border-color: var(--zd-accent) !important;
+  background-color: var(--zd-surface-2) !important;
+}
+
+body:not(:has(#big-picture)) .header__search-input {
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .header__search-input::placeholder {
+  color: var(--zd-text-muted) !important;
+}
+
+/* ---------- 5. Floating Bottom Navigation Dock (.sidebar -> Centered Pill Dock) ---------- */
+body:not(:has(#big-picture)) .sidebar {
+  position: fixed !important;
+  bottom: 34px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  background-color: var(--zd-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--zd-dock-shadow) !important;
+  z-index: 40 !important;
+  overflow: visible !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex: none !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__container {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow: visible !important;
+  flex: none !important;
+  width: auto !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__content {
+  order: 1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  width: auto !important;
+  flex: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__section {
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+/* IMPORTANT: Specific chained selector placed AFTER .sidebar__section so inline game list stays hidden */
+body:not(:has(#big-picture)) .sidebar__handle,
+body:not(:has(#big-picture)) .sidebar__section.sidebar__section--games {
+  display: none !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item {
+  border-radius: 15px !important;
+  position: relative !important;
+  color: var(--zd-text-sec) !important;
+  background-color: transparent !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item:hover {
+  background-color: var(--zd-surface-2) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item--active {
+  background-color: var(--zd-accent-soft) !important;
+  color: var(--zd-accent-text) !important;
+  box-shadow: inset 0 0 0 1px var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item--active:hover {
+  background-color: rgba(255, 122, 47, 0.22) !important;
+  color: #ffb085 !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item-button {
+  padding: 9px 15px !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 15px !important;
+}
+
+body:not(:has(#big-picture)) .sidebar__menu-item-button svg {
+  width: 17px !important;
+  height: 17px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Profile Pill anchored cleanly on the right of the floating dock */
+body:not(:has(#big-picture)) .sidebar-profile {
+  order: 2 !important;
+  padding: 0 0 0 8px !important;
+  margin-left: 2px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+  gap: 0 !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__button {
+  width: auto !important;
+  padding: 5px 12px 5px 6px !important;
+  border-radius: 15px !important;
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__button:hover,
+body:not(:has(#big-picture)) .sidebar-profile__button--active {
+  background-color: var(--zd-surface-hover) !important;
+  border-color: var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__button-content {
+  gap: 8px !important;
+  width: auto !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__avatar .profile-avatar {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border-radius: 9px !important;
+  background-color: var(--zd-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__button-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  max-width: 118px !important;
+  color: var(--zd-text) !important;
+}
+
+/* Upward Profile Dropdown */
+body:not(:has(#big-picture)) .sidebar-profile__dropdown {
+  position: absolute !important;
+  top: auto !important;
+  bottom: calc(100% + 14px) !important;
+  left: auto !important;
+  right: 0 !important;
+  width: max-content !important;
+  min-width: 224px !important;
+  background-color: var(--zd-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--zd-dock-shadow) !important;
+  padding: 6px !important;
+  z-index: 60 !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__dropdown-item {
+  border-radius: 10px !important;
+  padding: 9px 12px !important;
+  color: var(--zd-text) !important;
+  font-size: 13px !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__dropdown-item:hover {
+  background-color: var(--zd-surface-2) !important;
+  color: #ffffff !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__dropdown-item--danger {
+  color: #fb7185 !important;
+}
+
+body:not(:has(#big-picture)) .sidebar-profile__dropdown-item--danger:hover {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+}
+
+/* ---------- 6. Slim Status Footer & Subtle Feedback Tab ---------- */
+body:not(:has(#big-picture)) .bottom-panel {
+  background-color: var(--zd-bg-deep) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 2px 20px !important;
+  font-size: 11px !important;
+  color: var(--zd-text-muted) !important;
+  z-index: 20 !important;
+}
+
+body:not(:has(#big-picture)) .bottom-panel__downloads-button,
+body:not(:has(#big-picture)) .bottom-panel__version-button,
+body:not(:has(#big-picture)) .bottom-panel__help-button {
+  color: var(--zd-text-muted) !important;
+}
+
+body:not(:has(#big-picture)) .bottom-panel__downloads-button:hover,
+body:not(:has(#big-picture)) .bottom-panel__version-button:hover,
+body:not(:has(#big-picture)) .bottom-panel__help-button:hover {
+  color: var(--zd-text) !important;
+  border-bottom-color: var(--zd-accent) !important;
+}
+
+body:not(:has(#big-picture)) .workwonders-feedback-button {
+  background-color: var(--zd-surface) !important;
+  color: var(--zd-text-muted) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-right: none !important;
+  opacity: 0.72 !important;
+}
+
+body:not(:has(#big-picture)) .workwonders-feedback-button:hover {
+  opacity: 1 !important;
+  color: var(--zd-text) !important;
+  border-color: var(--zd-accent-border) !important;
+}
+
+/* ---------- 7. Home, Store / Catalogue, Library & Downloads ---------- */
+body:not(:has(#big-picture)) .home__content,
+body:not(:has(#big-picture)) .catalogue,
+body:not(:has(#big-picture)) .downloads__container {
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+  padding-bottom: 108px !important;
+}
+
+body:not(:has(#big-picture)) .home__content,
+body:not(:has(#big-picture)) .catalogue {
+  padding-top: 20px !important;
+}
+
+body:not(:has(#big-picture)) .home__cards {
+  padding: 0 0 24px !important;
+}
+
+body:not(:has(#big-picture)) .hero {
+  border-radius: 18px !important;
+  border: 1px solid var(--zd-border) !important;
+  background-color: var(--zd-surface) !important;
+}
+
+body:not(:has(#big-picture)) .game-card {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+}
+
+body:not(:has(#big-picture)) .game-card:hover {
+  border-color: var(--zd-accent-border) !important;
+  transform: translateY(-2px) !important;
+}
+
+body:not(:has(#big-picture)) .catalogue-card {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+}
+
+body:not(:has(#big-picture)) .catalogue-card:hover {
+  border-color: var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .badge {
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 7px !important;
+  color: var(--zd-text-sec) !important;
+}
+
+/* Catalogue Mode Toggle & Filter Sections */
+body:not(:has(#big-picture)) .catalogue-mode-toggle {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 12px !important;
+  padding: 3px !important;
+  gap: 3px !important;
+}
+
+body:not(:has(#big-picture)) .catalogue-mode-toggle__option {
+  color: var(--zd-text-sec) !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  padding: 7px 10px !important;
+  font-size: 12.5px !important;
+  gap: 6px !important;
+}
+
+body:not(:has(#big-picture)) .catalogue-mode-toggle__option:hover {
+  color: var(--zd-text) !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+body:not(:has(#big-picture)) .catalogue-mode-toggle__option--active {
+  background-color: var(--zd-accent-soft) !important;
+  border-color: var(--zd-accent-border) !important;
+  color: var(--zd-accent-text) !important;
+}
+
+body:not(:has(#big-picture)) .filter-section {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+body:not(:has(#big-picture)) .filter-section__button {
+  background-color: var(--zd-surface) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .filter-section__button:hover {
+  background-color: var(--zd-surface-2) !important;
+}
+
+body:not(:has(#big-picture)) .filter-section__content {
+  background-color: var(--zd-bg-sidebar) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+body:not(:has(#big-picture)) .radio-field__control {
+  background-color: var(--zd-surface-2) !important;
+  border-color: var(--zd-border-strong) !important;
+}
+
+/* Library Page */
+body:not(:has(#big-picture)) .library {
+  padding: 20px 28px 0 !important;
+}
+
+body:not(:has(#big-picture)) .library__games-scroll {
+  padding-bottom: 108px !important;
+}
+
+body:not(:has(#big-picture)) .library-category-filter__container {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+
+body:not(:has(#big-picture)) .library-category-filter__option {
+  color: var(--zd-text-sec) !important;
+  border-radius: 9px !important;
+}
+
+body:not(:has(#big-picture)) .library-category-filter__option:hover {
+  color: var(--zd-text) !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+body:not(:has(#big-picture)) .library-category-filter__option--active {
+  background-color: var(--zd-accent-soft) !important;
+  border-color: var(--zd-accent-border) !important;
+  color: var(--zd-accent-text) !important;
+}
+
+body:not(:has(#big-picture)) .collections-filter__trigger,
+body:not(:has(#big-picture)) .library-installed-filter__button,
+body:not(:has(#big-picture)) .library-select__trigger,
+body:not(:has(#big-picture)) .library-view-options__container {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 10px !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .collections-filter__trigger:hover,
+body:not(:has(#big-picture)) .library-installed-filter__button:hover,
+body:not(:has(#big-picture)) .library-select__trigger:hover {
+  background-color: var(--zd-surface-2) !important;
+  border-color: var(--zd-border-strong) !important;
+}
+
+body:not(:has(#big-picture)) .library-view-options__option {
+  background-color: transparent !important;
+  color: var(--zd-text-sec) !important;
+  border-radius: 8px !important;
+}
+
+body:not(:has(#big-picture)) .library-view-options__option:hover {
+  background-color: var(--zd-surface-2) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .library-view-options__option.active {
+  background-color: var(--zd-accent-soft) !important;
+  color: var(--zd-accent-text) !important;
+  box-shadow: inset 0 0 0 1px var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .library-game-card__wrapper,
+body:not(:has(#big-picture)) .library-game-card-large {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+}
+
+body:not(:has(#big-picture)) .library-game-card__wrapper:hover,
+body:not(:has(#big-picture)) .library-game-card-large:hover {
+  border-color: var(--zd-accent-border) !important;
+  transform: translateY(-2px) !important;
+}
+
+body:not(:has(#big-picture)) .library-game-card__playtime,
+body:not(:has(#big-picture)) .library-game-card__installed-badge,
+body:not(:has(#big-picture)) .library-game-card-large__playtime,
+body:not(:has(#big-picture)) .library-game-card-large__installed-badge,
+body:not(:has(#big-picture)) .library-game-card-large__size-badges,
+body:not(:has(#big-picture)) .library-game-card__action-button {
+  background-color: rgba(8, 8, 10, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+}
+
+body:not(:has(#big-picture)) .library-game-card__achievement-bar,
+body:not(:has(#big-picture)) .library-game-card-large__achievement-bar {
+  background-color: var(--zd-accent) !important;
+}
+
+/* Downloads */
+body:not(:has(#big-picture)) .downloads__container {
+  padding-top: 20px !important;
+}
+
+body:not(:has(#big-picture)) .download-group__simple-card {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+}
+
+body:not(:has(#big-picture)) .download-group__simple-action-btn,
+body:not(:has(#big-picture)) .download-group__simple-menu-btn {
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 9px !important;
+}
+
+/* Game Details Hero Panel */
+body:not(:has(#big-picture)) .game-details__container {
+  padding-bottom: 108px !important;
+}
+
+body:not(:has(#big-picture)) .hero-panel,
+body:not(:has(#big-picture)) .hero-panel--stuck {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+}
+
+/* ---------- 8. Buttons, Inputs & Controls ---------- */
+body:not(:has(#big-picture)) .button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+body:not(:has(#big-picture)) .button--primary {
+  background-color: var(--zd-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+body:not(:has(#big-picture)) .button--primary:hover:not(:disabled) {
+  background-color: var(--zd-accent-hover) !important;
+}
+
+body:not(:has(#big-picture)) .button--outline {
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid var(--zd-border) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .button--outline:hover:not(:disabled) {
+  background-color: var(--zd-surface-hover) !important;
+  border-color: var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .button--dark {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .button--dark:hover:not(:disabled) {
+  background-color: var(--zd-surface-2) !important;
+}
+
+body:not(:has(#big-picture)) .text-field-container__text-field,
+body:not(:has(#big-picture)) .select-field,
+body:not(:has(#big-picture)) .select-field--primary,
+body:not(:has(#big-picture)) .select-field--dark,
+body:not(:has(#big-picture)) .select-field__option {
+  background-color: var(--zd-surface-2) !important;
+  border-color: var(--zd-border) !important;
+  border-radius: 10px !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .text-field-container__text-field--focused,
+body:not(:has(#big-picture)) .select-field--focused {
+  border-color: var(--zd-accent) !important;
+}
+
+body:not(:has(#big-picture)) .checkbox-field__checkbox {
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid var(--zd-border-strong) !important;
+  border-radius: 6px !important;
+}
+
+body:not(:has(#big-picture)) .checkbox-field__checkbox.checked {
+  background-color: var(--zd-accent) !important;
+  border-color: var(--zd-accent) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 9. Settings, Modals, Dropdowns & Toasts ---------- */
+body:not(:has(#big-picture)) .settings__container {
+  padding: 20px 28px 104px !important;
+}
+
+body:not(:has(#big-picture)) .settings__content {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 16px !important;
+}
+
+body:not(:has(#big-picture)) .settings__sidebar {
+  background-color: var(--zd-bg-sidebar) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 14px 10px !important;
+}
+
+body:not(:has(#big-picture)) .settings__sidebar-button {
+  border-radius: 10px !important;
+  color: var(--zd-text-sec) !important;
+}
+
+body:not(:has(#big-picture)) .settings__sidebar-button:hover {
+  background-color: var(--zd-surface-2) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .settings__sidebar-button--active {
+  background-color: var(--zd-accent-soft) !important;
+  color: var(--zd-accent-text) !important;
+  box-shadow: inset 0 0 0 1px var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .settings__panel {
+  background-color: var(--zd-surface) !important;
+  padding: 24px 28px 32px !important;
+}
+
+body:not(:has(#big-picture)) .settings-appearance__themes__theme,
+body:not(:has(#big-picture)) .theme-card {
+  background-color: var(--zd-surface-2) !important;
+  border: 1px solid var(--zd-border) !important;
+  border-radius: 14px !important;
+}
+
+body:not(:has(#big-picture)) .settings-appearance__themes__theme--active,
+body:not(:has(#big-picture)) .theme-card--active {
+  background-color: var(--zd-accent-soft) !important;
+  border-color: var(--zd-accent-border) !important;
+}
+
+body:not(:has(#big-picture)) .backdrop {
+  z-index: 100 !important;
+  background-color: rgba(0, 0, 0, 0.82) !important;
+  animation: none !important;
+}
+
+body:not(:has(#big-picture)) .modal {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55) !important;
+  color: var(--zd-text) !important;
+}
+
+body:not(:has(#big-picture)) .dropdown-menu__content {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--zd-dock-shadow) !important;
+}
+
+body:not(:has(#big-picture)) .dropdown-menu__item:focus,
+body:not(:has(#big-picture)) .dropdown-menu__item:hover {
+  background-color: var(--zd-surface-2) !important;
+}
+
+body:not(:has(#big-picture)) .toast {
+  background-color: var(--zd-surface) !important;
+  border: 1px solid var(--zd-border-strong) !important;
+  border-radius: 12px !important;
+  z-index: 120 !important;
+  bottom: 98px !important;
+}
+
+
+/* ---------- Collapsible Floating Dock (Flush Bottom + Monochrome) ---------- */
+body:not(:has(#big-picture)) .sidebar {
+  bottom: 0 !important;
+  border-radius: 18px 18px 0 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-bottom: none !important;
+  transform: translateX(-50%) translateY(calc(100% - 12px)) !important;
+  opacity: 0.9 !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease !important;
+}
+
+body:not(:has(#big-picture)) .sidebar:hover {
+  transform: translateX(-50%) translateY(0) !important;
+  opacity: 1 !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.85) !important;
+}
+
+
+/* ---------- Invisible Hover Buffer Above Bottom Dock ---------- */
+body:not(:has(#big-picture)) .sidebar::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  right: -24px;
+  height: 24px;
+  background: transparent;
+}
+
+/* ---------- Fix White-on-White Primary Buttons in Monochrome Theme ---------- */
+body:not(:has(#big-picture)) .button--primary,
+body:not(:has(#big-picture)) .button--primary *,
+body:not(:has(#big-picture)) button[class*="primary"],
+body:not(:has(#big-picture)) button[class*="primary"] * {
+  color: #000000 !important;
+}
