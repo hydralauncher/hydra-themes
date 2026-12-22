@@ -23,6 +23,7 @@
   --ss-text: #fff5f6;
   --ss-text-muted: #d9a7ae;
   --ss-blur: blur(12px) saturate(135%);
+  --ss-transition: 0.2s ease;
   --ss-radius: 10px;
   --ss-radius-sm: 7px;
   --ss-font: "Outfit", "Segoe UI", system-ui, sans-serif;
@@ -108,7 +109,7 @@ body {
   border: var(--ss-border) !important;
   border-radius: 6px !important;
   color: var(--ss-text) !important;
-  transition: all 0.2s ease;
+  transition: all var(--ss-transition);
 }
 
 .window-title-bar__control:hover {
@@ -140,7 +141,7 @@ body {
   border-radius: var(--ss-radius-sm) !important;
   color: var(--ss-text-muted) !important;
   border: 1px solid transparent !important;
-  transition: all 0.2s ease;
+  transition: all var(--ss-transition);
 }
 
 .sidebar__menu-item:hover {
@@ -171,7 +172,7 @@ body {
   border-radius: var(--ss-radius-sm) !important;
   color: var(--ss-text) !important;
   backdrop-filter: var(--ss-blur);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--ss-transition), box-shadow var(--ss-transition);
 }
 
 .header__search:focus-within,
@@ -201,7 +202,7 @@ input::placeholder {
   border: var(--ss-border) !important;
   border-radius: var(--ss-radius) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--ss-transition), border-color var(--ss-transition), box-shadow var(--ss-transition);
 }
 
 .game-item:hover,
@@ -226,7 +227,7 @@ input::placeholder {
   border-radius: var(--ss-radius-sm) !important;
   box-shadow: var(--ss-neon-glow-sm) !important;
   font-weight: 600 !important;
-  transition: all 0.2s ease;
+  transition: all var(--ss-transition);
 }
 
 .button--primary:hover {
@@ -241,7 +242,7 @@ input::placeholder {
   color: var(--ss-text) !important;
   border: var(--ss-border) !important;
   border-radius: var(--ss-radius-sm) !important;
-  transition: all 0.2s ease;
+  transition: all var(--ss-transition);
 }
 
 .button--outline:hover,
