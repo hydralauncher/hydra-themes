@@ -1,0 +1,1387 @@
+/*
+ * Obsidian Neo — Real Translucent Liquid Glass Theme for Hydra Launcher 5.0 (GPUI / Neo)
+ * Architecture: xbox.css (Xbox Night) + real Neo 5 glass techniques (Abyss Glass / Liquid Glass Dark)
+ * Compact square rail, dropdown fix & downloads layout: apex.css (Apex Amethyst)
+ * Strictly compliant with Hydra 5.0 Rust (GPUI) CSS constraints.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Obsidian Deep Black + Amethyst Neon Palette ── */
+  --canvas: #050308;
+  --obsidian: #08050d;
+  --accent: #8b5cf6;
+  --accent-neon: #a855f7;
+  --accent-bright: #c084fc;
+  --accent-highlight: #e9d5ff;
+  --accent-deep: #581c87;
+
+  /* ── Translucent Liquid Glass Surfaces (0.28–0.56 alpha so aurora refracts through!) ── */
+  --glass-blur: blur(28px);
+  --glass-blur-soft: blur(18px);
+  --glass-blur-heavy: blur(36px);
+
+  --glass-rail: linear-gradient(
+    170deg,
+    rgba(216, 180, 254, 0.08) 0%,
+    rgba(139, 92, 246, 0.05) 28%,
+    rgba(8, 5, 16, 0.42) 68%,
+    rgba(4, 2, 10, 0.56) 100%
+  );
+  --glass-bar: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(168, 85, 247, 0.04) 40%,
+    rgba(8, 5, 16, 0.40) 100%
+  );
+  --glass-panel: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(192, 132, 252, 0.06) 28%,
+    rgba(12, 8, 22, 0.36) 68%,
+    rgba(6, 4, 12, 0.48) 100%
+  );
+  --glass-panel-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.19) 0%,
+    rgba(192, 132, 252, 0.12) 34%,
+    rgba(24, 14, 44, 0.44) 72%,
+    rgba(10, 6, 20, 0.54) 100%
+  );
+  --glass-modal: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(168, 85, 247, 0.08) 30%,
+    rgba(14, 9, 26, 0.58) 70%,
+    rgba(6, 4, 12, 0.72) 100%
+  );
+
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-accent: rgba(192, 132, 252, 0.42);
+  --glass-border-hover: rgba(216, 180, 254, 0.64);
+
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --glass-shadow-hover:
+    0 18px 42px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(168, 85, 247, 0.24);
+  --glass-shadow-floating:
+    0 22px 52px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(139, 92, 246, 0.22);
+
+  /* ── Typography ── */
+  --text: #faf5ff;
+  --secondary: #cdc2dc;
+  --muted: #9384a8;
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* ── Global Selection ── */
+  --selection-bg: rgba(168, 85, 247, 0.48);
+  --selection-text: #faf5ff;
+  --selection-glow: 0 0 10px rgba(192, 132, 252, 0.75);
+
+  /* ── Status Colors ── */
+  --danger: #ff7a9e;
+  --danger-bg: rgba(110, 18, 48, 0.48);
+  --danger-border: rgba(255, 130, 162, 0.44);
+  --gold: #f5c85b;
+  --platinum: #7ef0e8;
+
+  /* ── Smooth Liquid Bubble Physics ── */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.25, 0.9, 0.35, 1);
+  --bubble-scale: 1.028;
+  --bubble-glow:
+    0 0 26px rgba(168, 85, 247, 0.56),
+    0 10px 26px rgba(0, 0, 0, 0.52);
+  --bubble-glow-danger:
+    0 0 24px rgba(244, 63, 94, 0.50),
+    0 10px 24px rgba(0, 0, 0, 0.52);
+
+  /* ── Geometry ── */
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+}
+
+/* ── Keyframes ── */
+@keyframes search-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(168, 85, 247, 0.34),
+      0 8px 22px rgba(0, 0, 0, 0.46);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(192, 132, 252, 0.62),
+      0 10px 26px rgba(0, 0, 0, 0.54);
+  }
+}
+
+@keyframes bubble-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes active-tile-in {
+  from {
+    opacity: 0.80;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Global Selection ── */
+::selection,
+*::selection,
+input::selection,
+textarea::selection,
+.header__search-input::selection,
+.text-field-container__text-field-input::selection,
+.title-bar-search__input::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+  text-shadow: var(--selection-glow);
+}
+
+/* ── Atmospheric Canvas Behind All Glass Layers ──
+ * Hydra Neo creates an opaque native window, so real Liquid Glass blurs
+ * THIS rich obsidian-amethyst nebula canvas + scrolling cards beneath panels.
+ */
+html,
+body,
+#root {
+  background-color: var(--canvas) !important;
+  background-image:
+    radial-gradient(ellipse at 12% 14%, rgba(139, 92, 246, 0.38) 0%, rgba(88, 28, 135, 0.16) 32%, transparent 60%),
+    radial-gradient(ellipse at 86% 22%, rgba(168, 85, 247, 0.28) 0%, rgba(76, 29, 149, 0.12) 34%, transparent 62%),
+    radial-gradient(ellipse at 52% 88%, rgba(99, 102, 241, 0.24) 0%, rgba(59, 7, 100, 0.18) 38%, transparent 68%),
+    radial-gradient(ellipse at 24% 78%, rgba(216, 180, 254, 0.16) 0%, transparent 45%),
+    linear-gradient(155deg, #07040d 0%, #050308 46%, #0c0618 100%) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  color: var(--secondary);
+  font-family: var(--font);
+}
+
+/* Clear intermediate layout wrappers so the luminous nebula refracts right through glass! */
+main,
+.container,
+.container__content,
+.home__content,
+.catalogue__container,
+.downloads__container {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.container__content {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-left-radius: var(--r-lg);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--secondary);
+}
+
+h1,
+h2,
+h3,
+.home__title,
+.game-card__title,
+.game-item__details > span,
+.library-game-card-large__title,
+.download-group__simple-title,
+.filter-section__title,
+.sidebar-profile__button-title,
+.profile-hero__display-name,
+.achievements__item-title,
+.notification-item__title {
+  color: var(--text);
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.home__title {
+  font-weight: 600;
+  text-shadow: 0 2px 14px rgba(139, 92, 246, 0.34);
+}
+
+a.link {
+  color: var(--accent-highlight);
+  transition: color 0.18s ease;
+}
+
+a.link:hover,
+.home__title-icon,
+.home__icon-wrapper,
+.game-details__vote-button--active,
+.sidebar-profile__button-game-running-title small {
+  color: var(--accent-bright);
+}
+
+/* ── Title Bar (Hydra 5.0 Neo: .title-bar replaces legacy .header / .bottom-panel) ── */
+.title-bar,
+.window-title-bar {
+  background-color: rgba(10, 6, 20, 0.36) !important;
+  background-image: var(--glass-bar) !important;
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.title-bar__brand h4,
+.title-bar h4,
+.window-title-bar h4 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(168, 85, 247, 0.50);
+}
+
+.title-bar__version {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--accent-highlight);
+  font-size: 11px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.title-bar__version:hover {
+  background-color: rgba(168, 85, 247, 0.30);
+  border-color: rgba(216, 180, 254, 0.55);
+  color: #ffffff;
+}
+
+/* Flicker-free title bar buttons */
+.navigation-arrows__button,
+.title-bar__big-picture,
+.title-bar__window-control,
+.window-title-bar__control,
+.title-bar__control {
+  color: #f3e8ff;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  opacity: 1;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.navigation-arrows__button:hover,
+.title-bar__big-picture:hover,
+.title-bar__window-control:hover,
+.window-title-bar__control:hover,
+.title-bar__control:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.navigation-arrows__button:disabled {
+  color: rgba(255, 255, 255, 0.28);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.title-bar__window-control--close:hover,
+.window-title-bar__control--close:hover,
+.title-bar__control--close:hover {
+  background-color: rgba(225, 29, 72, 0.85);
+  border-color: rgba(255, 160, 188, 0.44);
+  color: #fff;
+}
+
+.navigation-arrows__button:active,
+.title-bar__big-picture:active {
+  background-color: rgba(168, 85, 247, 0.38);
+  border-color: rgba(216, 180, 254, 0.62);
+  color: #faf5ff;
+}
+
+/* ── Search & Text Fields with Live Violet Typing Glow ── */
+.header__search,
+.title-bar-search,
+.text-field-container__text-field,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary,
+.filter-section__search,
+.select-field {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-image: var(--glass-panel) !important;
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-md);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.28s ease,
+    background-position 0.5s var(--ease-liquid);
+}
+
+.header__search:hover,
+.title-bar-search:hover,
+.text-field-container__text-field:hover,
+.text-field-container__text-field--dark:hover,
+.text-field-container__text-field--primary:hover,
+.filter-section__search:hover,
+.select-field:hover {
+  border-color: rgba(216, 180, 254, 0.42);
+  background-position: 60% 50%;
+}
+
+.header__search:focus,
+.header__search:focus-within,
+.header__search--focused,
+.title-bar-search:focus,
+.title-bar-search:focus-within,
+.title-bar-search--focused,
+.text-field-container__text-field:focus,
+.text-field-container__text-field:focus-within,
+.text-field-container__text-field--focused,
+.text-field-container__text-field--dark:focus-within,
+.text-field-container__text-field--primary:focus-within,
+.filter-section__search:focus,
+.filter-section__search:focus-within,
+.select-field:focus,
+.select-field:focus-within {
+  background-color: rgba(20, 11, 38, 0.62) !important;
+  background-image: radial-gradient(
+    ellipse at 32% 50%,
+    rgba(168, 85, 247, 0.32) 0%,
+    rgba(88, 28, 135, 0.16) 48%,
+    rgba(10, 6, 18, 0.72) 100%
+  ) !important;
+  border-color: rgba(216, 180, 254, 0.76);
+  outline: none;
+  animation: search-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.header__search-input,
+.title-bar-search__input,
+.text-field-container__text-field-input,
+.filter-section__search input,
+input {
+  color: var(--text);
+  caret-color: var(--accent-highlight);
+  transition: text-shadow 0.22s ease, color 0.18s ease;
+}
+
+.header__search:focus-within .header__search-input,
+.header__search--focused .header__search-input,
+.header__search-input:focus,
+.title-bar-search:focus-within .title-bar-search__input,
+.title-bar-search--focused .title-bar-search__input,
+.title-bar-search__input:focus,
+.text-field-container__text-field:focus-within .text-field-container__text-field-input,
+.text-field-container__text-field-input:focus,
+.filter-section__search:focus-within input,
+.filter-section__search input:focus {
+  color: #faf5ff;
+  text-shadow:
+    0 0 10px rgba(168, 85, 247, 0.85),
+    -4px 0 14px rgba(139, 92, 246, 0.55);
+}
+
+.header__search-input::placeholder,
+.title-bar-search__input::placeholder,
+.text-field-container__text-field-input::placeholder {
+  color: var(--muted);
+  text-shadow: none;
+}
+
+/* ── Sidebar: 228px Translucent Liquid Glass Rail with Centered Capsule Buttons ──
+ * Why 228px instead of 80px?
+ * In Hydra Neo 5.0.3 (GPUI), .sidebar-profile__dropdown is locked to .sidebar width in Rust
+ * (ignoring CSS width/min-width/position: absolute), and narrow sidebars hide the title-bar logo.
+ * 228px keeps every Russian dropdown label unclipped, restores the logo, search, and all games!
+ */
+.sidebar {
+  z-index: 50;
+  width: 228px !important;
+  min-width: 228px !important;
+  max-width: 260px !important;
+  background-color: rgba(10, 6, 20, 0.40) !important;
+  background-image: var(--glass-rail) !important;
+  backdrop-filter: var(--glass-blur);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+
+.sidebar__handle {
+  background-color: transparent;
+}
+
+.sidebar__container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 10px 8px;
+  gap: 8px;
+}
+
+.sidebar__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.sidebar__section {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+}
+
+.sidebar__section--games {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid rgba(192, 132, 252, 0.22);
+  padding-top: 8px;
+  margin-top: 2px;
+  gap: 6px;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar__section--games .sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Profile card + full unclipped dropdown menu */
+.sidebar-profile {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-profile__button {
+  width: 100%;
+  height: 52px;
+  padding: 6px 10px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.06);
+  background-image: var(--glass-panel);
+  backdrop-filter: var(--glass-blur-soft);
+  transition:
+    transform 0.44s var(--ease-liquid),
+    background-color 0.24s ease,
+    border-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.sidebar-profile__button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.sidebar-profile__button:active {
+  transform: scale(var(--bubble-scale));
+  transition-duration: 0.26s;
+  box-shadow: var(--bubble-glow);
+}
+
+.sidebar-profile__button-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.sidebar-profile__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+
+.profile-avatar,
+.profile-avatar__image {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.sidebar-profile__dropdown {
+  width: 100%;
+  z-index: 95;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background-color: rgba(14, 9, 26, 0.76) !important;
+  background-image: var(--glass-modal) !important;
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(216, 180, 254, 0.34);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow-floating);
+}
+
+.sidebar-profile__dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  gap: 10px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.32s var(--ease-liquid);
+}
+
+.sidebar-profile__dropdown-separator {
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 3px 6px;
+}
+
+/* Override default green notification count badge to amethyst neon */
+.notification-count,
+.notifications__tab-badge,
+.sidebar-profile__dropdown .badge {
+  background-color: var(--accent-neon) !important;
+  color: #faf5ff !important;
+  border: 1px solid rgba(233, 213, 255, 0.50);
+  border-radius: var(--r-pill);
+}
+
+/* Square liquid glass nav tiles inside 2×3 grid (centered icon + full Russian label) */
+.sidebar__menu-item {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: rgba(255, 255, 255, 0.045);
+  color: var(--secondary);
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+  transition:
+    transform 0.48s var(--ease-liquid),
+    background-color 0.24s ease,
+    background-position 0.6s var(--ease-liquid),
+    border-color 0.22s ease,
+    box-shadow 0.30s ease,
+    color 0.18s ease;
+}
+
+.sidebar__menu-item-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  border-radius: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button > svg,
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button .octicon {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button > span {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 13px;
+}
+
+.sidebar__menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(216, 180, 254, 0.42);
+  color: #ffffff;
+  box-shadow: var(--glass-shadow);
+}
+
+.sidebar__menu-item:active {
+  transform: scale(var(--bubble-scale));
+  transition-duration: 0.26s;
+  border-color: rgba(233, 213, 255, 0.72);
+  box-shadow: var(--bubble-glow);
+}
+
+.sidebar__menu-item--active,
+.settings__sidebar-button--active,
+.game-options-modal__sidebar-button--active,
+.catalogue-mode-toggle__option--active {
+  background-color: rgba(139, 92, 246, 0.28) !important;
+  background-image: linear-gradient(
+    145deg,
+    rgba(216, 180, 254, 0.30) 0%,
+    rgba(139, 92, 246, 0.22) 50%,
+    rgba(30, 14, 58, 0.56) 100%
+  ) !important;
+  border: 1px solid rgba(216, 180, 254, 0.58);
+  color: var(--text);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.44),
+    0 0 20px rgba(168, 85, 247, 0.32);
+  animation: active-tile-in 0.28s var(--ease-liquid);
+}
+
+.sidebar__menu-item--active:hover,
+.settings__sidebar-button--active:hover,
+.game-options-modal__sidebar-button--active:hover {
+  background-color: rgba(168, 85, 247, 0.36) !important;
+  border-color: rgba(233, 213, 255, 0.78);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.52),
+    0 0 26px rgba(168, 85, 247, 0.44);
+}
+
+.sidebar__menu-item--active .octicon,
+.sidebar__menu-item--active svg,
+.sidebar__menu-item--active span,
+.sidebar__menu-item--active .sidebar__menu-item-button > svg,
+.sidebar__menu-item--active .sidebar__menu-item-button > span,
+.settings__sidebar-button--active .settings__sidebar-button-label,
+.sidebar__play-button--active,
+.catalogue-mode-toggle__option--active {
+  color: var(--accent-highlight);
+  font-weight: 600;
+}
+
+.sidebar__menu-item--muted {
+  opacity: 0.50;
+}
+
+/* Full visible scrollable game list with search, icons & titles */
+.sidebar__game-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.sidebar__game-list-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar__section--games .sidebar__menu-item {
+  width: 100%;
+  border-radius: 10px;
+  border-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.sidebar__section--games .sidebar__menu-item-button {
+  height: 36px;
+  padding: 0 8px;
+  gap: 8px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.sidebar__section--games .sidebar__menu-item-button-label {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__game-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.sidebar__game-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.36s var(--ease-liquid), border-color 0.2s ease;
+}
+
+.sidebar__menu-item:hover .sidebar__game-icon {
+  border-color: rgba(216, 180, 254, 0.56);
+}
+
+/* Avoid GPUI blur flicker inside game-details side rail (Abyss Glass PR #821) */
+.content-sidebar,
+.content-sidebar *,
+.content-sidebar *::before,
+.content-sidebar *::after {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.settings__sidebar-button,
+.game-options-modal__sidebar-button {
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  color: var(--secondary);
+  transition:
+    transform 0.46s var(--ease-liquid),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.28s ease,
+    color 0.18s ease;
+}
+
+.settings__sidebar-button:hover,
+.game-options-modal__sidebar-button:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(216, 180, 254, 0.26);
+  color: var(--text);
+}
+
+.settings__sidebar-button:active,
+.game-options-modal__sidebar-button:active {
+  transform: scale(var(--bubble-scale));
+  transition-duration: 0.26s;
+  box-shadow: var(--bubble-glow);
+}
+
+/* ── Interactive Buttons: Smooth Liquid Bubble Physics ── */
+.button--primary,
+.button--dark,
+.button--outline,
+.button--danger,
+.library__action,
+.profile-content__tab,
+.notifications__tab,
+.catalogue-mode-toggle__option,
+.review-sort-options__option,
+.game-details__vote-button,
+.filter-section__button {
+  border-radius: var(--r-md);
+  font-weight: 600;
+  color: var(--text);
+  backdrop-filter: var(--glass-blur-soft);
+  background-size: 240% 240%;
+  background-position: 0% 50%;
+  transition:
+    transform 0.52s var(--ease-liquid),
+    background-position 0.65s var(--ease-liquid),
+    background-color 0.26s ease,
+    border-color 0.24s ease,
+    box-shadow 0.30s ease,
+    color 0.18s ease;
+}
+
+.button--primary,
+.checkbox-field__checkbox.checked {
+  background-color: var(--accent);
+  background-image: linear-gradient(
+    125deg,
+    #581c87 0%,
+    #7c3aed 30%,
+    #a855f7 56%,
+    #d8b4fe 78%,
+    #6d28d9 100%
+  );
+  border: 1px solid rgba(233, 213, 255, 0.48);
+  color: #faf5ff;
+  box-shadow:
+    0 8px 22px rgba(88, 28, 135, 0.50),
+    0 4px 12px rgba(0, 0, 0, 0.40);
+}
+
+.button--primary:hover,
+.checkbox-field__checkbox.checked:hover {
+  background-position: 72% 50%;
+  border-color: rgba(243, 232, 255, 0.84);
+  box-shadow:
+    0 12px 28px rgba(139, 92, 246, 0.56),
+    0 0 22px rgba(168, 85, 247, 0.42);
+}
+
+.button--primary:active,
+.checkbox-field__checkbox.checked:active {
+  transform: scale(var(--bubble-scale));
+  transition: transform 0.26s var(--ease-press), background-position 0.55s var(--ease-liquid), box-shadow 0.24s ease;
+  background-position: 100% 50%;
+  border-color: #f3e8ff;
+  box-shadow: var(--bubble-glow);
+  animation: bubble-sheen 1.4s ease-in-out infinite;
+}
+
+.button--dark,
+.button--outline,
+.library__action {
+  background-color: rgba(255, 255, 255, 0.065) !important;
+  background-image: var(--glass-panel) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--glass-shadow);
+}
+
+.button--dark:hover,
+.button--outline:hover,
+.library__action:hover {
+  background-color: rgba(168, 85, 247, 0.16) !important;
+  background-image: var(--glass-panel-hover) !important;
+  background-position: 76% 50%;
+  border-color: var(--glass-border-hover);
+  color: #ffffff;
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.button--dark:active,
+.button--outline:active,
+.library__action:active,
+.profile-content__tab:active,
+.notifications__tab:active,
+.catalogue-mode-toggle__option:active,
+.review-sort-options__option:active,
+.game-details__vote-button:active,
+.filter-section__button:active {
+  transform: scale(var(--bubble-scale));
+  transition: transform 0.26s var(--ease-press), background-position 0.55s var(--ease-liquid), box-shadow 0.24s ease;
+  background-position: 100% 50%;
+  border-color: rgba(233, 213, 255, 0.78);
+  box-shadow: var(--bubble-glow);
+  animation: bubble-sheen 1.4s ease-in-out infinite;
+}
+
+.button--danger {
+  background-color: var(--danger-bg) !important;
+  border: 1px solid var(--danger-border);
+  color: #ffc2d4;
+  box-shadow: var(--glass-shadow);
+}
+
+.button--danger:hover {
+  border-color: rgba(255, 170, 196, 0.72);
+  color: #fff1f5;
+  box-shadow:
+    0 12px 26px rgba(159, 18, 57, 0.44),
+    0 0 18px rgba(244, 63, 94, 0.30);
+}
+
+.button--danger:active {
+  transform: scale(var(--bubble-scale));
+  transition: transform 0.26s var(--ease-press), box-shadow 0.24s ease;
+  box-shadow: var(--bubble-glow-danger);
+}
+
+.button--primary:disabled,
+.button--outline:disabled,
+.button--dark:disabled,
+.button--danger:disabled {
+  background-image: none !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.34);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+/* ── Decorative Glass Badges ── */
+.badge,
+.filter-section__header-count,
+.game-details__reviews-badge,
+.library-game-card__playtime,
+.library-game-card__installed-badge,
+.library-game-card__platform-badge,
+.library-game-card-large__playtime,
+.library-game-card-large__installed-badge,
+.library-game-card-large__platform-badge,
+.library-game-card-large__size-bar {
+  background-color: rgba(46, 16, 101, 0.48);
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid rgba(216, 180, 254, 0.30);
+  border-radius: var(--r-pill);
+  color: #f3e8ff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-game-card__achievement-count,
+.library-game-card__achievement-percentage {
+  font-variant-numeric: tabular-nums;
+}
+
+.library-game-card__achievement-count {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Translucent Liquid Glass Cards ── */
+.game-card,
+.game-item,
+.library-game-card__wrapper,
+.library-game-card-large,
+.user-library-game__wrapper {
+  background-color: rgba(14, 9, 26, 0.38) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.44s var(--ease-liquid),
+    border-color 0.24s ease,
+    box-shadow 0.30s ease,
+    background-color 0.24s ease;
+}
+
+.game-card:hover,
+.game-item:hover,
+.library-game-card__wrapper:hover,
+.library-game-card-large:hover,
+.user-library-game__wrapper:hover,
+.gallery-slider__preview-button--active {
+  background-color: rgba(24, 14, 42, 0.48) !important;
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.game-card:active,
+.game-item:active,
+.library-game-card__wrapper:active,
+.library-game-card-large:active {
+  transform: scale(1.014);
+  transition-duration: 0.24s;
+  box-shadow: var(--bubble-glow);
+}
+
+.game-card__content {
+  background: linear-gradient(
+    0deg,
+    rgba(6, 4, 12, 0.84) 0%,
+    rgba(24, 12, 48, 0.30) 55%,
+    transparent 100%
+  );
+}
+
+.game-card__title {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+}
+
+.game-item__genres,
+.catalogue__filters-hint,
+.catalogue__sort-label,
+.notification-item__description,
+.achievements__item-description {
+  color: var(--secondary);
+}
+
+.hero-panel,
+.library-game-card-large__info-bar {
+  background-color: rgba(12, 8, 22, 0.42) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Glass Panels, Filters, Stats & Settings ── */
+.catalogue__filters-container,
+.filter-section,
+.catalogue-mode-toggle,
+.sidebar-section,
+.game-details__review-item,
+.settings-download-sources__item,
+.user-stats__box,
+.recent-games__box,
+.friends-box__box,
+.notification-item,
+.achievements__item {
+  background-color: rgba(12, 8, 24, 0.36) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.filter-section:hover,
+.user-stats__box:hover,
+.recent-games__box:hover,
+.friends-box__box:hover,
+.settings-download-sources__item:hover,
+.game-details__review-item:hover,
+.achievements__item:hover {
+  border-color: var(--glass-border-accent);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.settings__content,
+.settings__sidebar,
+.game-options-modal__sidebar {
+  background-color: rgba(10, 6, 20, 0.38) !important;
+  background-image: var(--glass-rail) !important;
+  backdrop-filter: var(--glass-blur);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.profile-content__tab--active,
+.notifications__tab--active,
+.review-sort-options__option.active,
+.achievements__item--unlocked .achievements__item-points {
+  color: var(--accent-highlight);
+}
+
+/* ── Downloads Page (Apex Amethyst structure — borderless .download-group so zero overlap!) ── */
+.downloads__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 32px;
+}
+
+/* CRITICAL: No outer box border on .download-group so sections NEVER collide/overlap! */
+.download-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Active Download Hero Card (translucent smoked amethyst glass!) */
+.download-group--hero {
+  background-color: rgba(14, 9, 28, 0.48) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(216, 180, 254, 0.36) !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow-floating) !important;
+}
+
+.download-group__hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(12, 7, 24, 0.86) 0%, rgba(16, 8, 34, 0.56) 46%, rgba(8, 5, 16, 0.24) 100%),
+    linear-gradient(0deg, rgba(8, 5, 16, 0.72), transparent 60%);
+}
+
+.download-group__hero-content {
+  color: var(--text);
+}
+
+.download-group__hero-stats {
+  background-color: rgba(18, 11, 36, 0.42) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(216, 180, 254, 0.24);
+  border-radius: var(--r-lg);
+}
+
+.download-group__glass-btn {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(216, 180, 254, 0.28) !important;
+  backdrop-filter: var(--glass-blur-soft);
+}
+
+.download-group__speed-chart {
+  border-top: 1px solid rgba(192, 132, 252, 0.18);
+}
+
+.download-group__header {
+  border-bottom: 1px solid rgba(192, 132, 252, 0.24);
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.download-group__header-title-group h2 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.34);
+}
+
+.download-group__header-count {
+  background-color: rgba(168, 85, 247, 0.28);
+  border: 1px solid rgba(216, 180, 254, 0.46);
+  border-radius: var(--r-pill);
+  color: var(--accent-highlight);
+  padding: 2px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-group__simple-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-group__simple-card {
+  background-color: rgba(14, 9, 28, 0.42) !important;
+  background-image: var(--glass-panel) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(192, 132, 252, 0.24);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.42s var(--ease-liquid),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.download-group__simple-card:hover {
+  background-color: rgba(28, 16, 52, 0.52) !important;
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.download-group__simple-title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.download-group__simple-title-button:hover .download-group__simple-title {
+  color: var(--accent-highlight);
+}
+
+.download-group__simple-progress,
+.download-group__progress-percentage,
+.download-group__progress-size,
+.download-group__progress-time,
+.download-group__stat-value {
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vibrant Liquid Progress Bar */
+.download-group__progress-bar,
+.download-group__progress-bar--small,
+.achievements-content__user-summary__container__stats__progress-track,
+.release-year-section__track {
+  height: 8px;
+  background-color: rgba(139, 92, 246, 0.16) !important;
+  border: 1px solid rgba(216, 180, 254, 0.26);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.download-group__progress-fill,
+.hero-panel__progress-bar,
+.toast__progress,
+.achievements-content__user-summary__container__stats__progress-bar {
+  background-color: var(--accent-neon) !important;
+  background-image: linear-gradient(
+    90deg,
+    #6d28d9 0%,
+    #a855f7 36%,
+    #f3e8ff 52%,
+    #8b5cf6 74%,
+    #6d28d9 100%
+  ) !important;
+  background-size: 200% 100%;
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.72);
+  animation: progress-shimmer 2.0s linear infinite;
+}
+
+.download-group__progress-fill--extraction {
+  background-color: #38bdf8 !important;
+  background-image: linear-gradient(90deg, #0284c7, #7dd3fc, #c084fc) !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+}
+
+/* ── Floating Surfaces: Modals, Menus, Toasts & Tooltips ── */
+.modal,
+.toast,
+.context-menu,
+.dropdown-menu__content,
+.search-dropdown,
+.react-tooltip {
+  background-color: rgba(14, 9, 26, 0.62) !important;
+  background-image: var(--glass-modal) !important;
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(216, 180, 254, 0.28);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  box-shadow: var(--glass-shadow-floating);
+}
+
+.dropdown-menu__item,
+.context-menu__item,
+.search-dropdown__item,
+.filter-section__item,
+.notification-item {
+  border-radius: var(--r-sm);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.34s var(--ease-liquid);
+}
+
+.dropdown-menu__item:not(.dropdown-menu__item--danger):hover,
+.context-menu__item:not(.context-menu__item--danger):hover,
+.sidebar-profile__dropdown-item:not(.sidebar-profile__dropdown-item--danger):hover,
+.search-dropdown__item--active,
+.search-dropdown__item:hover,
+.filter-section__button:hover,
+.filter-section__item:hover,
+.notification-item:hover {
+  background-color: rgba(168, 85, 247, 0.24) !important;
+  color: #ffffff;
+}
+
+.dropdown-menu__item:active,
+.context-menu__item:active,
+.sidebar-profile__dropdown-item:active,
+.search-dropdown__item:active {
+  transform: scale(1.02);
+  transition-duration: 0.22s;
+  background-color: rgba(168, 85, 247, 0.36) !important;
+}
+
+/* ── Achievement Notifications (Standard / Rare / Platinum) ── */
+.achievement-notification,
+.achievement-notification__container {
+  background-color: rgba(14, 9, 26, 0.68) !important;
+  background-image: var(--glass-modal) !important;
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(216, 180, 254, 0.44);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  box-shadow: var(--glass-shadow-floating);
+}
+
+.achievement-notification--rare,
+.achievement-notification--rare .achievement-notification__container {
+  border-color: rgba(245, 200, 91, 0.62);
+}
+
+.achievement-notification--platinum,
+.achievement-notification--platinum .achievement-notification__container {
+  border-color: rgba(126, 240, 232, 0.66);
+}
+
+.achievement-notification__chip {
+  background-color: var(--accent);
+  background-image: linear-gradient(120deg, #7c3aed, #a855f7, #d8b4fe);
+  color: #faf5ff;
+  border-radius: var(--r-pill);
+}
+
+.achievement-notification--rare .achievement-notification__chip {
+  background-color: var(--gold);
+  color: #0b0710;
+}
+
+.achievement-notification--platinum .achievement-notification__chip {
+  background-color: var(--platinum);
+  color: #070b10;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(5, 3, 10, 0.24);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(192, 132, 252, 0.34);
+  border-radius: var(--r-pill);
+  transition: background-color 0.22s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(168, 85, 247, 0.72);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
