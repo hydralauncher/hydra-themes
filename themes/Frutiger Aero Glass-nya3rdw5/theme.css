@@ -1,18 +1,13 @@
 /* ---------- Dark native surfaces -> glass ---------- */
 .library-category-filter__container,
 .sidebar-filter-menu__content,
-.select-field__option,
 .context-menu__submenu,
 .download-settings-modal__downloaders-list-wrapper,
 .download-settings-modal__torrent-files-feedback,
 .download-settings-modal__torrent-files-list,
 .playtime-breakdown-table__value,
 .disc-field__menu,
-.drive-card,
-.cloud-sync-panel__artifact,
 .emu-save-modal__target,
-.game-emulation-saves__card,
-.legacy-saves-section__card,
 .classics-scan-indicator--section,
 .error-fallback__stack,
 .scan-games-modal__mode-toggle,
@@ -25,45 +20,30 @@
 .catalogue-mode-toggle,
 .recompilation-filter-toggle--checked .recompilation-filter-toggle__knob,
 .filter-section__content,
-.game-item,
-.game-item-classics,
 .recompilation-onboarding__mode-toggle,
-.disc-selection-modal__option,
-.gallery-lightbox__thumbnail,
 .screenshot-comments__empty-state-icon,
 .game-screenshots-modal__empty-icon,
 .leaderboard-controls__selector,
 .leaderboard-controls__tooltip,
-.recompilation-install__choice,
 .recompilation-install__picked,
 .recompilation-install__location,
 .settings-general__volume-slider,
 .settings-global-trackers__textarea,
 .settings-global-trackers__url-input,
-.settings-download-sources__item,
-.settings-screenshots__keycap,
-.console-card,
-.emulator-detail__row,
 .emulator-detail__stat,
-.emulator-detail__memcard-card,
-.emulator-detail__cloud-card,
 .emulator-detail__restore-target,
 .emulator-detail__exec-path-box,
 .profile-section__content,
 .filter-dropdown__menu,
 .profile-souvenir-lightbox__content,
 .achievements__table-header,
-.achievements__compare-global-badge,
 .achievements__set-header:hover,
-.achievements__item,
-.achievements__item-check,
 .achievement-select__content,
 .theme-editor__footer,
 .leaderboards__selector-options,
 .leaderboards__review-tip,
 .leaderboards__heat-tip,
 .friends-window__search,
-.friends-window__friend:hover,
 .chat-leaving-modal__destination,
 .chat-report-modal__textarea,
 .chat-window__sidebar,
@@ -77,87 +57,114 @@
   backdrop-filter: blur(18px) saturate(180%);
   border-color: rgba(255,255,255,.4) !important;
 }
-.profile-avatar,
-.search-dropdown__shop-switch,
-.search-dropdown__item:hover,
-.search-dropdown__item--active,
+/* the same glass for items repeated in long lists, without a blur for each one */
+.select-field__option,
+.drive-card,
+.cloud-sync-panel__artifact,
+.game-emulation-saves__card,
+.legacy-saves-section__card,
+.game-item,
+.game-item-classics,
+.disc-selection-modal__option,
+.gallery-lightbox__thumbnail,
+.recompilation-install__choice,
+.settings-download-sources__item,
+.settings-screenshots__keycap,
+.console-card,
+.emulator-detail__row,
+.emulator-detail__memcard-card,
+.emulator-detail__cloud-card,
+.achievements__compare-global-badge,
+.achievements__item,
+.achievements__item-check,
+.friends-window__friend:hover {
+  background-color: rgba(16, 92, 175, .45) !important;
+  border-color: rgba(255,255,255,.4) !important;
+}.search-dropdown__shop-switch,
 .cloud-save-v2__browser-diff-header,
 .rich-text-editor__header,
 .scan-games-modal__mode-option--active,
 .scan-games-modal__choice--active,
-.scan-games-modal__game-icon,
 .setup-modal__numbered-list,
 .setup-modal__bios-path,
-.setup-modal__rom-card,
 .setup-modal__unmatched,
 .recompilation-filter-toggle,
 .filter-section__button,
 .recompilation-onboarding__filter-row,
 .recompilation-onboarding__section,
 .gallery-lightbox__sidebar,
-.screenshot-card,
 .screenshot-comments__composer,
 .screenshot-lightbox__state,
 .screenshot-review-segmented__track,
-.leaderboard-row--table:not(.leaderboard-row--banner),
-.setup-modal__row-card,
-.setup-modal__download-card,
-.setup-modal__download-card--loading:hover,
 .recompilation-install__status,
 .recompilation-install__prepare-error,
 .edit-profile-modal__avatar-container,
-.all-badges-modal__item-icon,
-.badges-box__item-icon,
 .profile-section__header,
 .trails-board__trail--selected,
-.profile-content__souvenir-skeleton,
-.profile-content__souvenir,
 .profile-souvenir-lightbox__info,
 .achievements__compare-sticky,
 .achievements__compare-avatar--empty,
-.achievements__item-icon--concealed,
 .achievements__profile-avatar,
 .achievement-select__trigger,
-.achievement-select__item[data-state=checked],
-.achievement-select__item:hover,
-.achievement-select__item[data-highlighted],
 .achievements-content__profile-avatar,
 .collapsed-menu__button,
 .library-toolbar-menu__trigger,
-.notification-item__picture,
-.notification-item__badge-picture,
-.shop__item,
 .shop-modal__ticket-cut i,
-.leaderboards__review,
 .leaderboards__mine,
-.leaderboards__badge,
 .friends-window__section-header,
 .chat-window__sidebar-search,
 .setup-modal__alert--neutral,
 .console-card__hint-box,
-.setup-modal__download-card:hover,
 .leaderboard-toast,
 .recompilation-onboarding__card,
 .recompilations-section__tip,
 .screenshot-comments__composer .screenshot-comments__editor,
-.friends-window__skeleton,
 .chat-window__empty-icon,
 .chat-window__jump,
-.chat-window__message,
 .chat-window__message-action-tooltip,
 .chat-window__toast,
 .chat-window__empty-retry,
-.chat-window__reaction,
 .chat-window__reaction-tooltip,
 .chat-window__reaction-bar,
 .chat-window__emoji-picker,
-.leaderboard-row--table:not(.leaderboard-row--banner):hover,
-.leaderboard-row__strip,
 .leaderboard-podium__card,
-.screenshot-comments__vote,
 .classics-onboarding__body {
   background-color: rgba(30, 120, 210, .38) !important;
   backdrop-filter: blur(18px) saturate(180%);
+  border-color: rgba(255,255,255,.45) !important;
+}
+/* the same glass for items repeated in long lists, without a blur for each one */
+.profile-avatar,
+.search-dropdown__item:hover,
+.search-dropdown__item--active,
+.scan-games-modal__game-icon,
+.setup-modal__rom-card,
+.screenshot-card,
+.leaderboard-row--table:not(.leaderboard-row--banner),
+.setup-modal__row-card,
+.setup-modal__download-card,
+.setup-modal__download-card--loading:hover,
+.all-badges-modal__item-icon,
+.badges-box__item-icon,
+.profile-content__souvenir-skeleton,
+.profile-content__souvenir,
+.achievements__item-icon--concealed,
+.achievement-select__item[data-state=checked],
+.achievement-select__item:hover,
+.achievement-select__item[data-highlighted],
+.notification-item__picture,
+.notification-item__badge-picture,
+.shop__item,
+.leaderboards__review,
+.leaderboards__badge,
+.setup-modal__download-card:hover,
+.friends-window__skeleton,
+.chat-window__message,
+.chat-window__reaction,
+.leaderboard-row--table:not(.leaderboard-row--banner):hover,
+.leaderboard-row__strip,
+.screenshot-comments__vote {
+  background-color: rgba(30, 120, 210, .38) !important;
   border-color: rgba(255,255,255,.45) !important;
 }
 .screenshot-comments__vote:hover,
@@ -713,7 +720,9 @@ textarea::placeholder {
   border-radius: 14px !important;
   box-shadow: var(--lg-shadow) !important;
 }
-/* read notifications are faded by the app: a deep blue keeps them readable */
+/* read notifications are faded by the app: a deep blue keeps them readable.
+   The same gradient is stacked on purpose: Neo fades each layer on its own, so a
+   single one lets the wallpaper through and the text loses its contrast */
 .notification-item:not(.notification-item--unread) {
   opacity: .8;
   background:
@@ -1050,15 +1059,8 @@ textarea::placeholder {
     radial-gradient(120% 120% at 50% 120%, #3fcf6a 0%, #0c8a4c 55%, #0b7040 100%) !important;
 }
 
-/* ---- HIDDEN and PLATINUM: sky -> grass gradient, like the wallpaper ---- */
-.achievement-notification--hidden {
-  --ach-label: "✧ SECRET ACHIEVEMENT ✧";
-  --ach-label-color: #f4ffd8;
-  --ach-glow-a: 0 0 0 1px rgba(10,90,140,.6), 0 0 18px rgba(120,240,200,.6), 0 10px 26px rgba(0,40,60,.45);
-  --ach-glow-b: 0 0 0 1px rgba(10,90,140,.6), 0 0 32px rgba(170,255,190,.95), 0 10px 26px rgba(0,40,60,.45);
-}
-.achievement-notification--platinum .achievement-notification__container,
-.achievement-notification--hidden .achievement-notification__container {
+/* ---- PLATINUM: sky -> grass gradient, like the wallpaper ---- */
+.achievement-notification--platinum .achievement-notification__container {
   background:
     /* glossy hills at the bottom */
     radial-gradient(90% 55% at 25% 135%, rgba(215,255,140,.95) 0%, rgba(120,215,50,.85) 45%, transparent 70%),
@@ -1068,20 +1070,16 @@ textarea::placeholder {
     /* sky */
     linear-gradient(180deg, #1a7fe0 0%, #35aef2 35%, #6fd6f8 58%, #7fe08a 80%, #3fae2a 100%) !important;
 }
-.achievement-notification--platinum .achievement-notification__chip,
-.achievement-notification--hidden .achievement-notification__chip {
+.achievement-notification--platinum .achievement-notification__chip {
   background-color: #0a5fb4 !important;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%),
     radial-gradient(120% 120% at 50% 120%, #2fc4a8 0%, #0a74d0 55%, #0a5fb4 100%) !important;
 }
-.achievement-notification--hidden .achievement-notification__hidden-icon { opacity: .9 !important; }
-.achievement-notification--platinum .achievement-notification__dark-overlay,
-.achievement-notification--hidden .achievement-notification__dark-overlay {
+.achievement-notification--platinum .achievement-notification__dark-overlay {
   background: radial-gradient(circle at 35% 30%, #ffffff 0%, #7fe6ff 30%, #3fae2a 100%) !important;
 }
-.achievement-notification--platinum .achievement-notification__description,
-.achievement-notification--hidden .achievement-notification__description {
+.achievement-notification--platinum .achievement-notification__description {
   color: #ffffff !important;
   text-shadow: 0 1px 2px rgba(0, 60, 20, .9), 0 0 6px rgba(0, 80, 40, .7);
 }
@@ -1104,7 +1102,7 @@ textarea::placeholder {
   --ach-frame: var(--ach-frame-rare);
 }
 #root ~ section .achievement-notification--platinum {
-  /* the sky and hills of the secret achievement */
+  /* sky on top, glossy hills at the bottom */
   --ach-ribbon: radial-gradient(ellipse at 92% 150%, rgba(190,255,110,.95) 0%, rgba(70,180,40,.85) 26%, rgba(70,180,40,0) 40%);
   --ach-hills: radial-gradient(ellipse at 22% 150%, rgba(215,255,140,1) 0%, rgba(120,215,50,.9) 28%, rgba(120,215,50,0) 44%);
   --ach-body: linear-gradient(180deg, #1573d6 0%, #1f92e4 35%, #2aa3d8 56%, #2f9f7c 78%, #379a26 100%);
