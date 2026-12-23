@@ -1,0 +1,221 @@
+/* Emerald Deep Ocean */
+
+:root {
+    --background: #02354F;
+    --sidebar: #032840;
+    --titlebar: #022637;
+    --surface: #0B435D;
+    --accent: #41E6A9;
+    --accent-hover: #4CDD9A;
+    --text-primary: #FFF0F0;
+    --text-secondary: #9CB7C5;
+    --border: #164D65;
+}
+
+html, body, #root,
+.container__content {
+    background-color: #02354F !important;
+    color: #FFF0F0 !important;
+}
+
+.title-bar {
+    background-color: #022637 !important;
+    color: #FFF0F0 !important;
+}
+
+.sidebar {
+    background-color: #032840 !important;
+    border-color: #164D65 !important;
+}
+
+.sidebar__menu-item {
+    color: #FFF0F0 !important;
+}
+
+.sidebar__menu-item:hover,
+.sidebar__menu-item--active {
+    background-color: #0B435D !important;
+    color: #41E6A9 !important;
+}
+
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary {
+    background-color: #022637 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+}
+
+.game-item,
+.settings__content,
+.catalogue__filters-container,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box,
+.download-group__simple-card,
+.settings-download-sources__item,
+.hero-panel,
+.modal,
+.toast {
+    background-color: #032840 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+}
+
+.button--primary {
+    background-color: #41E6A9 !important;
+    color: #022637 !important;
+    border-color: #41E6A9 !important;
+}
+
+.button--primary:hover {
+    background-color: #4CDD9A !important;
+}
+
+.button--outline,
+.button--dark {
+    background-color: #0B435D !important;
+    color: #41E6A9 !important;
+    border-color: #164D65 !important;
+}
+
+.dropdown-menu__item,
+.context-menu__item {
+    background-color: #032840 !important;
+    color: #FFF0F0 !important;
+}
+
+.dropdown-menu__item:hover,
+.context-menu__item:hover {
+    background-color: #0B435D !important;
+    color: #41E6A9 !important;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #022637;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #164D65;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #41E6A9;
+}
+
+::selection {
+    background-color: #41E6A9;
+    color: #022637;
+}
+
+/* Hydra Neo: filtros, detalhes e configuracoes. */
+.catalogue-mode-toggle,
+.filter-section,
+.filter-section__content,
+.filter-section__content-inner,
+.sidebar-section,
+.sidebar-section__content,
+.description-header,
+.description-header__info,
+.settings__sidebar,
+.dropdown-menu,
+.context-menu {
+    background-color: #032840 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+}
+
+.catalogue-mode-toggle__option,
+.filter-section__button,
+.sidebar-section__header,
+.settings__sidebar-button {
+    background-color: #022637 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+}
+
+.catalogue-mode-toggle__option--active,
+.catalogue-mode-toggle__option:hover,
+.settings__sidebar-button--active,
+.settings__sidebar-button:hover,
+.filter-section__button:hover,
+.sidebar-section__button:hover {
+    background-color: #0B435D !important;
+    color: #41E6A9 !important;
+    border-color: #164D65 !important;
+}
+
+.settings__sidebar-button--active .settings__sidebar-button-label,
+.settings__sidebar-button:hover .settings__sidebar-button-label {
+    color: #41E6A9 !important;
+}
+
+.game-details__container,
+.game-details__description-container,
+.game-details__description-content,
+.content-sidebar,
+.settings__container,
+.settings__panel {
+    background-color: #02354F !important;
+    color: #FFF0F0 !important;
+}
+
+.game-details__hero-panel,
+.hero-panel__container,
+.hero-panel,
+.hero-panel__content,
+.hero-panel__actions {
+    background: #032840 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+    backdrop-filter: none !important;
+}
+
+.text-field-container__text-field-input,
+.select-field,
+.select-field--primary,
+.select-field__option,
+.filter-section__search {
+    background-color: #022637 !important;
+    color: #FFF0F0 !important;
+    border-color: #164D65 !important;
+}
+
+.text-field-container__text-field--focused,
+.select-field--focused {
+    border-color: #41E6A9 !important;
+}
+
+.text-field-container__text-field-input::placeholder {
+    color: #9CB7C5 !important;
+}
+
+.checkbox-field__checkbox {
+    background-color: #022637 !important;
+    border-color: #9CB7C5 !important;
+}
+
+.checkbox-field__checkbox.checked {
+    background-color: #41E6A9 !important;
+    border-color: #41E6A9 !important;
+}
+
+.checkbox-field__icon.checked {
+    color: #022637 !important;
+}
+
+.filter-section__header-count {
+    background-color: #0B435D !important;
+    color: #FFF0F0 !important;
+}
+
+.settings__sidebar-divider {
+    background-color: #164D65 !important;
+}
+
+.settings__sidebar-group-label,
+.catalogue__filters-hint,
+.catalogue__sort-label {
+    color: #9CB7C5 !important;
+}
