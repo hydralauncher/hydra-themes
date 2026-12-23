@@ -80,7 +80,8 @@
 .friends-window__friend:hover {
   background-color: rgba(16, 92, 175, .45) !important;
   border-color: rgba(255,255,255,.4) !important;
-}.search-dropdown__shop-switch,
+}
+.search-dropdown__shop-switch,
 .cloud-save-v2__browser-diff-header,
 .rich-text-editor__header,
 .scan-games-modal__mode-option--active,
@@ -1218,8 +1219,9 @@ textarea::placeholder {
 
 /* ---------- Animations (only when the user allows motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* up and back once, then still: the glass panels above would re-blur on every frame of an endless loop */
   #root::before {
-    animation: aero-rise 22s ease-in-out infinite alternate;
+    animation: aero-rise 22s ease-in-out 2 alternate;
   }
   .sidebar__menu-item {
     transition: background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
