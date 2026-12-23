@@ -170,7 +170,10 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
   text-align: center;
 }
 .sidebar__game-list .sidebar__menu-item-button { justify-content: center; padding: 8px 0; }
-.sidebar__menu-item-button-label, .sidebar__search-row .text-field-container { display: none; }
+.sidebar__menu-item-button-label { display: none; }
+/* In a narrow menu Hydra shows the game filter as a small field with a magnifier */
+.sidebar__search-row { gap: 8px; }
+.sidebar__search-row .text-field-container__text-field { height: 34px; padding: 0 3px; }
 
 .sidebar__menu-item:hover, .settings__sidebar-button:hover, .game-options-modal__sidebar-button:hover,
 .sidebar-profile__button:hover {
