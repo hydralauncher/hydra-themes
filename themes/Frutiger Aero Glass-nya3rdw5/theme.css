@@ -572,9 +572,31 @@ a { color: #c8f4ff; }
 ::selection { background-color: #0a5fb4; color: #fff; }
 
 /* ---------- Field readability ---------- */
-input, textarea { color: #ffffff !important; }
-input::placeholder,
-textarea::placeholder {
+/* Hydra's own text fields only (dark or glass): any other input keeps its colors */
+.text-field-container__text-field-input,
+.title-bar-search__input,
+.inline-edit-field__input,
+.pagination__page-input,
+.friends-window__search-input,
+.friends-dock__field-input,
+.chat-window__composer-input,
+.chat-window__emoji-search-input,
+.chat-report-modal__textarea,
+.settings-global-trackers__textarea,
+.settings-global-trackers__url-input {
+  color: #ffffff !important;
+}
+.text-field-container__text-field-input::placeholder,
+.title-bar-search__input::placeholder,
+.inline-edit-field__input::placeholder,
+.pagination__page-input::placeholder,
+.friends-window__search-input::placeholder,
+.friends-dock__field-input::placeholder,
+.chat-window__composer-input::placeholder,
+.chat-window__emoji-search-input::placeholder,
+.chat-report-modal__textarea::placeholder,
+.settings-global-trackers__textarea::placeholder,
+.settings-global-trackers__url-input::placeholder {
   color: rgba(225, 245, 255, .85) !important;
   text-shadow: 0 1px 2px rgba(0, 35, 90, .6);
 }
