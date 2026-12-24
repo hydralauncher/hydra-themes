@@ -143,10 +143,14 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
   background-color: var(--vl-dock);
   border-right: 0 solid transparent;
 }
-.sidebar__content { padding-left: 13px; padding-right: 16px; }
-.sidebar-profile { padding-bottom: 8px; }
-.sidebar-profile__button { justify-content: center; padding: 0; border-radius: 0; }
+.sidebar__content { padding-top: 0; padding-left: 13px; padding-right: 16px; }
+/* The avatar sits over its arrow, centered on the icons */
+.sidebar-profile { padding: 8px 14px 8px 13px; }
+.sidebar-profile__button { flex-direction: column; align-items: center; gap: 4px; padding: 0; border-radius: 0; }
 .sidebar-profile__button-information { display: none; }
+/* Its menu is as wide as the button, too narrow for names: icons only. The padding
+   leaves the label no room, and the unread counters sit beside their icon. */
+.sidebar-profile__dropdown-item { gap: 0; padding: 0 22px 0 20px; }
 .profile-avatar { background-color: rgba(8, 25, 31, 0); border: 1px solid var(--vl-bone); border-radius: 0; }
 
 .sidebar__menu-item, .settings__sidebar-button, .game-options-modal__sidebar-button {
@@ -169,14 +173,16 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
   font-size: 11px;
   text-align: center;
 }
-.sidebar__game-list .sidebar__menu-item-button { justify-content: center; padding: 8px 0; }
+/* Stacked, so a favorite's heart goes above its icon and every icon stays in line */
+.sidebar__game-list .sidebar__menu-item-button { flex-direction: column-reverse; justify-content: center; }
+/* The icon box is fixed at 20px in Hydra 5: scaling draws it at 30px */
+.sidebar__game-icon { transform: scale(1.5); }
 .sidebar__menu-item-button-label { display: none; }
 /* In a narrow menu Hydra shows the game filter as a small field with a magnifier */
 .sidebar__search-row { gap: 8px; }
 .sidebar__search-row .text-field-container__text-field { height: 34px; padding: 0 3px; }
 
-.sidebar__menu-item:hover, .settings__sidebar-button:hover, .game-options-modal__sidebar-button:hover,
-.sidebar-profile__button:hover {
+.sidebar__menu-item:hover, .settings__sidebar-button:hover, .game-options-modal__sidebar-button:hover {
   background-color: var(--vl-lift);
   border-color: var(--vl-teal);
 }
