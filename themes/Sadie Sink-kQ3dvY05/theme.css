@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Sadie Sink — Vermelho Neon (Hydra Neo / Hydra Launcher Theme)
+   Author: PggVnrrtr-creator
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root {
+  --ss-bg-image: url("https://raw.githubusercontent.com/PggVnrrtr-creator/sadie-sink-hydra-theme/main/background.jpg");
+  --ss-void: #090103;
+  --ss-glass: rgba(16, 3, 6, 0.68);
+  --ss-glass-strong: rgba(12, 2, 5, 0.86);
+  --ss-glass-hover: rgba(45, 6, 14, 0.78);
+
+  --ss-neon-red: #ff1e38;
+  --ss-neon-bright: #ff475e;
+  --ss-neon-deep: #9e081c;
+  --ss-neon-glow: 0 0 12px rgba(255, 30, 56, 0.55), 0 0 24px rgba(255, 30, 56, 0.25);
+  --ss-neon-glow-sm: 0 0 8px rgba(255, 30, 56, 0.45);
+  --ss-border: 1px solid rgba(255, 30, 56, 0.32);
+  --ss-border-strong: 1px solid rgba(255, 71, 94, 0.72);
+
+  --ss-text: #fff5f6;
+  --ss-text-muted: #d9a7ae;
+  --ss-blur: blur(12px) saturate(135%);
+  --ss-transition: 0.2s ease;
+  --ss-radius: 10px;
+  --ss-radius-sm: 7px;
+  --ss-font: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ========== BASE & WALLPAPER ========== */
+html,
+body {
+  background-color: var(--ss-void) !important;
+  color: var(--ss-text) !important;
+  font-family: var(--ss-font) !important;
+}
+
+#root,
+.hydra-preview {
+  font-family: var(--ss-font) !important;
+  color: var(--ss-text) !important;
+  background-color: var(--ss-void) !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(9, 1, 3, 0.55) 0%,
+      rgba(9, 1, 3, 0.38) 45%,
+      rgba(9, 1, 3, 0.78) 100%
+    ),
+    var(--ss-bg-image) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+.container__content,
+.home__content {
+  background: transparent !important;
+}
+
+/* ========== SCROLLBAR ========== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ss-neon-red) var(--ss-void);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 1, 4, 0.85);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--ss-neon-bright), var(--ss-neon-deep));
+  border-radius: 99px;
+  box-shadow: var(--ss-neon-glow-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ss-neon-bright);
+  box-shadow: var(--ss-neon-glow);
+}
+
+/* ========== TITLE BAR (HYDRA NEO) ========== */
+.title-bar,
+.window-title-bar {
+  background: var(--ss-glass-strong) !important;
+  backdrop-filter: var(--ss-blur);
+  -webkit-backdrop-filter: var(--ss-blur);
+  border-bottom: var(--ss-border) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 1px 10px rgba(255, 30, 56, 0.18) !important;
+  color: var(--ss-text) !important;
+}
+
+.title-bar__brand h4 {
+  color: var(--ss-text) !important;
+  font-weight: 600 !important;
+  text-shadow: var(--ss-neon-glow-sm);
+}
+
+.window-title-bar__control {
+  background: rgba(255, 30, 56, 0.12) !important;
+  border: var(--ss-border) !important;
+  border-radius: 6px !important;
+  color: var(--ss-text) !important;
+  transition: all var(--ss-transition);
+}
+
+.window-title-bar__control:hover {
+  background: rgba(255, 30, 56, 0.35) !important;
+  border: var(--ss-border-strong) !important;
+  box-shadow: var(--ss-neon-glow-sm) !important;
+}
+
+.window-title-bar__control--close:hover {
+  background: var(--ss-neon-red) !important;
+  box-shadow: var(--ss-neon-glow) !important;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  background: var(--ss-glass) !important;
+  backdrop-filter: var(--ss-blur);
+  -webkit-backdrop-filter: var(--ss-blur);
+  border-right: var(--ss-border) !important;
+}
+
+.sidebar__section-title {
+  color: var(--ss-text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar__menu-item {
+  border-radius: var(--ss-radius-sm) !important;
+  color: var(--ss-text-muted) !important;
+  border: 1px solid transparent !important;
+  transition: all var(--ss-transition);
+}
+
+.sidebar__menu-item:hover {
+  background: var(--ss-glass-hover) !important;
+  color: var(--ss-text) !important;
+  border: var(--ss-border) !important;
+  box-shadow: var(--ss-neon-glow-sm);
+}
+
+.sidebar__menu-item--active {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 30, 56, 0.32),
+    rgba(158, 8, 28, 0.18)
+  ) !important;
+  color: var(--ss-text) !important;
+  border: var(--ss-border-strong) !important;
+  box-shadow: var(--ss-neon-glow-sm) !important;
+}
+
+/* ========== SEARCH & INPUTS ========== */
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary,
+.header__search-input {
+  background: var(--ss-glass-strong) !important;
+  border: var(--ss-border) !important;
+  border-radius: var(--ss-radius-sm) !important;
+  color: var(--ss-text) !important;
+  backdrop-filter: var(--ss-blur);
+  transition: border-color var(--ss-transition), box-shadow var(--ss-transition);
+}
+
+.header__search:focus-within,
+.text-field-container__text-field--dark:focus-within,
+.text-field-container__text-field--primary:focus-within {
+  border: var(--ss-border-strong) !important;
+  box-shadow: var(--ss-neon-glow-sm) !important;
+}
+
+input::placeholder {
+  color: var(--ss-text-muted) !important;
+}
+
+/* ========== CARDS, PANELS & MODALS ========== */
+.game-item,
+.game-card,
+.settings__content,
+.catalogue__filters-container,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box,
+.modal__content,
+.toast {
+  background-color: var(--ss-glass) !important;
+  backdrop-filter: var(--ss-blur);
+  -webkit-backdrop-filter: var(--ss-blur);
+  border: var(--ss-border) !important;
+  border-radius: var(--ss-radius) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  transition: transform var(--ss-transition), border-color var(--ss-transition), box-shadow var(--ss-transition);
+}
+
+.game-item:hover,
+.game-card:hover {
+  border: var(--ss-border-strong) !important;
+  box-shadow: var(--ss-neon-glow) !important;
+  transform: translateY(-2px);
+}
+
+.bottom-panel {
+  background: var(--ss-glass-strong) !important;
+  backdrop-filter: var(--ss-blur);
+  -webkit-backdrop-filter: var(--ss-blur);
+  border-top: var(--ss-border) !important;
+}
+
+/* ========== BUTTONS ========== */
+.button--primary {
+  background: linear-gradient(135deg, var(--ss-neon-red), var(--ss-neon-deep)) !important;
+  color: var(--ss-text) !important;
+  border: var(--ss-border-strong) !important;
+  border-radius: var(--ss-radius-sm) !important;
+  box-shadow: var(--ss-neon-glow-sm) !important;
+  font-weight: 600 !important;
+  transition: all var(--ss-transition);
+}
+
+.button--primary:hover {
+  background: linear-gradient(135deg, var(--ss-neon-bright), var(--ss-neon-red)) !important;
+  box-shadow: var(--ss-neon-glow) !important;
+  transform: translateY(-1px);
+}
+
+.button--outline,
+.button--dark {
+  background: var(--ss-glass) !important;
+  color: var(--ss-text) !important;
+  border: var(--ss-border) !important;
+  border-radius: var(--ss-radius-sm) !important;
+  transition: all var(--ss-transition);
+}
+
+.button--outline:hover,
+.button--dark:hover {
+  background: var(--ss-glass-hover) !important;
+  border: var(--ss-border-strong) !important;
+  box-shadow: var(--ss-neon-glow-sm) !important;
+}
