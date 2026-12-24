@@ -90,6 +90,15 @@
   }
 }
 
+@keyframes m3-wave-crawl-sm {
+  0% {
+    background-position: 0px 50%;
+  }
+  100% {
+    background-position: 28px 50%;
+  }
+}
+
 @keyframes m3-pill-in {
   from {
     opacity: 0.72;
@@ -525,10 +534,7 @@ input {
 }
 
 /* Active destination: M3 Navigation Rail rounded indicator (secondaryContainer) */
-.sidebar__menu-item--active,
-.settings__sidebar-button--active,
-.game-options-modal__sidebar-button--active,
-.catalogue-mode-toggle__option--active {
+.sidebar__menu-item--active {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   border-radius: 18px;
@@ -536,9 +542,7 @@ input {
   animation: m3-pill-in var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
 }
 
-.sidebar__menu-item--active:hover,
-.settings__sidebar-button--active:hover,
-.game-options-modal__sidebar-button--active:hover {
+.sidebar__menu-item--active:hover {
   background-color: #564f66;
   color: var(--md-sys-color-on-primary-container);
 }
@@ -548,9 +552,7 @@ input {
 .sidebar__menu-item--active span,
 .sidebar__menu-item--active .sidebar__menu-item-button > svg,
 .sidebar__menu-item--active .sidebar__menu-item-button > span,
-.settings__sidebar-button--active .settings__sidebar-button-label,
-.sidebar__play-button--active,
-.catalogue-mode-toggle__option--active {
+.sidebar__play-button--active {
   color: var(--md-sys-color-on-secondary-container);
   font-weight: 600;
 }
@@ -927,6 +929,30 @@ input {
   color: var(--md-sys-color-on-surface);
 }
 
+/* Active states placed after base/hover rules to preserve 18px corners and colors */
+.settings__sidebar-button--active,
+.game-options-modal__sidebar-button--active,
+.catalogue-mode-toggle__option--active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 18px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  animation: m3-pill-in var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.settings__sidebar-button--active:hover,
+.game-options-modal__sidebar-button--active:hover,
+.catalogue-mode-toggle__option--active:hover {
+  background-color: #564f66;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.settings__sidebar-button--active .settings__sidebar-button-label {
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
 .profile-content__tab--active,
 .notifications__tab--active,
 .review-sort-options__option.active,
@@ -1076,6 +1102,7 @@ input {
   min-height: var(--md-wave-height-sm);
   background-image: var(--md-wave-svg-sm);
   background-size: 28px 8px;
+  animation: m3-wave-crawl-sm 0.805s linear infinite;
 }
 
 .hero-panel__progress-bar {
