@@ -718,20 +718,32 @@ a { color: #c8f4ff; }
 .achievements-content__user-summary__container__stats__progress-bar {
   background: linear-gradient(180deg, #e6ffb8 0%, #9be84a 48%, #55bf1e 52%, #8fe03f 100%), #6fd22e !important;
 }
-/* Neo fills these controls with black itself: let the sky show through, over
-   a bright base; the shadow gives the text its strength back */
+/* Neo only. It paints an opaque black box inside these controls, above the
+   theme's background, so a translucent color would stay hidden: fading the
+   control is the only way to let the sky through. The bright base, the filled
+   white shape under the border and the text shadow give back their strength. */
 #scrollableDiv > .select-field__container > .select-field {
   opacity: .6;
   background: linear-gradient(180deg, #1f8fe8, #5cc8ff) !important;
   border-color: #fff !important;
+  box-shadow: 0 0 0 0 #fff, 0 0 0 0 #fff !important;
 }
 #scrollableDiv > .select-field__container > .select-field > .select-field__option {
   background: transparent !important;
   text-shadow: 0 0 0 #fff;
 }
-.library__page-header > .library__toolbar {
+/* in 4.x the toolbar is the only child, and its buttons are already glass */
+.library__page-header > .library__toolbar:not(:only-child) {
   opacity: .66;
   text-shadow: 0 0 0 #fff;
+}
+.library__toolbar + .library__actions > .library__action {
+  border-color: #fff !important;
+  box-shadow: 0 0 0 0 #fff, 0 2px 8px rgba(0,45,110,.35) !important;
+  text-shadow: 0 0 0 #fff;
+}
+.library__toolbar + .library__actions > .library__action:hover {
+  box-shadow: 0 0 0 0 #fff, 0 0 16px rgba(90,220,255,.85) !important;
 }
 /* a deeper glass: the settings hints are grey */
 .settings__content {
@@ -1114,6 +1126,33 @@ a { color: #c8f4ff; }
    goes around that square. The label, the icon frame and the bubbles are
    images drawn at their exact size on screen, so they stay sharp. */
 #root ~ section .achievement-notification {
+  /* Everything that depends on the size of Neo's own card (320px wide with a
+     1px border, 80px while closed, a 64px icon box). If Neo changes its card,
+     this is the block to fix.
+     - scale: the card shrinks to leave room for the rim. A size meant to be
+       N px on screen is written N / scale. The drawn images are 256px wide;
+       the label is 24px high, the frame 80px, the bubbles 96px. They are
+       plain numbers because Neo dropped images in tests with calc() here.
+     - icon: the borders leave 8px of picture in the 64px box (64 - 28 - 28 and
+       64 - 44 - 12), 16px left of the center ((44 - 12) / 2). The zoom makes it
+       52px on screen: 52 / .93 / 8 = 6.9892, and the shift brings it back.
+     - overlay: the full 64px box, 52px on screen too: 52 / .93 / 64 = .8737.
+     - nudge: centers both in the frame drawn on the capsule.
+     - image-x: puts the drawn images on whole screen pixels. */
+  --ach-neo-scale: .93;
+  --ach-neo-width: 318px;
+  --ach-neo-closed-width: 78px;
+  --ach-neo-image-x: -0.140px;
+  --ach-neo-image-width: 275.269px;
+  --ach-neo-label-height: 25.806px;
+  --ach-neo-frame-height: 86.022px;
+  --ach-neo-bubbles-height: 103.226px;
+  --ach-neo-nudge: -1.430px;
+  --ach-neo-icon-border: 28px 44px 28px 12px;
+  --ach-neo-icon-zoom: 6.9892;
+  --ach-neo-icon-shift: calc(16px * var(--ach-neo-icon-zoom) + var(--ach-neo-nudge));
+  --ach-neo-overlay-zoom: .8737;
+
   --ach-label-image: var(--ach-label-plain);
   --ach-frame: var(--ach-frame-plain);
   --ach-ribbon: radial-gradient(ellipse at 70% 118%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 24%);
@@ -1133,7 +1172,7 @@ a { color: #c8f4ff; }
   --ach-frame: var(--ach-frame-platinum);
 }
 #root ~ section .achievement-notification__outer-container {
-  transform: scale(0.93);
+  transform: scale(var(--ach-neo-scale));
   border: 1px solid #fff !important;
   border-radius: 22px;
   background-color: #fff;
@@ -1154,19 +1193,19 @@ a { color: #c8f4ff; }
 /* the capsule: a round bubble first, then it stretches with Neo's card */
 #root ~ section .achievement-notification__container::before {
   inset: 0 auto 0 0;
-  width: 318px;
+  width: var(--ach-neo-width);
   height: auto;
   border-radius: 21px;
   z-index: -1;
   background:
-    var(--ach-label-image) -0.140px -3.011px / 275.269px 25.806px no-repeat,
-    var(--ach-frame) -0.140px 50% / 275.269px 86.022px no-repeat,
-    var(--ach-bubbles-a) 38px -14px / 275.269px 103.226px no-repeat,
-    var(--ach-bubbles-b) 38px 66px / 275.269px 103.226px no-repeat,
-    linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.16) 44%, rgba(255,255,255,0) 48%) 0 0 / 318px 100% no-repeat,
-    var(--ach-ribbon) 0 0 / 318px 100% no-repeat,
-    var(--ach-hills) 0 0 / 318px 100% no-repeat,
-    var(--ach-body) 0 0 / 318px 100% no-repeat;
+    var(--ach-label-image) var(--ach-neo-image-x) -3.011px / var(--ach-neo-image-width) var(--ach-neo-label-height) no-repeat,
+    var(--ach-frame) var(--ach-neo-image-x) 50% / var(--ach-neo-image-width) var(--ach-neo-frame-height) no-repeat,
+    var(--ach-bubbles-a) 38px -14px / var(--ach-neo-image-width) var(--ach-neo-bubbles-height) no-repeat,
+    var(--ach-bubbles-b) 38px 66px / var(--ach-neo-image-width) var(--ach-neo-bubbles-height) no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.16) 44%, rgba(255,255,255,0) 48%) 0 0 / var(--ach-neo-width) 100% no-repeat,
+    var(--ach-ribbon) 0 0 / var(--ach-neo-width) 100% no-repeat,
+    var(--ach-hills) 0 0 / var(--ach-neo-width) 100% no-repeat,
+    var(--ach-body) 0 0 / var(--ach-neo-width) 100% no-repeat;
 }
 #root ~ section .achievement-notification__container::after {
   top: 0; bottom: 0;
@@ -1179,20 +1218,20 @@ a { color: #c8f4ff; }
    and scaled up, its corners grow with it. Its frame is a layer of the capsule. */
 #root ~ section .achievement-notification__icon {
   border: 28px solid rgba(255,255,255,.004) !important;
-  border-width: 28px 44px 28px 12px !important;
+  border-width: var(--ach-neo-icon-border) !important;
   border-radius: 0 !important;
   overflow: hidden;
   background-color: transparent !important;
   box-shadow: none !important;
-  transform: translateX(110.398px) scale(6.9892);
+  transform: translateX(var(--ach-neo-icon-shift)) scale(var(--ach-neo-icon-zoom));
 }
 #root ~ section .achievement-notification__dark-overlay {
-  transform: translateX(-1.430px) scale(0.8737);
+  transform: translateX(var(--ach-neo-nudge)) scale(var(--ach-neo-overlay-zoom));
   border-radius: 16px !important;
   background: #0b3f7d !important;
 }
 #root ~ section .achievement-notification__trophy-overlay,
-#root ~ section .achievement-notification__ellipses-overlay { transform: translateX(-1.430px); }
+#root ~ section .achievement-notification__ellipses-overlay { transform: translateX(var(--ach-neo-nudge)); }
 /* a little lower than Neo puts them, to leave the label its own line: taller
    lines, and the shadow draws the text */
 #root ~ section .achievement-notification__title {
@@ -1223,14 +1262,14 @@ a { color: #c8f4ff; }
 /* the opening follows Neo's: 80px wide until 0.9s, full at 1.35s */
 @keyframes aero-neo-capsule {
   0% {
-    width: 78px;
-    background-position: -0.140px -3.011px, -0.140px 50%, 38px -14px, 38px 66px, 0 0, 0 0, 0 0, 0 0;
+    width: var(--ach-neo-closed-width);
+    background-position: var(--ach-neo-image-x) -3.011px, var(--ach-neo-image-x) 50%, 38px -14px, 38px 66px, 0 0, 0 0, 0 0, 0 0;
   }
-  20.2% { width: 78px; animation-timing-function: ease-in-out; }
-  30.2% { width: 318px; }
+  20.2% { width: var(--ach-neo-closed-width); animation-timing-function: ease-in-out; }
+  30.2% { width: var(--ach-neo-width); }
   100% {
-    width: 318px;
-    background-position: -0.140px -3.011px, -0.140px 50%, 38px -84px, 38px -14px, 0 0, 0 0, 0 0, 0 0;
+    width: var(--ach-neo-width);
+    background-position: var(--ach-neo-image-x) -3.011px, var(--ach-neo-image-x) 50%, 38px -84px, 38px -14px, 0 0, 0 0, 0 0, 0 0;
   }
 }
 @keyframes aero-neo-sweep {
