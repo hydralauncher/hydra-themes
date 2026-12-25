@@ -1,0 +1,1246 @@
+/*
+ * Material You — Material Design 3 + M3 Expressive Dark Purple Theme
+ * Target: Hydra Launcher 5.0.3 (GPUI / Neo)
+ * Source of truth: https://m3.material.io/ (baseline dark tonal palette + expressive wavy progress)
+ * Strictly compliant with Hydra 5.0 Rust (GPUI) CSS constraints.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── 1. Reference / System Tokens (M3 Dark Purple Baseline) ── */
+  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-on-primary: #381e72;
+  --md-sys-color-primary-container: #4f378b;
+  --md-sys-color-on-primary-container: #eaddff;
+
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #332d41;
+  --md-sys-color-secondary-container: #4a4458;
+  --md-sys-color-on-secondary-container: #e8def8;
+
+  --md-sys-color-tertiary: #efb8c8;
+  --md-sys-color-on-tertiary: #492532;
+  --md-sys-color-tertiary-container: #633b48;
+  --md-sys-color-on-tertiary-container: #ffd8e4;
+
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface-bright: #3b383e;
+  --md-sys-color-surface-container-lowest: #0f0d13;
+  --md-sys-color-surface-container-low: #1d1b20;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
+
+  --md-sys-color-on-surface: #e6e0e9;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  /* ── 2. State Layer & Overlay Tokens ── */
+  --md-state-hover-on-surface: rgba(230, 224, 233, 0.08);
+  --md-state-pressed-on-surface: rgba(230, 224, 233, 0.12);
+  --md-state-hover-primary: #e0d1ff;
+  --md-state-pressed-primary: #bfa6f8;
+  --md-overlay-blur: blur(20px);
+  --md-overlay-surface: rgba(43, 41, 48, 0.86);
+  --md-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+
+  /* ── 3. Shape Scale (m3.material.io/styles/shape) ── */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  /* ── 4. Typography ── */
+  --md-sys-typescale-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --md-sys-typescale-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* ── 5. M3 Expressive Motion Tokens ── */
+  --md-spring-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --md-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --md-spring-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --md-dur-fast-spatial: 350ms;
+  --md-dur-default-spatial: 500ms;
+  --md-dur-fast-effects: 150ms;
+
+  /* ── 6. Component Tokens: Expressive Wavy ("Snake") Progress ── */
+  --md-wave-height: 12px;
+  --md-wave-height-sm: 8px;
+  --md-wave-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12' fill='none'%3E%3Cpath d='M0 6 C5 2.5 15 2.5 20 6 C25 9.5 35 9.5 40 6' stroke='%23D0BCFF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --md-wave-svg-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8' viewBox='0 0 28 8' fill='none'%3E%3Cpath d='M0 4 C3.5 1.8 10.5 1.8 14 4 C17.5 6.2 24.5 6.2 28 4' stroke='%23D0BCFF' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --md-wave-svg-extract: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12' fill='none'%3E%3Cpath d='M0 6 C5 2.5 15 2.5 20 6 C25 9.5 35 9.5 40 6' stroke='%23EFB8C8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ── Keyframes ── */
+@keyframes m3-wave-crawl {
+  0% {
+    background-position: 0px 50%;
+  }
+  100% {
+    background-position: 40px 50%;
+  }
+}
+
+@keyframes m3-wave-crawl-sm {
+  0% {
+    background-position: 0px 50%;
+  }
+  100% {
+    background-position: 28px 50%;
+  }
+}
+
+@keyframes m3-pill-in {
+  from {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Global Selection & Focus Accessibility ── */
+::selection,
+*::selection,
+input::selection,
+textarea::selection,
+.header__search-input::selection,
+.text-field-container__text-field-input::selection,
+.title-bar-search__input::selection {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--md-sys-color-primary);
+}
+
+/* ── Base Tonal Canvas & Typography ── */
+html,
+body,
+#root,
+main,
+.container {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font);
+}
+
+.container__content {
+  background-color: var(--md-sys-color-surface);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 1px solid var(--md-sys-color-outline-variant);
+  border-top-left-radius: var(--md-shape-xl);
+}
+
+body {
+  font-family: var(--md-sys-typescale-font);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+h1,
+h2,
+h3,
+.home__title,
+.game-card__title,
+.game-item__details > span,
+.library-game-card-large__title,
+.download-group__simple-title,
+.filter-section__title,
+.sidebar-profile__button-title,
+.profile-hero__display-name,
+.achievements__item-title,
+.notification-item__title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-display);
+  letter-spacing: -0.01em;
+}
+
+.home__title {
+  font-weight: 600;
+}
+
+a.link {
+  color: var(--md-sys-color-primary);
+  transition: color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+a.link:hover,
+.home__title-icon,
+.home__icon-wrapper,
+.game-details__vote-button--active,
+.sidebar-profile__button-game-running-title small {
+  color: var(--md-sys-color-primary);
+}
+
+/* ── Top App Bar / Title Bar (Hydra Neo 5.0: .title-bar) ── */
+.title-bar,
+.window-title-bar {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.title-bar__brand h4,
+.title-bar h4,
+.window-title-bar h4 {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-display);
+  font-weight: 600;
+}
+
+.title-bar__version {
+  padding: 2px 10px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.title-bar__version:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Flicker-free icon buttons in title bar */
+.navigation-arrows__button,
+.title-bar__big-picture,
+.title-bar__window-control,
+.window-title-bar__control,
+.title-bar__control {
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--md-shape-full);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.navigation-arrows__button:hover,
+.title-bar__big-picture:hover,
+.title-bar__window-control:hover,
+.window-title-bar__control:hover,
+.title-bar__control:hover {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-state-hover-on-surface);
+}
+
+.navigation-arrows__button:disabled {
+  color: rgba(202, 196, 208, 0.36);
+}
+
+.title-bar__window-control--close:hover,
+.window-title-bar__control--close:hover,
+.title-bar__control--close:hover {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* ── Search & Text Fields (M3 Search Bar Pill + Outlined/Filled Inputs) ── */
+.header__search,
+.title-bar-search {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-full);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-radius var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.header__search:hover,
+.title-bar-search:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline);
+}
+
+.header__search:focus,
+.header__search:focus-within,
+.header__search--focused,
+.title-bar-search:focus,
+.title-bar-search:focus-within,
+.title-bar-search--focused {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-primary);
+  border-radius: var(--md-shape-lg);
+}
+
+.text-field-container__text-field,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary,
+.filter-section__search,
+.select-field {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-sm);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.text-field-container__text-field:hover,
+.text-field-container__text-field--dark:hover,
+.text-field-container__text-field--primary:hover,
+.filter-section__search:hover,
+.select-field:hover {
+  border-color: var(--md-sys-color-outline);
+}
+
+.text-field-container__text-field:focus,
+.text-field-container__text-field:focus-within,
+.text-field-container__text-field--focused,
+.text-field-container__text-field--dark:focus-within,
+.text-field-container__text-field--primary:focus-within,
+.filter-section__search:focus-within,
+.select-field:focus-within {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-primary);
+}
+
+.header__search-input,
+.title-bar-search__input,
+.text-field-container__text-field-input,
+.filter-section__search input,
+input {
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+}
+
+.header__search-input::placeholder,
+.title-bar-search__input::placeholder,
+.text-field-container__text-field-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ── Compact M3 Navigation Rail (88px) ──
+ * NOTE: Do NOT set align-items: center on .sidebar__container/.sidebar__content/.sidebar__section
+ * so GPUI never collapses .sidebar__game-list width to 0 (all games remain visible & scrollable!).
+ */
+.sidebar {
+  z-index: 50;
+  width: 88px !important;
+  min-width: 88px !important;
+  max-width: 88px !important;
+  background-color: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.sidebar__handle {
+  display: none;
+}
+
+.sidebar__container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 8px 8px;
+  gap: 8px;
+}
+
+.sidebar__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.sidebar__section {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+}
+
+.sidebar__section--games {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding-top: 10px;
+  margin-top: 2px;
+  gap: 4px;
+}
+
+.sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Profile tile centered cleanly in 88px rail */
+.sidebar-profile {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-profile__button {
+  width: 72px;
+  height: 56px;
+  padding: 6px 8px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--md-shape-lg);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-radius var(--md-dur-fast-spatial) var(--md-spring-fast-spatial),
+    transform var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.sidebar-profile__button:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.sidebar-profile__button:active {
+  border-radius: var(--md-shape-md);
+  transform: scale(0.96);
+}
+
+.sidebar-profile__button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+
+.sidebar-profile__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-avatar,
+.profile-avatar__image {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.sidebar-profile__button-information {
+  display: none;
+}
+
+/* M3 Navigation Rail tiles — icon & label centered both horizontally AND vertically */
+.sidebar__menu-item {
+  width: 72px;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--md-shape-lg);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-radius var(--md-dur-fast-spatial) var(--md-spring-fast-spatial),
+    transform var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.sidebar__menu-item-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  border-radius: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 2px;
+  padding-right: 2px;
+  gap: 4px;
+  text-align: center;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button > svg,
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button .octicon {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0;
+}
+
+.sidebar__section:not(.sidebar__section--games) .sidebar__menu-item-button > span {
+  display: block;
+  width: 100%;
+  max-width: 68px;
+  margin: 0;
+  padding: 0;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__menu-item:hover {
+  background-color: var(--md-state-hover-on-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.sidebar__menu-item:active {
+  border-radius: var(--md-shape-md);
+  transform: scale(0.96);
+}
+
+/* Active destination: M3 Navigation Rail rounded indicator (secondaryContainer) */
+.sidebar__menu-item--active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 18px;
+  border: 1px solid transparent;
+  animation: m3-pill-in var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.sidebar__menu-item--active:hover {
+  background-color: #564f66;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.sidebar__menu-item--active .octicon,
+.sidebar__menu-item--active svg,
+.sidebar__menu-item--active span,
+.sidebar__menu-item--active .sidebar__menu-item-button > svg,
+.sidebar__menu-item--active .sidebar__menu-item-button > span,
+.sidebar__play-button--active {
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.sidebar__menu-item--muted {
+  opacity: 0.45;
+}
+
+/* Scrollable games icon rail */
+.sidebar__search-row {
+  display: none;
+}
+
+.sidebar__game-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.sidebar__game-list-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar__section--games .sidebar__menu-item {
+  width: 72px;
+  border-radius: var(--md-shape-md);
+}
+
+.sidebar__section--games .sidebar__menu-item-button {
+  height: 44px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__section--games .sidebar__menu-item-button-label {
+  display: none;
+}
+
+.sidebar__game-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+}
+
+.sidebar__game-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-shape-sm);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition:
+    transform var(--md-dur-fast-spatial) var(--md-spring-fast-spatial),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.sidebar__menu-item:hover .sidebar__game-icon {
+  border-color: var(--md-sys-color-primary);
+  transform: scale(1.06);
+}
+
+/* ── M3 Expressive Buttons with Shape Morph (full → 12px on press) ── */
+.button--primary,
+.button--dark,
+.button--outline,
+.button--danger,
+.library__action,
+.profile-content__tab,
+.notifications__tab,
+.catalogue-mode-toggle__option,
+.review-sort-options__option,
+.game-details__vote-button,
+.filter-section__button {
+  border-radius: var(--md-shape-full);
+  font-weight: 600;
+  transition:
+    border-radius var(--md-dur-fast-spatial) var(--md-spring-fast-spatial),
+    transform var(--md-dur-fast-spatial) var(--md-spring-fast-spatial),
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+/* Filled Primary CTA */
+.button--primary,
+.checkbox-field__checkbox.checked {
+  background-color: var(--md-sys-color-primary);
+  border: 1px solid transparent;
+  color: var(--md-sys-color-on-primary);
+}
+
+.button--primary:hover,
+.checkbox-field__checkbox.checked:hover {
+  background-color: var(--md-state-hover-primary);
+}
+
+.button--primary:active,
+.checkbox-field__checkbox.checked:active {
+  background-color: var(--md-state-pressed-primary);
+  border-radius: var(--md-shape-md);
+  transform: scale(0.965);
+}
+
+/* Filled Tonal Button (.button--dark) */
+.button--dark,
+.library__action {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1px solid transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+.button--dark:hover,
+.library__action:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Outlined Button (.button--outline) */
+.button--outline {
+  background-color: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+}
+
+.button--outline:hover {
+  background-color: var(--md-state-hover-on-surface);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.button--dark:active,
+.button--outline:active,
+.library__action:active,
+.profile-content__tab:active,
+.notifications__tab:active,
+.catalogue-mode-toggle__option:active,
+.review-sort-options__option:active,
+.game-details__vote-button:active,
+.filter-section__button:active {
+  border-radius: var(--md-shape-md);
+  transform: scale(0.965);
+}
+
+/* Error / Destructive Button */
+.button--danger {
+  background-color: var(--md-sys-color-error-container);
+  border: 1px solid transparent;
+  color: var(--md-sys-color-on-error-container);
+}
+
+.button--danger:hover {
+  background-color: #a62620;
+  color: #ffffff;
+}
+
+.button--danger:active {
+  border-radius: var(--md-shape-md);
+  transform: scale(0.965);
+}
+
+.button--primary:disabled,
+.button--outline:disabled,
+.button--dark:disabled,
+.button--danger:disabled {
+  background-color: rgba(230, 224, 233, 0.12);
+  color: rgba(230, 224, 233, 0.38);
+  border-color: transparent;
+  transform: none;
+}
+
+/* ── Chips & Badges (small/full shapes, distinct from primary CTA) ── */
+.badge,
+.filter-section__header-count,
+.notifications__tab-badge,
+.game-details__reviews-badge,
+.library-game-card__playtime,
+.library-game-card__installed-badge,
+.library-game-card__platform-badge,
+.library-game-card-large__playtime,
+.library-game-card-large__installed-badge,
+.library-game-card-large__platform-badge,
+.library-game-card-large__size-bar {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-sm);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-game-card__achievement-count,
+.library-game-card__achievement-percentage {
+  font-variant-numeric: tabular-nums;
+}
+
+.library-game-card__achievement-count {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+/* ── Cards, Home, Library & Details (pure tonal hierarchy, uniform corners) ── */
+.game-card,
+.game-item,
+.library-game-card__wrapper,
+.library-game-card-large,
+.user-library-game__wrapper {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  overflow: hidden;
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    transform var(--md-dur-default-spatial) var(--md-spring-default-spatial);
+}
+
+.game-card:hover,
+.game-item:hover,
+.library-game-card__wrapper:hover,
+.library-game-card-large:hover,
+.user-library-game__wrapper:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-primary);
+  transform: translateY(-2px);
+}
+
+.gallery-slider__preview-button--active {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-primary);
+}
+
+.game-card:active,
+.game-item:active,
+.library-game-card__wrapper:active,
+.library-game-card-large:active {
+  transform: scale(0.985);
+}
+
+.game-card__content {
+  background: linear-gradient(
+    0deg,
+    rgba(15, 13, 19, 0.90) 0%,
+    rgba(20, 18, 24, 0.42) 55%,
+    transparent 100%
+  );
+}
+
+.game-item__genres,
+.catalogue__filters-hint,
+.catalogue__sort-label,
+.notification-item__description,
+.achievements__item-description {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.game-details__hero-panel .hero-panel,
+.hero-panel,
+.library-game-card-large__info-bar {
+  background-color: #1d1b20;
+  /* Flat gradient intentionally overrides Hydra Neo GPUI's built-in frosted blur on .hero-panel */
+  background-image: linear-gradient(180deg, #1d1b20 0%, #1d1b20 100%);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  color: var(--md-sys-color-on-surface);
+}
+
+.game-details__hero-panel,
+.game-details__hero-panel .hero-panel__container {
+  border: none;
+  background-image: none;
+  background-color: transparent;
+}
+
+.hero-panel__content {
+  background-color: transparent;
+  border: none;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  padding-right: 12px;
+}
+
+.hero-panel__content,
+.hero-panel__content p {
+  color: var(--md-sys-color-on-surface);
+}
+
+.hero-panel__actions,
+.hero-panel-actions__container {
+  background-color: transparent;
+}
+
+.hero-panel-actions__action {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid rgba(208, 188, 255, 0.28);
+  border-radius: var(--md-shape-full);
+  color: var(--md-sys-color-on-surface);
+}
+
+.hero-panel-actions__action:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.hero-panel-actions__action:active {
+  border-radius: var(--md-shape-md);
+  transform: scale(0.965);
+}
+
+.hero-panel-actions__separator {
+  background-color: var(--md-sys-color-outline-variant);
+}
+
+.game-details__cloud-sync-button:hover,
+.game-details__edit-custom-game-button:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* ── Settings, Filters, Profile & Stats (tonal layers, no decorative shadows) ── */
+.catalogue__filters-container,
+.filter-section,
+.catalogue-mode-toggle,
+.sidebar-section,
+.game-details__review-item,
+.settings-download-sources__item,
+.user-stats__box,
+.recent-games__box,
+.friends-box__box,
+.notification-item,
+.achievements__item {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.filter-section:hover,
+.user-stats__box:hover,
+.recent-games__box:hover,
+.friends-box__box:hover,
+.settings-download-sources__item:hover,
+.game-details__review-item:hover,
+.achievements__item:hover {
+  border-color: var(--md-sys-color-outline);
+}
+
+.settings__content {
+  background-color: var(--md-sys-color-surface);
+}
+
+.settings__sidebar,
+.game-options-modal__sidebar {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.settings__sidebar-button,
+.game-options-modal__sidebar-button {
+  border-radius: var(--md-shape-full);
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.settings__sidebar-button:hover,
+.game-options-modal__sidebar-button:hover {
+  background-color: var(--md-state-hover-on-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Active states placed after base/hover rules to preserve 18px corners and colors */
+.settings__sidebar-button--active,
+.game-options-modal__sidebar-button--active,
+.catalogue-mode-toggle__option--active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 18px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  animation: m3-pill-in var(--md-dur-fast-spatial) var(--md-spring-fast-spatial);
+}
+
+.settings__sidebar-button--active:hover,
+.game-options-modal__sidebar-button--active:hover,
+.catalogue-mode-toggle__option--active:hover {
+  background-color: #564f66;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.settings__sidebar-button--active .settings__sidebar-button-label {
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.profile-content__tab--active,
+.notifications__tab--active,
+.review-sort-options__option.active,
+.achievements__item--unlocked .achievements__item-points {
+  color: var(--md-sys-color-primary);
+}
+
+.profile-content__tab-underline,
+.notifications__tab-underline {
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-shape-full);
+}
+
+/* ── Downloads Page (borderless .download-group = zero section overlap) ── */
+.downloads__container {
+  background-color: transparent;
+}
+
+.downloads__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 28px;
+}
+
+.download-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.download-group--hero {
+  background-color: var(--md-sys-color-primary-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
+  overflow: hidden;
+}
+
+.download-group__hero-content {
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.download-group__header {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.download-group__header-title-group h2 {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-display);
+  font-weight: 600;
+}
+
+.download-group__header-count {
+  background-color: var(--md-sys-color-primary-container);
+  border-radius: var(--md-shape-full);
+  color: var(--md-sys-color-on-primary-container);
+  padding: 2px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-group__simple-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-group__simple-card {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  overflow: hidden;
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    transform var(--md-dur-default-spatial) var(--md-spring-default-spatial);
+}
+
+.download-group__simple-card:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-primary);
+  transform: translateY(-1px);
+}
+
+.download-group__simple-title {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+.download-group__simple-title-button:hover .download-group__simple-title {
+  color: var(--md-sys-color-primary);
+}
+
+.download-group__simple-progress {
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── M3 Expressive Wavy ("Snake") Progress Indicators ──
+ * Spec: height 12px (within 10dp–14dp wavy range), amplitude 3px, wavelength 40px.
+ * Seamless inline SVG sine-wave crawls left-to-right via background-position.
+ */
+.download-group__progress-bar,
+.achievements-content__user-summary__container__stats__progress-track,
+.release-year-section__track {
+  height: var(--md-wave-height);
+  min-height: var(--md-wave-height);
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+}
+
+.download-group__progress-bar--small {
+  height: var(--md-wave-height-sm);
+  min-height: var(--md-wave-height-sm);
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+}
+
+.download-group__progress-fill,
+.achievements-content__user-summary__container__stats__progress-bar {
+  height: var(--md-wave-height);
+  min-height: var(--md-wave-height);
+  background-color: transparent;
+  background-image: var(--md-wave-svg);
+  background-repeat: repeat-x;
+  background-size: 40px 12px;
+  background-position: 0px 50%;
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  animation: m3-wave-crawl 1.15s linear infinite;
+}
+
+.download-group__progress-bar--small .download-group__progress-fill,
+.toast__progress {
+  height: var(--md-wave-height-sm);
+  min-height: var(--md-wave-height-sm);
+  background-color: transparent;
+  background-image: var(--md-wave-svg-sm);
+  background-repeat: repeat-x;
+  background-size: 28px 8px;
+  background-position: 0px 50%;
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  animation: m3-wave-crawl-sm 0.805s linear infinite;
+}
+
+.hero-panel__progress-bar {
+  height: 6px;
+  min-height: 6px;
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  accent-color: var(--md-sys-color-primary);
+}
+
+.hero-panel__progress-bar::-webkit-progress-bar {
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-shape-full);
+}
+
+.hero-panel__progress-bar::-webkit-progress-value {
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-shape-full);
+}
+
+.download-group__progress-fill--extraction {
+  background-image: var(--md-wave-svg-extract);
+}
+
+/* ── Floating Overlays (subtle frosted surface only on modals/menus/toasts) ── */
+.modal,
+.toast,
+.context-menu,
+.dropdown-menu__content,
+.sidebar-profile__dropdown,
+.search-dropdown,
+.react-tooltip {
+  background-color: var(--md-overlay-surface);
+  backdrop-filter: var(--md-overlay-blur);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-overlay-shadow);
+}
+
+.dropdown-menu__item,
+.context-menu__item,
+.sidebar-profile__dropdown-item,
+.search-dropdown__item,
+.filter-section__item {
+  border-radius: var(--md-shape-md);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+.dropdown-menu__item:not(.dropdown-menu__item--danger):hover,
+.context-menu__item:not(.context-menu__item--danger):hover,
+.sidebar-profile__dropdown-item:not(.sidebar-profile__dropdown-item--danger):hover,
+.search-dropdown__item--active,
+.search-dropdown__item:hover,
+.filter-section__button:hover,
+.filter-section__item:hover,
+.notification-item:hover {
+  background-color: var(--md-state-hover-on-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* ── Achievement Notifications (Standard / Rare / Platinum) ── */
+.achievement-notification,
+.achievement-notification__container {
+  background-color: var(--md-overlay-surface);
+  backdrop-filter: var(--md-overlay-blur);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-overlay-shadow);
+}
+
+.achievement-notification--rare,
+.achievement-notification--rare .achievement-notification__container {
+  border-color: #f5c85b;
+}
+
+.achievement-notification--platinum,
+.achievement-notification--platinum .achievement-notification__container {
+  border-color: #7ef0e8;
+}
+
+.achievement-notification__chip {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-shape-full);
+}
+
+.achievement-notification--rare .achievement-notification__chip {
+  background-color: #f5c85b;
+  color: #1c1607;
+}
+
+.achievement-notification--platinum .achievement-notification__chip {
+  background-color: #7ef0e8;
+  color: #07191a;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-full);
+  transition: background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-sys-color-outline);
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
