@@ -809,12 +809,11 @@ input {
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.game-details__hero-panel,
-.game-details__hero-panel .hero-panel__container,
 .game-details__hero-panel .hero-panel,
 .hero-panel,
 .library-game-card-large__info-bar {
   background-color: #1d1b20;
+  /* Flat gradient intentionally overrides Hydra Neo GPUI's built-in frosted blur on .hero-panel */
   background-image: linear-gradient(180deg, #1d1b20 0%, #1d1b20 100%);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-shape-lg);
@@ -891,7 +890,10 @@ input {
   background-color: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-shape-lg);
-  transition: border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
+  transition:
+    background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    border-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
+    color var(--md-dur-fast-effects) var(--md-spring-fast-effects);
 }
 
 .filter-section:hover,
@@ -1083,7 +1085,6 @@ input {
 }
 
 .download-group__progress-fill,
-.toast__progress,
 .achievements-content__user-summary__container__stats__progress-bar {
   height: var(--md-wave-height);
   min-height: var(--md-wave-height);
@@ -1097,11 +1098,17 @@ input {
   animation: m3-wave-crawl 1.15s linear infinite;
 }
 
-.download-group__progress-bar--small .download-group__progress-fill {
+.download-group__progress-bar--small .download-group__progress-fill,
+.toast__progress {
   height: var(--md-wave-height-sm);
   min-height: var(--md-wave-height-sm);
+  background-color: transparent;
   background-image: var(--md-wave-svg-sm);
+  background-repeat: repeat-x;
   background-size: 28px 8px;
+  background-position: 0px 50%;
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
   animation: m3-wave-crawl-sm 0.805s linear infinite;
 }
 
@@ -1148,8 +1155,7 @@ input {
 .context-menu__item,
 .sidebar-profile__dropdown-item,
 .search-dropdown__item,
-.filter-section__item,
-.notification-item {
+.filter-section__item {
   border-radius: var(--md-shape-md);
   transition:
     background-color var(--md-dur-fast-effects) var(--md-spring-fast-effects),
