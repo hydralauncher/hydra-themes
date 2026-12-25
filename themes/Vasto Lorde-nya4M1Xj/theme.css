@@ -58,7 +58,8 @@ main, .container, .home__content, .library__content,
   .home__cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1000px) {
-  .container__content { padding-right: 0; background-image: linear-gradient(rgba(11, 34, 41, 0.62), rgba(11, 34, 41, 0.62)); }
+  :root { --vl-dock: rgba(11, 34, 41, 0.78); }
+  .container__content { padding-right: 0; background-image: linear-gradient(rgba(11, 34, 41, 0.78), rgba(11, 34, 41, 0.78)); }
 }
 
 h2, h3, h4, .game-card__title, .home__title, .achievements__item-title,
@@ -173,10 +174,7 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
   font-size: 11px;
   text-align: center;
 }
-/* Stacked, so a favorite's heart goes above its icon and every icon stays in line */
-.sidebar__game-list .sidebar__menu-item-button { flex-direction: column-reverse; justify-content: center; }
-/* The icon box is fixed at 20px in Hydra 5: scaling draws it at 30px */
-.sidebar__game-icon { transform: scale(1.5); }
+
 .sidebar__menu-item-button-label { display: none; }
 /* In a narrow menu Hydra shows the game filter as a small field with a magnifier */
 .sidebar__search-row { gap: 8px; }
@@ -196,6 +194,16 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
 .settings__sidebar-button--active .settings__sidebar-button-label { color: var(--vl-ink); }
 .sidebar__play-button, .sidebar__add-button { color: var(--vl-text); }
 .sidebar__play-button--active { color: var(--vl-teal); }
+
+/* Favorites: the 12px heart sits inside the icon. The row is scaled down so the heart
+   is 9px, and the icon is scaled back up by the same factor, so it stays sharp. */
+.sidebar__game-list .sidebar__menu-item-button { justify-content: flex-start; }
+.sidebar__game-list .sidebar__menu-item { background-color: rgba(8, 25, 31, 0); border-color: transparent; transform: translate(-3.125px, 5.5px) scale(0.75); }
+.sidebar__game-list .sidebar__menu-item:hover { background-color: rgba(126, 206, 191, 0.2); border-color: transparent; box-shadow: 4.167px -7.333px 0 7.333px rgba(126, 206, 191, 0.2); }
+.sidebar__game-list .sidebar__menu-item--active, .sidebar__game-list .sidebar__menu-item--active:hover { background-color: #d2decc; border-color: transparent; box-shadow: 4.167px -7.333px 0 7.333px #d2decc; }
+/* The "+3" of new download options sits on the icon: solid, so it reads */
+.sidebar__game-badge { background-color: #14532d; border-color: #7ecebf; border-radius: 0; color: #f2f5ea; }
+.sidebar__game-icon { transform: translate(16.667px, -7.333px) scale(1.333); }
 
 /* ---------- 5. Controls ---------- */
 .button, .library__action {
@@ -313,11 +321,35 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
 .theme-card--active { background-color: var(--vl-lift); border-color: var(--vl-bone); }
 .hero-panel__progress-bar::-webkit-progress-value, .download-group__progress-fill,
 .achievements-content__user-summary__container__stats__progress-bar { background-color: var(--vl-teal); }
-.review-sort-options__option.active, .profile-content__tab--active, .notifications__tab--active { color: var(--vl-teal); }
+/* Hydra's own gray and the teal are too faint on the veil: light text, teal underline */
+.profile-content__tab, .notifications__tab, .review-sort-options__option, .game-details__review-date { color: var(--vl-soft); }
+.profile-content__tab--active, .notifications__tab--active, .review-sort-options__option.active { color: var(--vl-text); font-weight: 700; }
+.catalogue__sort-label { color: var(--vl-soft); }
 .profile-content__tab-underline, .notifications__tab-underline { background-color: var(--vl-teal); }
 .catalogue-mode-toggle { background-color: var(--vl-well); border: 1px solid var(--vl-line-strong); border-radius: 0; }
 .catalogue-mode-toggle__option { border-radius: 0; color: var(--vl-text); }
 .catalogue-mode-toggle__option--active { background-color: var(--vl-bone); color: var(--vl-ink); }
+
+/* Profile: the boxes continue the glass of their section */
+.user-stats__box, .recent-games__box, .friends-box__box { background-color: transparent; border-radius: 0; }
+.badges-box__item, .user-stats__list-item:hover, .recent-games__list-item:hover, .friends-box__list-item:hover {
+  background-color: rgba(210, 222, 204, 0.08);
+  border-radius: 0;
+}
+.recent-games__game-image, .profile-avatar__image, .user-library-game__wrapper, .achievements__item-image,
+.achievements-content__profile-avatar { border-radius: 0; }
+.notification-item__picture { background-color: var(--vl-well); border-radius: 0; }
+.user-library-game__playtime {
+  background-color: var(--vl-glass-deep);
+  border: 1px solid rgba(126, 206, 191, 0.5);
+  border-radius: 0;
+  color: var(--vl-text);
+  font-weight: 600;
+}
+.game-details__vote-button { background-color: var(--vl-glass); border: 1px solid var(--vl-line-strong); border-radius: 0; color: var(--vl-text); }
+.game-details__vote-button--active { border-color: var(--vl-teal); }
+.game-details__reviews-badge, .notifications__tab-badge, .game-details__review-score-stars, .game-details__review-playtime { border-radius: 0; }
+.library-game-card-large { border-radius: 0; }
 
 /* ---------- 8. Overlays ---------- */
 .modal, .dropdown-menu__content, .context-menu, .sidebar-profile__dropdown, .search-dropdown, .toast,
