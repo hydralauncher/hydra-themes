@@ -778,11 +778,15 @@ input {
 .game-item:hover,
 .library-game-card__wrapper:hover,
 .library-game-card-large:hover,
-.user-library-game__wrapper:hover,
-.gallery-slider__preview-button--active {
+.user-library-game__wrapper:hover {
   background-color: var(--md-sys-color-surface-container-high);
   border-color: var(--md-sys-color-primary);
   transform: translateY(-2px);
+}
+
+.gallery-slider__preview-button--active {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-primary);
 }
 
 .game-card:active,
@@ -870,9 +874,9 @@ input {
 
 .game-details__cloud-sync-button:hover,
 .game-details__edit-custom-game-button:hover {
-  background-color: #4a4458;
-  border-color: #d0bcff;
-  color: #e8def8;
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* ── Settings, Filters, Profile & Stats (tonal layers, no decorative shadows) ── */
