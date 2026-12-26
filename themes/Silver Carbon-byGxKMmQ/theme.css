@@ -1,0 +1,366 @@
+/*
+  Silver Carbon
+  Dark XP-era silver controls over a matte graphite/carbon base.
+  Surfaces stay dark so Hydra's default white text remains easy to read.
+*/
+:root {
+  --sc-carbon: #111315;
+  --sc-carbon-deep: #0b0d0f;
+  --sc-carbon-soft: #191c1f;
+  --sc-graphite: #262a2f;
+  --sc-graphite-low: #1b1e22;
+  --sc-steel-bright: #737a81;
+  --sc-steel-mid: #51575e;
+  --sc-steel-deep: #373c42;
+  --sc-edge: #727980;
+  --sc-edge-dim: #41464c;
+  --sc-glint: rgba(255, 255, 255, 0.2);
+  --sc-shell: linear-gradient(180deg, #626970 0%, #464c52 42%, #2c3035 100%);
+  --sc-panel: linear-gradient(180deg, #34393f 0%, #272b30 48%, #202327 100%);
+  --sc-raised: linear-gradient(180deg, #555b62 0%, #41474e 46%, #30353b 100%);
+  --sc-well: linear-gradient(180deg, #101214 0%, #181b1e 100%);
+}
+
+body,
+#root,
+.hydra-preview {
+  background-color: var(--sc-carbon);
+  background-image: linear-gradient(145deg, #202327 0%, #141618 48%, #0c0e10 100%);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* XP silver title strip and the carbon-dark navigation rail. */
+.title-bar,
+.window-title-bar {
+  background: var(--sc-shell);
+  border-color: var(--sc-edge);
+  border-bottom-color: #202327;
+}
+
+.sidebar,
+.sidebar__container,
+.bottom-nav {
+  background: linear-gradient(180deg, #25292e, #171a1d 58%, #121416);
+  border-color: var(--sc-edge-dim);
+}
+
+.title-bar__brand h4,
+.title-bar__version,
+.navigation-arrows__button {
+  text-shadow: none;
+}
+
+.title-bar-search,
+.text-field-container__text-field,
+.select-field,
+.sidebar__search-row .text-field-container__text-field {
+  background: var(--sc-well);
+  border: 1px solid var(--sc-edge);
+  border-top-color: #22262a;
+  border-left-color: #353a40;
+}
+
+.title-bar-search--focused,
+.text-field-container__text-field--focused,
+.select-field--focused {
+  border-color: #a6adb4;
+}
+
+/* Raised, satin-metal navigation keys with a distinct selected state. */
+.sidebar__menu-item-button,
+.sidebar-profile__button,
+.sidebar__play-button,
+.sidebar__add-button,
+.window-title-bar__control {
+  background: var(--sc-raised);
+  border: 1px solid var(--sc-edge);
+  border-top-color: #858c93;
+  border-left-color: #696f76;
+}
+
+.sidebar__menu-item-button:hover,
+.sidebar-profile__button:hover,
+.window-title-bar__control:hover {
+  background: linear-gradient(180deg, #666d74, #4b5158 52%, #383d43);
+  border-color: #a0a7ae;
+}
+
+.sidebar__menu-item--active .sidebar__menu-item-button,
+.sidebar__menu-item--active .sidebar__menu-item-button:hover {
+  background: linear-gradient(180deg, #686f76, #51575e 50%, #40454b);
+  border-color: #a3aab1;
+  border-bottom-color: #282c30;
+}
+
+.container__content,
+.settings__content,
+.settings__panel,
+.library__page-header {
+  background: linear-gradient(180deg, rgba(66, 71, 77, 0.22), rgba(21, 24, 27, 0.12) 34%, transparent 76%);
+}
+
+/* Recessed graphite panels; keep any game artwork unobscured. */
+.button,
+.game-card,
+.library-game-card__wrapper,
+.library-game-card-large,
+.game-item,
+.modal,
+.sidebar-section,
+.profile-section,
+.hero-panel {
+  background: var(--sc-panel);
+  border: 1px solid var(--sc-edge-dim);
+  border-top-color: var(--sc-edge);
+  border-left-color: #555b61;
+}
+
+.button {
+  background: var(--sc-raised);
+  border-color: var(--sc-edge);
+  border-top-color: #8a9198;
+  border-left-color: #6b7279;
+}
+
+.button--primary,
+.button--primary:hover,
+.container__content .button--outline:hover {
+  background: linear-gradient(180deg, #737a81 0%, #585e65 46%, #41464c 100%);
+  border-color: #aab1b7;
+  border-bottom-color: #272b2f;
+}
+
+.button--outline,
+.button--dark {
+  background: linear-gradient(180deg, #34393f, #25292e 55%, #1e2125);
+  border-color: #686f76;
+}
+
+.button--danger {
+  background: linear-gradient(180deg, #68494a, #493234 55%, #302326);
+  border-color: #806365;
+}
+
+.game-card,
+.library-game-card__wrapper,
+.library-game-card-large,
+.game-item {
+  background-color: var(--sc-carbon-soft);
+  border-color: #50565c;
+}
+
+.game-card__backdrop {
+  background: linear-gradient(0deg, rgba(7, 8, 9, 0.88), rgba(9, 10, 11, 0.06) 78%);
+}
+
+.game-card__title,
+.game-card__title-container,
+.library-game-card__playtime,
+.library-game-card-large__info-bar {
+  text-shadow: none;
+}
+
+/* Game details, achievement panels, and their expandable right-hand rail. */
+.game-details__container,
+.game-details__description-container,
+.game-details__description-content,
+.game-details__reviews-section,
+.achievements-content__achievements-list__section,
+.achievements-content__achievements-list__section__container {
+  background: linear-gradient(180deg, #292d32, #1b1e22 72%);
+  border: 1px solid #50565c;
+  border-top-color: #777e85;
+}
+
+.description-header,
+.description-header__info,
+.game-details__review-item,
+.game-details__review-content,
+.game-details__review-actions,
+.sidebar-section__content,
+.stats__section,
+.achievements-content__user-summary,
+.achievements-content__user-summary__container__stats__progress-track,
+.achievements__item {
+  background: linear-gradient(180deg, #25292e, #191c1f);
+  border: 1px solid #454a50;
+  border-top-color: #686f76;
+}
+
+.sidebar-section__header,
+.sidebar-section__button,
+.profile-section__button {
+  background: linear-gradient(180deg, #646b72, #484e55 52%, #363b41);
+  border: 1px solid #858c93;
+  border-bottom-color: #292d31;
+}
+
+.sidebar-section__header:hover,
+.profile-section__button:hover {
+  background: linear-gradient(180deg, #737a81, #565c63 52%, #3e4349);
+  border-color: #a4abb1;
+}
+
+.game-details__review-votes,
+.game-details__vote-button,
+.review-sort-options__option,
+.profile-section,
+.user-stats__box,
+.recent-games__box,
+.friends-box__box,
+.badges-box__item {
+  background: var(--sc-panel);
+  border: 1px solid #4c5258;
+  border-top-color: #70777e;
+}
+
+.game-details__vote-button--active,
+.review-sort-options__option.active {
+  background: linear-gradient(180deg, #5d646b, #41474e 56%, #30353b);
+  border-color: #9299a0;
+}
+
+.profile-section__content,
+.settings__group,
+.user-stats__box,
+.recent-games__box,
+.friends-box__box {
+  border-color: #4c5258;
+}
+
+.user-stats__list-title,
+.user-stats__list-description,
+.badges-box__item-title,
+.recent-games__game-title,
+.friends-box__friend-name,
+.achievements__item-title,
+.achievements__item-description,
+.game-details__review-content,
+.game-details__description {
+  text-shadow: none;
+}
+
+/* Compact graphite progress tracks with a restrained metallic fill. */
+.progress-bar,
+.achievement-progress,
+.achievements-content__user-summary__container__stats__progress-track {
+  background: linear-gradient(180deg, #101214, #202327);
+  border: 1px solid #454a50;
+}
+
+.progress-bar__fill,
+.achievement-progress__fill,
+.achievements-content__user-summary__container__stats__progress-bar {
+  background: linear-gradient(180deg, #a4abb1, #737a81 48%, #555b62);
+}
+
+.badge,
+.sidebar__game-badge,
+.game-item__repackers > *,
+.how-long-to-beat__category-label {
+  background: linear-gradient(180deg, #51575e, #363b41);
+  border: 1px solid #777e85;
+}
+
+/* Dense, solid popups avoid acrylic/blur redraw artifacts. */
+.dropdown-menu__content,
+.context-menu,
+.search-dropdown,
+.filter-dropdown__menu {
+  background: linear-gradient(180deg, #34393f, #202327 72%, #191c1f);
+  border: 1px solid #737a81;
+  border-radius: 0;
+}
+
+.dropdown-menu__item:hover,
+.dropdown-menu__item:focus,
+.context-menu__item:hover,
+.search-dropdown__item--active,
+.filter-dropdown__option:hover {
+  background: linear-gradient(180deg, #5c636a, #41474e);
+  border-color: #8a9198;
+}
+
+.dropdown-menu__separator,
+.context-menu__separator {
+  background: #565c62;
+}
+
+/* Unlocked achievements take on a darker silver plate, not pale chrome. */
+.achievements__list {
+  background: linear-gradient(180deg, #1b1f23, #111315);
+  border: 1px solid #50565c;
+}
+
+.achievements__item {
+  background: linear-gradient(180deg, #30353a, #1d2024);
+  border: 1px solid #535960;
+  border-top-color: #777e85;
+}
+
+.achievements__item--unlocked {
+  background: linear-gradient(180deg, #626970, #4b5158 48%, #353a40);
+  border: 1px solid #9ba2a9;
+  border-top-color: #c0c6cb;
+  border-bottom-color: #292d31;
+}
+
+/* Regular, rare, and platinum notification finishes stay visibly distinct. */
+.achievement-notification__outer-container,
+.achievement-notification__container {
+  background: linear-gradient(180deg, #3b4046, #24282c 58%, #191c1f);
+  border: 1px solid #727980;
+  border-top-color: #969da3;
+  border-bottom-color: #111315;
+}
+
+.achievement-notification__chip {
+  background: linear-gradient(180deg, #555c63, #41474e 52%, #30353a);
+  border: 1px solid #858c93;
+  border-top-color: #b1b7bc;
+  border-bottom-color: #25292d;
+}
+
+.achievement-notification__chip__label {
+  color: #f4f6f8;
+}
+
+.achievement-notification--rare .achievement-notification__outer-container,
+.achievement-notification--rare .achievement-notification__container {
+  background: linear-gradient(180deg, #646b72, #50575e 48%, #393f45);
+  border: 1px solid #aeb5bb;
+  border-top-color: #d0d5d9;
+  border-bottom-color: #282d31;
+}
+
+.achievement-notification--rare .achievement-notification__chip {
+  background: linear-gradient(180deg, #70777e, #565d64 52%, #3c4248);
+  border: 1px solid #c0c6cb;
+  border-top-color: #e0e4e7;
+  border-bottom-color: #30353a;
+}
+
+.achievement-notification--platinum .achievement-notification__outer-container,
+.achievement-notification--platinum .achievement-notification__container {
+  background: linear-gradient(180deg, #343a40, #202429 58%, #15181b);
+  border: 1px solid #656d74;
+  border-top-color: #929aa1;
+  border-bottom-color: #0d0f11;
+}
+
+.achievement-notification--platinum .achievement-notification__chip {
+  background: linear-gradient(180deg, #555d65, #3a4249 52%, #252a2f);
+  border: 1px solid #8b949c;
+  border-top-color: #b9c0c6;
+  border-bottom-color: #1b1f23;
+}
+
+/* Avoid animated/composited shadow effects on the shell and its controls. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
