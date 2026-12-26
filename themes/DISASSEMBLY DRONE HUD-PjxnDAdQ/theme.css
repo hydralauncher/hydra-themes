@@ -1,380 +1,588 @@
-/* === DISASSEMBLY DRONE HUD v5.0 === */
+/* ==========================================================
+   MURDER DRONES - DISASSEMBLY DRONE HUD  v6.1
+   Hydra 4.4.x. Layout is untouched: only colors, borders,
+   blur and glow are changed.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
 
 :root {
-  --jcj-yellow: #FFD700;
-  --jcj-red: #FF4136;
-  --jcj-dark: rgba(10, 10, 10, 0.2);
-  --jcj-accent: rgba(255, 200, 61, 0.3);
-  --jcj-text: #FFFFFF;
-  --jcj-glow: rgba(255, 215, 0, 0.5);
+  /* palette */
+  --jcj-yellow: #ffd700;
+  --jcj-amber: #ffc83d;
+  --jcj-red: #ff4136;
+  --jcj-danger-bg: #b3261e;
+  --jcj-text: #e8e8e8;
+  --jcj-muted: #9aa3b0;
+
+  /* panels (lower alpha = more transparent) */
+  --panel-bg: rgba(14, 16, 24, 0.34);
+  --panel-bg-strong: rgba(10, 11, 18, 0.58);
+  --panel-line: rgba(255, 200, 61, 0.28);
+  --jcj-glow: rgba(255, 215, 0, 0.35);
+  --panel-blur: blur(5px) saturate(1.5);
+
+  /* profile dropdown (almost opaque) */
+  --dropdown-bg: rgba(10, 11, 18, 0.94);
+  --dropdown-blur: blur(22px) saturate(1.5);
+
+  /* rounded corners, Windows 11 style */
+  --r-lg: 10px;
+  --r-sm: 5px;
+  --r-xs: 4px;
+
+  /* HUD effects */
+  --grid-size: 12px;
+  --grid-opacity: 0.035;
+  --grid-z-index: 9998;
+  --scan-z-index: 9999;
+  --scan-opacity: 0.55;
+  --scan-duration: 6s;
+  --stripe-opacity: 0.55;
+  --stripe-duration: 0.6s;
+
+  --hud-font: 'Orbitron', 'Segoe UI', sans-serif;
 }
 
-/* === ОСНОВНОЙ СТИЛЬ === */
-body {
-  background: url('https://i.imgur.com/DeaeIS3.jpeg') no-repeat center/cover fixed;
-  margin: 0;
-  height: 100vh;
-  overflow: hidden;
-  font-family: 'Orbitron', sans-serif;
-}
+/* ---------- background (main window only) ---------- */
+body { font-family: var(--hud-font); }
 
-/* === ПРОЗРАЧНЫЕ ПАНЕЛИ === */
-.header, .sidebar, .container__content, .bottom-panel {
-  background: rgba(15, 15, 20, 0.15) !important;
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--jcj-accent);
-  box-shadow: 0 0 15px var(--jcj-glow);
-}
-
-/* === ШАПКА === */
-.header {
-  border-bottom: 1px solid var(--jcj-yellow);
-  height: 50px;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-}
-
-.header::before {
-  content: "JCJENSON";
-  color: var(--jcj-yellow);
-  font-size: 1.5em;
-  text-shadow: 0 0 10px var(--jcj-glow);
-  letter-spacing: 3px;
-}
-
-/* === БОКОВАЯ ПАНЕЛЬ === */
-.sidebar {
-  border-right: 1px solid var(--jcj-yellow);
-  width: 200px;
+html:has(.sidebar),
+body:has(.sidebar) {
+  background: #05060a url('https://i.imgur.com/DeaeIS3.jpeg') no-repeat center / cover fixed !important;
   color: var(--jcj-text);
 }
 
-/* === ОСНОВНОЙ КОНТЕНТ === */
-.container__content {
-  margin: 15px;
-  padding: 20px;
-  border-radius: 5px;
-  color: var(--jcj-text);
+#root,
+main,
+.container {
+  background: transparent !important;
 }
 
-/* === ДИАГОНАЛЬНАЯ СКАНИРУЮЩАЯ ПОЛОСА === */
-.scan-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  overflow: hidden;
-}
-
-.scan-line {
-  position: absolute;
-  width: 200%;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--jcj-yellow) 45%,
-    transparent 55%
-  );
-  animation: diagonalScan 4s linear infinite;
-  transform: rotate(20deg);
-  opacity: 0.7;
-}
-
-@keyframes diagonalScan {
-  0% { transform: translateX(-100%) translateY(-100%) rotate(20deg); }
-  100% { transform: translateX(100%) translateY(100%) rotate(20deg); }
-}
-
-/* === ПРОЗРАЧНЫЕ КНОПКИ === */
-.button {
-  background: rgba(58, 74, 95, 0.3) !important;
-  border: 1px solid var(--jcj-yellow) !important;
-  color: var(--jcj-yellow) !important;
-  padding: 10px 20px;
-  transition: all 0.3s;
-}
-
-.button:hover {
-  background: rgba(232, 44, 44, 0.3) !important;
-  text-shadow: 0 0 5px var(--jcj-yellow);
-}
-
-/* === НИЖНЯЯ ПАНЕЛЬ === */
-.bottom-panel {
-  border-top: 1px solid var(--jcj-yellow);
-  padding: 8px 15px;
-  color: var(--jcj-text);
-  font-size: 0.7em;
-}
-
-/* === ЭФФЕКТЫ === */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABOSURBVGhD7cExAQAwDMCg+zfdm1gIO3kJHZkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGZ0B0Q8VUvTjT5kAAAAASUVORK5CYII=');
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 10000;
-}
-
-
-/* === ШАПКА === */
-.header {
-  background: linear-gradient(to right, 
-    rgba(0,0,0,0.8) 0%, 
-    rgba(58,74,95,0.9) 50%, 
-    rgba(0,0,0,0.8) 100%);
-  border-bottom: 1px solid var(--jcj-yellow);
-  box-shadow: 0 0 25px var(--jcj-glow);
-  height: 60px;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  position: relative;
-}
-
-.header::before {
+/* ---------- overlay effects (never block clicks) ---------- */
+body:has(.sidebar)::before {
   content: "";
-  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50"><text x="0" y="35" font-family="Orbitron" font-size="30" fill="%23FFC83D">JCJENSON</text></svg>') no-repeat;
-  width: 200px;
-  height: 50px;
-  filter: drop-shadow(0 0 5px rgba(255,200,61,0.7));
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--grid-z-index);
+  background:
+    linear-gradient(rgba(255, 200, 61, var(--grid-opacity)) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 200, 61, var(--grid-opacity)) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
-.header::after {
-  content: "CORPORATE TERMINAL SEARCH v4.2:";
-  position: absolute;
-  right: 270px;
+body:has(.sidebar)::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 2px;
+  pointer-events: none;
+  z-index: var(--scan-z-index);
+  background: linear-gradient(to right, transparent, var(--jcj-yellow) 20%, var(--jcj-yellow) 80%, transparent);
+  box-shadow: 0 0 12px var(--jcj-yellow), 0 12px 24px rgba(255, 200, 61, 0.08);
+  opacity: var(--scan-opacity);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.sidebar)::after {
+    animation: drone-scan var(--scan-duration) linear infinite;
+  }
+}
+
+@keyframes drone-scan {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100vh); }
+}
+
+/* ---------- title bar ---------- */
+.title-bar {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(58, 74, 95, 0.75) 50%, rgba(0, 0, 0, 0.85)) !important;
+  backdrop-filter: var(--panel-blur);
+  border-bottom: 1px solid var(--jcj-yellow) !important;
+  box-shadow: 0 0 20px var(--jcj-glow);
+}
+
+/* "Hydra" -> "JCJENSON // HYDRA" */
+.title-bar__brand h4 { font-size: 0 !important; }
+.title-bar__brand h4::after {
+  content: "JCJENSON // HYDRA";
+  font-family: var(--hud-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
   color: var(--jcj-yellow);
-  font-size: 0.9em;
-  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--jcj-glow);
 }
 
-/* === БОКОВАЯ ПАНЕЛЬ === */
+.title-bar__version {
+  color: var(--jcj-muted) !important;
+  font-family: var(--hud-font);
+}
+.title-bar__version:hover { color: var(--jcj-yellow) !important; }
+
+.navigation-arrows__button { color: var(--jcj-yellow) !important; }
+.navigation-arrows__button:disabled { opacity: 0.3; }
+
+.title-bar-search,
+.title-bar-search__input {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border-color: var(--panel-line) !important;
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+.title-bar-search:focus-within {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+.title-bar__big-picture {
+  color: var(--jcj-yellow) !important;
+  border: 1px solid var(--panel-line) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  font-family: var(--hud-font);
+}
+.title-bar__big-picture:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+.neo-migration-banner {
+  background: rgba(255, 65, 54, 0.18) !important;
+  border-bottom: 1px solid var(--jcj-red) !important;
+  color: var(--jcj-text) !important;
+}
+.neo-migration-banner b { color: var(--jcj-yellow); }
+
+/* ---------- left sidebar ---------- */
 .sidebar {
-  background: var(--panel-bg);
-  border-right: 1px solid var(--jcj-yellow);
-  width: 250px;
-  padding: 15px;
-  color: var(--jcj-yellow);
-  position: relative;
+  background: var(--panel-bg) !important;
+  backdrop-filter: var(--panel-blur);
+  border-right: 1px solid var(--jcj-yellow) !important;
+  box-shadow: 0 0 18px var(--jcj-glow);
+  color: var(--jcj-text);
+}
+
+.sidebar__container,
+.sidebar__content,
+.sidebar__section {
+  background: transparent !important;
 }
 
 .sidebar::after {
-  content: "DISASSEMBLY DRONE OS v3.1.4";
+  content: "DISASSEMBLY DRONE OS v2.0";
   position: absolute;
-  bottom: 10px;
-  left: 20px;
-  font-size: 0.8em;
-  color: var(--jcj-rust);
-}
-
-/* === ОСНОВНОЕ СОДЕРЖИМОЕ === */
-.container__content {
-  background: var(--panel-bg);
-  border: 1px solid var(--jcj-yellow);
-  border-radius: 0;
-  margin: 20px;
-  padding: 20px;
-  box-shadow: 
-    inset 0 0 15px rgba(0,0,0,0.5),
-    0 0 30px var(--jcj-glow);
-  position: relative;
-  overflow: hidden;
-  color: #E6E6E6;
-}
-
-/* Эффект поврежденного экрана */
-.container__content::before {
-  content: "Error";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    linear-gradient(rgba(255,200,61,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,200,61,0.03) 1px, transparent 1px);
-  background-size: 10px 10px;
-}
-
-/* === ДИАГОНАЛЬНАЯ СКАНИРУЮЩАЯ ПОЛОСА === */
-.scan-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  overflow: hidden;
-}
-
-.scan-line {
-  position: absolute;
-  width: 150%;
-  height: 2px;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--jcj-yellow) 10%,
-    var(--jcj-yellow) 90%,
-    transparent 100%
-  );
-  box-shadow: 0 0 10px var(--jcj-yellow);
-  animation: diagonalScan 3s linear infinite;
-  transform: rotate(45deg);
-  opacity: 0.7;
-}
-
-@keyframes diagonalScan {
-  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-}
-
-.scan-line::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 0;
-  width: 100%;
-  height: 20px;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 200, 61, 0.1) 50%,
-    transparent 100%
-  );
-}
-
-/* === КНОПКИ === */
-.button {
-  background: linear-gradient(to bottom, 
-    var(--jcj-steel) 0%,
-    #2A3545 100%);
-  border: 1px solid var(--jcj-yellow);
-  color: var(--jcj-yellow);
-  padding: 12px 25px;
-  font-family: 'Orbitron', sans-serif;
-  font-weight: bold;
+  left: 14px;
+  bottom: 6px;
+  font-size: 9px;
   letter-spacing: 1px;
-  text-transform: uppercase;
+  color: var(--jcj-red);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.sidebar__handle:hover,
+.sidebar__handle:active { background: var(--jcj-yellow) !important; }
+
+.sidebar-profile__button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+  border-radius: var(--r-sm) !important;
+  border-left: none !important;
+}
+.sidebar-profile__button:hover { background: rgba(255, 200, 61, 0.1) !important; }
+
+.profile-avatar__image {
+  border: 1px solid var(--jcj-yellow);
+  border-radius: 50%;
+}
+
+.sidebar__menu-item-button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+  border-radius: var(--r-sm) !important;
+  border-left: none !important;
+}
+.sidebar__menu-item-button:hover {
+  background: rgba(255, 200, 61, 0.1) !important;
+  color: var(--jcj-yellow) !important;
+}
+.sidebar__menu-item--active > .sidebar__menu-item-button {
+  background: rgba(255, 200, 61, 0.18) !important;
+  box-shadow: inset 3px 0 0 var(--jcj-yellow);
+  color: var(--jcj-yellow) !important;
+  text-shadow: 0 0 6px var(--jcj-glow);
+}
+
+.sidebar__game-icon { border-radius: 6px; }
+.sidebar__play-button,
+.sidebar__add-button {
+  color: var(--jcj-yellow) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid var(--panel-line) !important;
+}
+.sidebar__play-button:hover,
+.sidebar__add-button:hover { border-color: var(--jcj-yellow) !important; }
+
+/* ---------- main content ---------- */
+.container__content {
+  background: var(--panel-bg) !important;
+  backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5), 0 0 25px var(--jcj-glow);
+  color: var(--jcj-text);
+}
+
+/* ---------- settings ---------- */
+.settings__container,
+.settings__content {
+  background: transparent !important;
+  color: var(--jcj-text);
+}
+
+.settings__panel {
+  background: transparent !important;
+  color: var(--jcj-text);
+  padding-inline: 8px 16px;
+}
+.settings__panel h2 {
+  font-family: var(--hud-font);
+  color: var(--jcj-yellow);
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--jcj-glow);
+}
+.settings__panel h3 {
+  font-family: var(--hud-font);
+  color: var(--jcj-amber);
+  letter-spacing: 1px;
+}
+
+.settings__sidebar {
+  background: var(--panel-bg-strong) !important;
+  border-right: 1px solid var(--panel-line) !important;
+  padding-inline: 8px;
+}
+.settings__sidebar-button {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+  border-radius: var(--r-sm) !important;
+  border-left: none !important;
+  padding-inline: 14px !important;
+}
+.settings__sidebar-button:hover {
+  background: rgba(255, 200, 61, 0.1) !important;
+  color: var(--jcj-yellow) !important;
+}
+.settings__sidebar-button--active {
+  background: rgba(255, 200, 61, 0.18) !important;
+  box-shadow: inset 3px 0 0 var(--jcj-yellow);
+  color: var(--jcj-yellow) !important;
+}
+.settings__sidebar-divider { background: var(--panel-line) !important; }
+.settings__sidebar-group-label { color: var(--jcj-muted) !important; }
+
+.settings-context-panel__group {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-lg) !important;
+  padding: 18px 24px !important;
+  margin-bottom: 16px;
+}
+
+/* ---------- form fields ---------- */
+.text-field-container label,
+.select-field__label,
+.checkbox-field__label {
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+
+.text-field-container__text-field,
+.select-field {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+}
+.text-field-container__text-field:focus-within,
+.select-field:focus-within {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+
+.text-field-container__text-field-input,
+.select-field__option {
+  background: transparent !important;
+  color: var(--jcj-text) !important;
+  font-family: var(--hud-font);
+}
+.select-field__option option { background: #10131a; color: var(--jcj-text); }
+
+.checkbox-field__checkbox {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--jcj-amber) !important;
+  border-radius: var(--r-xs) !important;
+}
+.checkbox-field__checkbox.checked {
+  background: var(--jcj-yellow) !important;
+  box-shadow: 0 0 8px var(--jcj-glow);
+}
+.checkbox-field__checkbox.checked .checkbox-field__icon { color: #0a0a0a !important; }
+
+/* ---------- buttons + hazard stripe ---------- */
+.button,
+.title-bar__big-picture {
   position: relative;
   overflow: hidden;
-  transition: all 0.3s;
-  box-shadow: 
-    0 0 10px rgba(0,0,0,0.5),
-    inset 0 0 5px rgba(255,200,61,0.2);
 }
 
-.button:hover {
-  background: linear-gradient(to bottom, 
-    #3A4A5F 0%,
-    #1E2630 100%);
-  box-shadow: 
-    0 0 15px var(--jcj-glow),
-    inset 0 0 10px rgba(255,200,61,0.3);
-  transform: translateY(-1px);
+.button {
+  background: linear-gradient(to bottom, rgba(58, 74, 95, 0.45), rgba(30, 38, 48, 0.55)) !important;
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--jcj-yellow) !important;
+  font-family: var(--hud-font);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.button:hover:not(:disabled) {
+  background: linear-gradient(to bottom, rgba(232, 44, 44, 0.35), rgba(120, 20, 20, 0.45)) !important;
+  box-shadow: 0 0 14px var(--jcj-glow), inset 0 0 8px rgba(255, 200, 61, 0.25);
+  text-shadow: 0 0 5px var(--jcj-yellow);
+}
+.button:disabled { opacity: 0.4; }
+
+.button--primary {
+  background: linear-gradient(to bottom, rgba(255, 215, 0, 0.30), rgba(255, 200, 61, 0.12)) !important;
+}
+.button--outline { background: rgba(0, 0, 0, 0.3) !important; }
+.button--danger {
+  border-color: var(--jcj-red) !important;
+  color: var(--jcj-red) !important;
+}
+.button--danger:hover:not(:disabled) {
+  background: rgba(255, 65, 54, 0.3) !important;
+  box-shadow: 0 0 14px rgba(255, 65, 54, 0.5);
 }
 
-.button::after {
+/* yellow line from top-left corner to bottom-right corner;
+   on hover it slides away to the top-right */
+.button::after,
+.title-bar__big-picture::after {
   content: "";
   position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 200%;
-  height: 200%;
+  inset: 0;
+  pointer-events: none;
   background: linear-gradient(
-    to bottom right,
-    rgba(255,200,61,0) 0%,
-    rgba(255,200,61,0) 45%,
-    rgba(255,200,61,0.3) 50%,
-    rgba(255,200,61,0) 55%,
-    rgba(255,200,61,0) 100%
+    to bottom left,
+    rgba(255, 200, 61, 0) 0%,
+    rgba(255, 200, 61, 0) 46%,
+    rgba(255, 200, 61, var(--stripe-opacity)) 50%,
+    rgba(255, 200, 61, 0) 54%,
+    rgba(255, 200, 61, 0) 100%
   );
-  transform: rotate(30deg);
-  transition: all 0.3s;
 }
 
-.button:hover::after {
-  left: 100%;
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: box-shadow 0.25s, background 0.25s;
+  }
+  .button::after,
+  .title-bar__big-picture::after {
+    transition: transform var(--stripe-duration) ease;
+  }
+  .button:hover:not(:disabled)::after,
+  .title-bar__big-picture:hover::after {
+    transform: translate(105%, -105%);
+  }
 }
 
-/* === УВЕДОМЛЕНИЯ === */
+/* ---------- theme cards ---------- */
+.theme-card {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-lg) !important;
+}
+.theme-card:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+}
+.theme-card__header__title { color: var(--jcj-yellow); font-family: var(--hud-font); }
+.theme-card__author { color: var(--jcj-muted); }
+.theme-card__author__name { color: var(--jcj-amber) !important; }
+
+/* ---------- tooltips and menus ---------- */
+[class*="styles-module_tooltip"],
+[data-radix-popper-content-wrapper] > [role="menu"] {
+  background: var(--panel-bg-strong) !important;
+  color: var(--jcj-text) !important;
+  border: 1px solid var(--jcj-yellow);
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+  font-family: var(--hud-font);
+}
+
+/* ---------- scrollbars and selection ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 200, 61, 0.45);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--jcj-yellow); }
+
+::selection { background: var(--jcj-yellow); color: #0a0a0a; }
+
+/* ==========================================================
+   OTHER PAGES
+   ========================================================== */
+
+/* large cards */
+.game-card, .game-item, .vertical-cover-card, .library-sortable-game,
+.hero-panel, .description-header, .sidebar-section, .profile-section,
+.filter-section, .notification-item, .settings-integration-card,
+.console-card, .gallery-slider__viewport {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-lg) !important;
+  font-family: var(--hud-font);
+}
+
+/* small panels and toggles */
+.console-card__hint-box, .review-gate-notice,
+.leaderboards__selector-options, .catalogue-mode-toggle,
+.library-category-filter__container, .library-toolbar-menu__trigger,
+.filter-dropdown__trigger {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+  font-family: var(--hud-font);
+}
+
+.game-item:hover, .vertical-cover-card:hover, .library-sortable-game:hover,
+.notification-item:hover {
+  border-color: var(--jcj-yellow) !important;
+  box-shadow: 0 0 12px var(--jcj-glow);
+}
+
+.home__title, .download-group__header-title-group h2,
+.profile-content__section-title-group h2, .leaderboards__board-title {
+  color: var(--jcj-yellow) !important;
+  font-family: var(--hud-font);
+  letter-spacing: 1px;
+}
+
+/* badges */
+.game-card__download-options div, .game-item__repackers div,
+.download-group__simple-meta-row div, .game-details__review-meta-left div,
+.settings-download-sources__item .badge, .console-card__chip,
+.game-details__reviews-badge {
+  background: rgba(255, 200, 61, 0.1) !important;
+  border: 1px solid var(--panel-line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--jcj-amber);
+}
+
+/* active toggles */
+.library-category-filter__option--active,
+.leaderboards__selector-option--selected,
+.leaderboard-controls__selector-indicator {
+  background: rgba(255, 200, 61, 0.25) !important;
+  color: var(--jcj-yellow) !important;
+  box-shadow: inset 0 0 0 1px var(--jcj-yellow);
+}
+.leaderboards__side-item--selected { background: rgba(255, 200, 61, 0.15) !important; }
+
+/* profile */
+.profile-hero__hero-panel,
+.profile-hero__hero-panel--transparent {
+  background: var(--panel-bg-strong) !important;
+  backdrop-filter: var(--panel-blur);
+  border-top: 1px solid var(--jcj-yellow);
+}
+
+/* modals and toasts */
+.modal {
+  background: var(--panel-bg-strong) !important;
+  backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: 0 0 25px var(--jcj-glow);
+}
 .toast {
-  background: rgba(232,44,44,0.9);
-  border-left: 4px solid var(--jcj-yellow);
-  color: white;
-  padding: 15px;
+  background: rgba(60, 10, 10, 0.9) !important;
+  border: 1px solid var(--jcj-red) !important;
+  border-left: 4px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================
+   ACHIEVEMENT NOTIFICATION
+   ========================================================== */
+.achievement-notification__outer-container {
+  background: var(--panel-bg-strong) !important;
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-lg) !important;
+  color: #fff;
+  font-family: var(--hud-font);
+  box-shadow: 0 0 18px var(--jcj-glow), inset 0 0 12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: var(--panel-blur);
+  width: fit-content;
+  min-width: 0;
+  transition: box-shadow 0.25s;
+}
+.achievement-notification__outer-container:hover {
+  box-shadow: 0 0 26px rgba(255, 215, 0, 0.6), inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+.achievement-notification__icon {
+  border-radius: 6px !important;
+  border-right: 1px solid var(--panel-line);
+}
+.achievement-notification__container {
+  background: transparent;
   position: relative;
 }
-
-.toast::before {
-  content: "WARNING";
+.achievement-notification__container::before {
+  content: "";
   position: absolute;
-  top: 5px;
-  left: 10px;
-  font-size: 0.7em;
-  color: rgba(255,255,255,0.7);
-}
-
-.toast::after {
-  content: "JCJENSON SECURITY ALERT";
-  position: absolute;
-  bottom: 5px;
-  right: 10px;
-  font-size: 0.7em;
-  color: var(--jcj-yellow);
-}
-
-/* === НИЖНЯЯ ПАНЕЛЬ === */
-.bottom-panel {
-  background: linear-gradient(to right, 
-    rgba(0,0,0,0.9) 0%,
-    rgba(58,74,95,0.9) 50%,
-    rgba(0,0,0,0.9) 100%);
-  border-top: 1px solid var(--jcj-yellow);
-  padding: 10px 20px;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  color: var(--jcj-yellow);
-  font-size: 0.8em;
-}
-
-.bottom-panel::before {
-  content: "PROPERTY OF JCJENSON CORPORATION | UNAUTHORIZED ACCESS WILL BE TERMINATED";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* === ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ === */
-.noise-overlay {
-  position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABOSURBVGhD7cExAQAwDMCg+zfdm1gIO3kJHZkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGZ0B0Q8VUvTjT5kAAAAASUVORK5CYII=');
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 1000;
+  width: 4px;
+  height: 100%;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  background: linear-gradient(to bottom, var(--jcj-yellow), var(--jcj-red));
 }
-/* === ПРОЗРАЧНЫЕ ПАНЕЛИ === */
-.header, .sidebar, .container__content, .bottom-panel {
-  background: rgba(15, 15, 20, 0.15) !important;
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--jcj-accent);
-  box-shadow: 0 0 15px var(--jcj-glow);
+.achievement-notification__title {
+  color: var(--jcj-yellow);
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+.achievement-notification__description { color: var(--jcj-muted); }
+
+/* ==========================================================
+   PROFILE DROPDOWN (avatar -> profile, notifications...)
+   ========================================================== */
+.sidebar-profile__dropdown {
+  background: var(--dropdown-bg) !important;
+  backdrop-filter: var(--dropdown-blur);
+  border: 1px solid var(--jcj-yellow) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 16px var(--jcj-glow);
+  color: var(--jcj-text);
+  font-family: var(--hud-font);
+}
+.sidebar-profile__dropdown-item {
+  color: var(--jcj-text) !important;
+  border-radius: var(--r-sm) !important;
+}
+.sidebar-profile__dropdown-item:hover {
+  background: rgba(255, 200, 61, 0.2) !important;
+  color: var(--jcj-yellow) !important;
+}
+.sidebar-profile__dropdown-item--danger:hover {
+  background: var(--jcj-danger-bg) !important;
+  color: #fff !important;
 }
