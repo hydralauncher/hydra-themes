@@ -26,6 +26,17 @@
   --vl-sheen: linear-gradient(135deg, rgba(210, 222, 204, 0.09) 0%, rgba(210, 222, 204, 0.02) 38%, rgba(8, 25, 31, 0.14) 100%);
   --vl-edge: inset 0 1px 0 rgba(242, 245, 234, 0.16);
   --vl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Favorite heart inside the 20px game icon. Row scale = heart size / 12px (9 / 12);
+     icon scale = 1 / row scale, written out because Hydra 5 drops a scale() with calc().
+     The offsets follow from the row scale: change them together. */
+  --vl-fav-row-scale: 0.75;
+  --vl-fav-row-shift: -3.125px, 5.5px;
+  --vl-fav-icon-scale: 1.333;
+  --vl-fav-icon-x: 16.667px;
+  --vl-fav-icon-y: -7.333px;
+  /* The row's highlight, drawn around the icon instead of the scaled row */
+  --vl-fav-halo: 4.167px var(--vl-fav-icon-y) 0 7.333px;
 }
 
 /* ---------- 2. Stage and layout ---------- */
@@ -198,12 +209,12 @@ small, .checkbox-field__label, .select-field__label, .settings__sidebar-group-la
 /* Favorites: the 12px heart sits inside the icon. The row is scaled down so the heart
    is 9px, and the icon is scaled back up by the same factor, so it stays sharp. */
 .sidebar__game-list .sidebar__menu-item-button { justify-content: flex-start; }
-.sidebar__game-list .sidebar__menu-item { background-color: rgba(8, 25, 31, 0); border-color: transparent; transform: translate(-3.125px, 5.5px) scale(0.75); }
-.sidebar__game-list .sidebar__menu-item:hover { background-color: rgba(126, 206, 191, 0.2); border-color: transparent; box-shadow: 4.167px -7.333px 0 7.333px rgba(126, 206, 191, 0.2); }
-.sidebar__game-list .sidebar__menu-item--active, .sidebar__game-list .sidebar__menu-item--active:hover { background-color: #d2decc; border-color: transparent; box-shadow: 4.167px -7.333px 0 7.333px #d2decc; }
+.sidebar__game-list .sidebar__menu-item { background-color: rgba(8, 25, 31, 0); border-color: transparent; transform: translate(var(--vl-fav-row-shift)) scale(var(--vl-fav-row-scale)); }
+.sidebar__game-list .sidebar__menu-item:hover { background-color: var(--vl-lift); border-color: transparent; box-shadow: var(--vl-fav-halo) var(--vl-lift); }
+.sidebar__game-list .sidebar__menu-item--active, .sidebar__game-list .sidebar__menu-item--active:hover { background-color: var(--vl-bone); border-color: transparent; box-shadow: var(--vl-fav-halo) var(--vl-bone); }
 /* The "+3" of new download options sits on the icon: solid, so it reads */
 .sidebar__game-badge { background-color: #14532d; border-color: #7ecebf; border-radius: 0; color: #f2f5ea; }
-.sidebar__game-icon { transform: translate(16.667px, -7.333px) scale(1.333); }
+.sidebar__game-icon { transform: translate(var(--vl-fav-icon-x), var(--vl-fav-icon-y)) scale(var(--vl-fav-icon-scale)); }
 
 /* ---------- 5. Controls ---------- */
 .button, .library__action {
