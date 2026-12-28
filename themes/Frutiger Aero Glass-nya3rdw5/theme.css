@@ -719,11 +719,12 @@ a { color: #c8f4ff; }
   background: linear-gradient(180deg, #e6ffb8 0%, #9be84a 48%, #55bf1e 52%, #8fe03f 100%), #6fd22e !important;
 }
 /* Neo only. It paints an opaque black box inside these controls, above the
-   theme's background, so a translucent color would stay hidden: fading the
-   control is the only way to let the sky through. The bright base, the filled
-   white shape under the border and the text shadow give back their strength. */
+   theme's background, so a translucent color would stay hidden, and it draws no
+   ::before or ::after here: fading the control is the only way to let the sky
+   through. The fade is kept light, and the bright base, the filled white shape
+   under the border and the text shadow give the labels back their strength. */
 #scrollableDiv > .select-field__container > .select-field {
-  opacity: .6;
+  opacity: .7;
   background: linear-gradient(180deg, #1f8fe8, #5cc8ff) !important;
   border-color: #fff !important;
   box-shadow: 0 0 0 0 #fff, 0 0 0 0 #fff !important;
@@ -734,7 +735,7 @@ a { color: #c8f4ff; }
 }
 /* in 4.x the toolbar is the only child, and its buttons are already glass */
 .library__page-header > .library__toolbar:not(:only-child) {
-  opacity: .66;
+  opacity: .75;
   text-shadow: 0 0 0 #fff;
 }
 .library__toolbar + .library__actions > .library__action {
@@ -1232,17 +1233,18 @@ a { color: #c8f4ff; }
 }
 #root ~ section .achievement-notification__trophy-overlay,
 #root ~ section .achievement-notification__ellipses-overlay { transform: translateX(var(--ach-neo-nudge)); }
-/* a little lower than Neo puts them, to leave the label its own line: taller
-   lines, and the shadow draws the text */
+/* a little lower than Neo puts them, to leave the label its own line. Neo gives
+   these two only text properties (no position, padding or transform), so taller
+   lines move the text: Neo's own are 20px */
 #root ~ section .achievement-notification__title {
-  color: transparent !important;
-  line-height: 24px;
-  text-shadow: 0 3px 0 #fff;
+  color: #fff !important;
+  line-height: 26px;
+  text-shadow: none;
 }
 #root ~ section .achievement-notification__description {
-  color: transparent !important;
-  line-height: 22px;
-  text-shadow: 0 2px 0 #f2fcff;
+  color: #f2fcff !important;
+  line-height: 24px;
+  text-shadow: none;
 }
 /* Neo sizes the chip for its own font: any other one runs out of it */
 #root ~ section .achievement-notification__chip {
