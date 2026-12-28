@@ -48,8 +48,14 @@
 }
 
 /* No global * margin/padding reset: in Neo that would zero the padding
-   of every slot that takes padding from the theme (buttons, fields...).
-   Box properties are set per class below instead. */
+   of every slot that takes padding from the theme (buttons, fields...),
+   so padding/margin are set per class below. box-sizing stays: the
+   Electron app uses it, and Neo sizes boxes natively (it ignores this). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background: linear-gradient(180deg, var(--main-color) 0%, var(--main-color-dark) 100%);
