@@ -1,13 +1,16 @@
 /**
  * @name FusionX
  * @author Inspired by sakasakiking's Playnite FusionX Theme
- * @version 1.2
+ * @version 1.3
  * @description A beautiful and consistently designed theme inspired by the FusionX Playnite theme - featuring a modern dark blue aesthetic with vibrant accent gradients.
  * @source https://github.com/sakasakiking/FusionX
  *
- * Updated for Hydra Neo (native app): no .header / .bottom-panel,
- * downloads are .download-group__simple-card, achievement rarities
- * are --rare (gold) and --platinum only. See
+ * Updated for Hydra Neo (native app), keeping the old Electron-only
+ * selectors alongside the Neo ones so both launchers are styled:
+ * .header + .title-bar, .bottom-panel + title bar, downloads are
+ * .download-group__item (old) / __simple-card (Neo), achievement
+ * rarities --gold/--bronze/--hidden (old) and --rare (gold)/--platinum
+ * (Neo). Dead-in-Neo selectors are inert there. See
  * https://hydralauncher.gg/docs/custom-themes
 */
 
@@ -71,6 +74,13 @@ body {
   box-shadow: 0 2px 8px var(--shadow-color);
 }
 
+/* Header */
+.header {
+  background-color: var(--main-color-dark);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+
 /* Search field in the title bar (.header__search still works in Neo) */
 .header__search,
 .header__search-input,
@@ -116,6 +126,10 @@ body {
   border-radius: 8px;
 }
 
+.sidebar__help-button {
+  color: var(--accent-tone);
+}
+
 /* Sidebar Profile - positioned at bottom with floating effect */
 .sidebar-profile {
   margin: 0.5rem 0;
@@ -140,6 +154,20 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+.sidebar-profile__friends-button {
+  background-color: var(--control-background);
+  border-radius: 8px;
+  margin-right: 4px;
+}
+
+.sidebar-profile__friends-button:hover {
+  background-color: var(--control-hover);
+}
+
+.sidebar-profile__friends-button svg {
+  fill: var(--accent-blue);
 }
 
 .sidebar-profile__dropdown {
@@ -170,7 +198,12 @@ body {
 }
 
 /* Fix orange background in profile - replace with theme gradient */
-.profile-hero__user-information {
+.profile-hero__user-information,
+.profile-hero {
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-dark) 100%) !important;
+}
+
+.profile-content__background {
   background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-dark) 100%) !important;
 }
 
@@ -259,11 +292,27 @@ main {
   background-color: var(--control-hover);
 }
 
-/* Bottom Panel: Neo has no bottom bar. The version button that used to
-   live there is now in the title bar. */
+/* Bottom Panel: Neo has no bottom bar (the version button is in the
+   title bar now); the Electron bottom-panel rules are kept below. */
 .title-bar__version {
   color: var(--text-secondary);
 }
+
+/* Bottom Panel */
+.bottom-panel {
+  background-color: var(--main-color-dark);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--separator-color);
+}
+
+.bottom-panel__version-button {
+  color: var(--text-secondary);
+}
+
+.bottom-panel__downloads-button {
+  color: var(--accent-blue);
+}
+
 
 /* Game Items */
 .game-item {
@@ -296,6 +345,11 @@ main {
 .filter-item:hover {
   border-color: var(--accent-blue);
   background-color: var(--control-hover);
+}
+
+.filter-item--active {
+  border-color: var(--accent-blue);
+  background: linear-gradient(135deg, rgba(3, 121, 255, 0.2) 0%, rgba(173, 0, 255, 0.1) 100%);
 }
 
 /* Text Fields */
@@ -410,6 +464,10 @@ main {
   margin: 8px;
 }
 
+.bb_ul {
+  margin-left: 24px;
+}
+
 .requirement__button {
   background-color: var(--control-background);
   border-radius: 8px;
@@ -435,6 +493,7 @@ main {
 .user-stats__box,
 .recent-games__box,
 .friends-box__box,
+.user-karma__box,
 .content-sidebar {
   background: linear-gradient(135deg, rgba(3, 121, 255, 0.08) 0%, rgba(173, 0, 255, 0.05) 100%);
   border: 1px solid var(--control-border);
@@ -443,11 +502,30 @@ main {
   padding: 8px;
 }
 
+.user-karma__box {
+  padding: 16px;
+}
+
 .user-stats__box:hover,
 .recent-games__box:hover,
-.friends-box__box:hover {
+.friends-box__box:hover,
+.user-karma__box:hover {
   border-color: var(--accent-blue);
   background: linear-gradient(135deg, rgba(3, 121, 255, 0.12) 0%, rgba(173, 0, 255, 0.08) 100%);
+}
+
+/* User Karma Specific Styling */
+.user-karma__section-header h2 {
+  color: var(--text-bright);
+}
+
+.user-karma__description,
+.user-karma__info-text {
+  color: var(--text-primary);
+}
+
+.user-karma__stats-row {
+  color: var(--text-secondary);
 }
 
 /* Modals */
@@ -469,6 +547,21 @@ main {
 .download-group__simple-title {
   color: var(--accent-blue);
 }
+
+/* Downloads (Electron class names, kept alongside the Neo ones above) */
+.download-group__right-content {
+  background-color: var(--main-color-dark);
+  border-radius: 8px;
+}
+
+.download-group__title {
+  color: var(--accent-blue);
+}
+
+.hero-panel-playtime__downloads-link {
+  color: var(--accent-blue);
+}
+
 
 /* Dropdowns */
 .dropdown-menu__group {
@@ -517,6 +610,13 @@ main {
   border-radius: 8px;
 }
 
+/* Achievement Panel */
+.achievement-panel {
+  background: linear-gradient(135deg, rgba(3, 121, 255, 0.08) 0%, rgba(173, 0, 255, 0.05) 100%);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+}
+
 .achievements__list {
   background: linear-gradient(135deg, rgba(3, 121, 255, 0.08) 0%, rgba(173, 0, 255, 0.05) 100%);
   border: 1px solid var(--control-border);
@@ -529,9 +629,73 @@ main {
   border-radius: 8px;
 }
 
+/* Default/Bronze Achievement */
+.achievement-item--default,
+.achievement-item[data-rarity="default"],
+.achievement-item[data-rarity="bronze"] {
+  background: linear-gradient(135deg,
+      rgba(139, 69, 19, 0.15) 0%,
+      rgba(101, 67, 33, 0.1) 100%);
+  border-color: rgba(139, 69, 19, 0.3);
+}
+
+.achievement-item--default:hover,
+.achievement-item[data-rarity="default"]:hover,
+.achievement-item[data-rarity="bronze"]:hover {
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.4);
+  border-color: rgba(139, 69, 19, 0.5);
+}
+
+/* Gold Achievement */
+.achievement-item--gold,
+.achievement-item[data-rarity="gold"] {
+  background: linear-gradient(135deg,
+      rgba(255, 204, 0, 0.15) 0%,
+      rgba(218, 165, 32, 0.1) 100%);
+  border-color: rgba(255, 204, 0, 0.4);
+}
+
+.achievement-item--gold:hover,
+.achievement-item[data-rarity="gold"]:hover {
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.5), 0 0 20px rgba(255, 204, 0, 0.2);
+  border-color: rgba(255, 204, 0, 0.6);
+}
+
+/* Platinum Achievement */
+.achievement-item--platinum,
+.achievement-item[data-rarity="platinum"] {
+  background: linear-gradient(135deg,
+      rgba(173, 0, 255, 0.18) 0%,
+      rgba(138, 43, 226, 0.12) 100%);
+  border-color: rgba(173, 0, 255, 0.5);
+}
+
+.achievement-item--platinum:hover,
+.achievement-item[data-rarity="platinum"]:hover {
+  box-shadow: 0 4px 12px rgba(173, 0, 255, 0.6), 0 0 20px rgba(173, 0, 255, 0.3);
+  border-color: rgba(173, 0, 255, 0.7);
+}
+
+/* Hidden Achievement */
+.achievement-item--hidden,
+.achievement-item[data-rarity="hidden"] {
+  background: linear-gradient(135deg,
+      rgba(64, 64, 64, 0.2) 0%,
+      rgba(32, 32, 32, 0.15) 100%);
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+.achievement-item--hidden:hover,
+.achievement-item[data-rarity="hidden"]:hover {
+  box-shadow: 0 4px 12px rgba(128, 128, 128, 0.4);
+  border-color: rgba(128, 128, 128, 0.5);
+}
+
+
 /* Achievement Items (Neo: .achievements__item; no per-rarity classes -
    list rows come in locked/unlocked only, so rarity colours live on the
    notification below instead) */
+.achievement-item,
 .achievements__item {
   background: linear-gradient(135deg, rgba(3, 121, 255, 0.08) 0%, rgba(173, 0, 255, 0.05) 100%);
   border: 1px solid var(--control-border);
@@ -539,12 +703,16 @@ main {
   transition: all 0.3s ease;
 }
 
+.achievement-item:hover,
 .achievements__item:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(3, 121, 255, 0.3);
 }
 
 /* Unlocked-percentage chip */
+.achievement-item__chip,
+.achievement__chip,
+.achievement-progress__chip,
 .achievements__item-percentage {
   background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-dark) 100%);
   border: 1px solid var(--control-border);
@@ -555,8 +723,8 @@ main {
   color: var(--text-bright);
 }
 
-/* Notifications / Toast (Neo: no --success/--error/... classes; the
-   kind colour is drawn by the app, this base style applies to all) */
+/* Notifications / Toast (Electron also gets --success/--error/--warning/
+   --info below; Neo has a single .toast and draws the kind colour itself) */
 .toast {
   background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-dark) 100%);
   border: 1px solid var(--accent-blue);
@@ -569,6 +737,51 @@ main {
 
 .toast:hover {
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 121, 255, 0.5), 0 0 40px rgba(3, 121, 255, 0.3);
+}
+
+.toast--success {
+  border-color: #78ffa0;
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--main-color) 80%, #78ffa0 20%),
+      color-mix(in srgb, var(--main-color-dark) 80%, #78ffa0 20%));
+  box-shadow: 0 4px 16px rgba(120, 255, 160, 0.4), 0 0 30px rgba(120, 255, 160, 0.2);
+}
+
+.toast--success:hover {
+  box-shadow: 0 6px 20px rgba(120, 255, 160, 0.5), 0 0 40px rgba(120, 255, 160, 0.3);
+}
+
+.toast--error {
+  border-color: #ff6b6b;
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--main-color) 80%, #ff6b6b 20%),
+      color-mix(in srgb, var(--main-color-dark) 80%, #ff6b6b 20%));
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.4), 0 0 30px rgba(255, 107, 107, 0.2);
+}
+
+.toast--error:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5), 0 0 40px rgba(255, 107, 107, 0.3);
+}
+
+.toast--warning {
+  border-color: var(--accent-tone);
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--main-color) 80%, #FFCC00 20%),
+      color-mix(in srgb, var(--main-color-dark) 80%, #FFCC00 20%));
+  box-shadow: 0 4px 16px rgba(255, 204, 0, 0.4), 0 0 30px rgba(255, 204, 0, 0.2);
+}
+
+.toast--warning:hover {
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.5), 0 0 40px rgba(255, 204, 0, 0.3);
+}
+
+.toast--info {
+  border-color: var(--accent-blue);
+  box-shadow: 0 4px 16px rgba(3, 121, 255, 0.4), 0 0 30px rgba(3, 121, 255, 0.2);
+}
+
+.toast--info:hover {
   box-shadow: 0 6px 20px rgba(3, 121, 255, 0.5), 0 0 40px rgba(3, 121, 255, 0.3);
 }
 
@@ -627,6 +840,79 @@ main {
   fill: #ffffff;
 }
 
+/* Rare */
+.achievement-notification--rare .achievement-notification__container {
+  background: linear-gradient(135deg, rgba(3, 121, 255, 0.2) 0%, rgba(44, 143, 255, 0.15) 100%);
+}
+
+.achievement-notification--rare .achievement-notification__icon {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 15px rgba(3, 121, 255, 0.5);
+  animation: pulseGlow 1.5s infinite ease-in-out;
+}
+
+.achievement-notification--rare .achievement-notification__chip {
+  background: linear-gradient(135deg, var(--accent-blue-light) 0%, var(--accent-blue) 100%) !important;
+  border-color: rgba(44, 143, 255, 0.75) !important;
+}
+
+/* Gold */
+.achievement-notification--gold .achievement-notification__container {
+  background: linear-gradient(135deg, rgba(255, 204, 0, 0.15) 0%, rgba(218, 165, 32, 0.1) 100%);
+}
+
+.achievement-notification--gold .achievement-notification__icon {
+  border-color: rgba(255, 204, 0, 0.6);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+  animation: pulseGlowGold 1.5s infinite ease-in-out;
+}
+
+.achievement-notification--gold .achievement-notification__chip {
+  background: linear-gradient(135deg, #FFCC00 0%, #cc9f00 100%) !important;
+  border-color: rgba(255, 204, 0, 0.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 6px rgba(255, 204, 0, 0.35) !important;
+}
+
+.achievement-notification--gold .achievement-notification__chip__label,
+.achievement-notification--gold .achievement-notification__chip__icon path {
+  color: #1a1000;
+  fill: #1a1000;
+}
+
+/* Hidden */
+.achievement-notification--hidden .achievement-notification__container {
+  background: linear-gradient(135deg, rgba(64, 64, 64, 0.2) 0%, rgba(32, 32, 32, 0.15) 100%);
+}
+
+.achievement-notification--hidden .achievement-notification__icon {
+  border-color: rgba(128, 128, 128, 0.4);
+}
+
+.achievement-notification--hidden .achievement-notification__chip {
+  background: linear-gradient(135deg, #666666 0%, #444444 100%) !important;
+  border-color: rgba(128, 128, 128, 0.5) !important;
+}
+
+/* Bronze / Default */
+.achievement-notification--default .achievement-notification__container,
+.achievement-notification--bronze .achievement-notification__container {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.15) 0%, rgba(101, 67, 33, 0.1) 100%);
+}
+
+.achievement-notification--default .achievement-notification__icon,
+.achievement-notification--bronze .achievement-notification__icon {
+  border-color: rgba(139, 69, 19, 0.45);
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
+}
+
+.achievement-notification--default .achievement-notification__chip,
+.achievement-notification--bronze .achievement-notification__chip {
+  background: linear-gradient(135deg, #b06020 0%, #8B4513 100%) !important;
+  border-color: rgba(139, 69, 19, 0.6) !important;
+}
+
 /* Rare (Neo's gold tier: only --rare and --platinum exist) */
 .achievement-notification--rare .achievement-notification__container {
   background: linear-gradient(135deg, rgba(255, 204, 0, 0.15) 0%, rgba(218, 165, 32, 0.1) 100%);
@@ -669,6 +955,18 @@ main {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 2px 6px rgba(173, 0, 255, 0.4) !important;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(3, 121, 255, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(3, 121, 255, 0.8);
+  }
 }
 
 @keyframes pulseGlowGold {
