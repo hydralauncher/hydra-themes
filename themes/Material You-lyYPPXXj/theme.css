@@ -3,6 +3,8 @@
  * Target: Hydra Launcher 5.0.3 (GPUI / Neo)
  * Source of truth: https://m3.material.io/ (baseline dark tonal palette + expressive wavy progress)
  * Strictly compliant with Hydra 5.0 Rust (GPUI) CSS constraints.
+ * Note: Fixed non-resizable 88px navigation rail — .sidebar__handle, .sidebar__search-row,
+ * and .sidebar-profile__button-information are hidden by design (top title-bar search remains).
  */
 
 :root {
@@ -144,11 +146,6 @@ main,
   border-top: 1px solid var(--md-sys-color-outline-variant);
   border-left: 1px solid var(--md-sys-color-outline-variant);
   border-top-left-radius: var(--md-shape-xl);
-}
-
-body {
-  font-family: var(--md-sys-typescale-font);
-  color: var(--md-sys-color-on-surface-variant);
 }
 
 h1,
@@ -1088,8 +1085,7 @@ input {
   overflow: hidden;
 }
 
-.download-group__progress-fill,
-.achievements-content__user-summary__container__stats__progress-bar {
+.download-group__progress-fill {
   height: var(--md-wave-height);
   min-height: var(--md-wave-height);
   background-color: transparent;
@@ -1100,6 +1096,20 @@ input {
   border-radius: var(--md-shape-full);
   overflow: hidden;
   animation: m3-wave-crawl 1.15s linear infinite;
+}
+
+/* Fixed achievement percentage uses the static wavy bar without ongoing motion */
+.achievements-content__user-summary__container__stats__progress-bar {
+  height: var(--md-wave-height);
+  min-height: var(--md-wave-height);
+  background-color: transparent;
+  background-image: var(--md-wave-svg);
+  background-repeat: repeat-x;
+  background-size: 40px 12px;
+  background-position: 0px 50%;
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  animation: none;
 }
 
 .download-group__progress-bar--small .download-group__progress-fill,
