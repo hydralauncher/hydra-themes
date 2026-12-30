@@ -1,0 +1,192 @@
+/**
+ * @name Gruvbox Modern
+ * @version 1.0.0
+ * @description Gruvbox Dark with warm amber accents, restrained surfaces and native Hydra Neo selectors.
+ * @license MIT
+ */
+:root {
+  --gr-bg0: #1d2021;
+  --gr-bg1: #282828;
+  --gr-bg2: #32302f;
+  --gr-bg3: #3c3836;
+  --gr-border: #504945;
+  --gr-fg: #ebdbb2;
+  --gr-muted: #bdae93;
+  --gr-amber: #fabd2f;
+  --gr-orange: #fe8019;
+  --gr-green: #b8bb26;
+  --gr-aqua: #8ec07c;
+  --gr-red: #fb4934;
+  --gr-blue: #83a598;
+  --gr-purple: #d3869b;
+  --gr-shadow: rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+body {
+  background: var(--gr-bg0);
+  color: var(--gr-fg);
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+main, .container__content, .settings__content {
+  background-color: var(--gr-bg0);
+  color: var(--gr-fg);
+}
+.title-bar {
+  background: var(--gr-bg1);
+  border-bottom: 1px solid var(--gr-border);
+  color: var(--gr-muted);
+}
+.title-bar__version { color: var(--gr-muted); }
+.header__search, .text-field-container__text-field-input, .select-field {
+  background: var(--gr-bg2);
+  color: var(--gr-fg);
+  border: 1px solid var(--gr-border);
+  border-radius: 8px;
+}
+.header__search:focus-within, .text-field-container__text-field-input:focus,
+.select-field:focus-within {
+  border-color: var(--gr-amber);
+  outline: 2px solid rgba(250,189,47,.16);
+  outline-offset: 1px;
+}
+.header__search-input { color: var(--gr-fg); background: transparent; }
+.header__search-input::placeholder, .text-field-container__text-field-input::placeholder { color: var(--gr-muted); }
+.sidebar {
+  background: var(--gr-bg1);
+  border-right: 1px solid var(--gr-border);
+  color: var(--gr-muted);
+}
+.sidebar__menu-item, .sidebar-section__button {
+  color: var(--gr-muted);
+  background: transparent;
+  border-radius: 8px;
+  transition: background-color .16s ease, color .16s ease;
+}
+.sidebar__menu-item:hover, .sidebar-section__button:hover {
+  background: var(--gr-bg3);
+  color: var(--gr-fg);
+}
+.sidebar__menu-item--active, .theme-card--active {
+  background: rgba(250,189,47,.13);
+  color: var(--gr-amber);
+  border: 1px solid rgba(250,189,47,.42);
+  border-radius: 8px;
+}
+.sidebar-profile {
+  order: 999;
+  background: var(--gr-bg2);
+  border: 1px solid var(--gr-border);
+  border-radius: 10px;
+}
+.sidebar__handle:hover { background: var(--gr-amber); }
+.button { border-radius: 8px; transition: background-color .16s ease, border-color .16s ease; }
+.button--primary {
+  background: var(--gr-amber);
+  color: var(--gr-bg0);
+  border: 1px solid var(--gr-amber);
+  font-weight: 700;
+}
+.button--primary:hover { background: #ffd66b; border-color: #ffd66b; }
+.button--outline, .button--dark {
+  color: var(--gr-fg);
+  background: var(--gr-bg2);
+  border: 1px solid var(--gr-border);
+}
+.button--outline:hover, .button--dark:hover {
+  background: var(--gr-bg3);
+  border-color: var(--gr-amber);
+}
+.game-card, .game-item, .library-game-card, .hero-panel,
+.profile-content__main, .profile-hero__content-box,
+.user-stats__box, .recent-games__box, .friends-box__box,
+.content-sidebar, .game-details__description-content,
+.game-details__description-container, .game-details__reviews-section,
+.stats__section, .requirement__details, .how-long-to-beat__categories-list {
+  background-color: var(--gr-bg1);
+  color: var(--gr-fg);
+  border: 1px solid var(--gr-border);
+  border-radius: 10px;
+}
+.game-card:hover, .game-item:hover, .library-game-card:hover {
+  background-color: var(--gr-bg2);
+  border-color: var(--gr-amber);
+  box-shadow: 0 5px 18px var(--gr-shadow);
+}
+.game-item__genres { color: var(--gr-muted); }
+.hero-panel__content { color: var(--gr-fg); }
+.hero-panel-actions__action { border-radius: 8px; }
+.catalogue__filters-container { background: var(--gr-bg1); border-radius: 10px; }
+.filter-item, .badge {
+  background: var(--gr-bg2);
+  border: 1px solid var(--gr-border);
+  color: var(--gr-muted);
+  border-radius: 6px;
+}
+.filter-item:hover, .badge:hover { color: var(--gr-amber); border-color: var(--gr-amber); }
+.checkbox-field__checkbox { border-color: var(--gr-muted); }
+.checkbox-field__input:checked + .checkbox-field__checkbox {
+  background: var(--gr-amber);
+  border-color: var(--gr-amber);
+}
+.description-header, .list, .achievements__list,
+.achievements-content__achievements-list,
+.achievements__item, .download-group__simple-card,
+.settings-download-sources__item {
+  background: var(--gr-bg1);
+  border: 1px solid var(--gr-border);
+  border-radius: 9px;
+  color: var(--gr-fg);
+}
+.achievements__item:hover, .download-group__simple-card:hover {
+  background: var(--gr-bg2);
+  border-color: var(--gr-blue);
+}
+.download-group__simple-title, .download-group__title,
+.hero-panel-playtime__downloads-link { color: var(--gr-amber); }
+.modal__content, .dropdown-menu__content, .dropdown-menu__group {
+  background: var(--gr-bg1);
+  color: var(--gr-fg);
+  border-color: var(--gr-border);
+  border-radius: 10px;
+}
+.modal__header { background: var(--gr-bg2); border-bottom: 1px solid var(--gr-border); }
+.select-field__option { background: var(--gr-bg1); color: var(--gr-fg); }
+.select-field__option:hover { background: var(--gr-bg3); }
+.toast {
+  background: var(--gr-bg2);
+  color: var(--gr-fg);
+  border: 1px solid var(--gr-border);
+  border-left: 3px solid var(--gr-amber);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.achievement-notification__outer-container {
+  background: var(--gr-bg2);
+  color: var(--gr-fg);
+  border: 1px solid var(--gr-border);
+  border-left: 4px solid var(--gr-amber);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.38);
+}
+.achievement-notification__container { background: transparent; }
+.achievement-notification__title { color: var(--gr-amber); }
+.achievement-notification__description { color: var(--gr-muted); }
+.achievement-notification--rare .achievement-notification__outer-container { border-left-color: var(--gr-amber); }
+.achievement-notification--platinum .achievement-notification__outer-container { border-left-color: var(--gr-purple); }
+.achievement-notification__chip { background: var(--gr-bg3); border: 1px solid var(--gr-border); }
+.achievement-notification__chip__label { color: var(--gr-fg); }
+.achievement-notification--rare .achievement-notification__chip { background: var(--gr-amber); }
+.achievement-notification--rare .achievement-notification__chip__label { color: var(--gr-bg0); }
+.achievement-notification--platinum .achievement-notification__chip { background: var(--gr-purple); }
+a, .sidebar__help-button { color: var(--gr-blue); }
+a:hover { color: var(--gr-aqua); }
+h1, h2, h3, h4, h5, h6 { color: var(--gr-fg); }
+small { color: var(--gr-muted); }
+:focus-visible { outline: 2px solid var(--gr-amber); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: var(--gr-border) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--gr-border); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gr-amber); }
+@media (prefers-reduced-motion: reduce) {
+  .button, .sidebar__menu-item, .sidebar-section__button { transition: none; }
+}
