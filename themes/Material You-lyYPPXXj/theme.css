@@ -113,13 +113,7 @@
 }
 
 /* ── Global Selection & Focus Accessibility ── */
-::selection,
-*::selection,
-input::selection,
-textarea::selection,
-.header__search-input::selection,
-.text-field-container__text-field-input::selection,
-.title-bar-search__input::selection {
+::selection {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
