@@ -1,6 +1,6 @@
 /**
  * @name Gruvbox Modern
- * @version 1.0.0
+ * @version 1.0.1
  * @description Gruvbox Dark with warm amber accents, restrained surfaces and native Hydra Neo selectors.
  * @license MIT
  */
@@ -73,7 +73,6 @@ main, .container__content, .settings__content {
   border-radius: 8px;
 }
 .sidebar-profile {
-  order: 999;
   background: var(--gr-bg2);
   border: 1px solid var(--gr-border);
   border-radius: 10px;
@@ -171,11 +170,11 @@ main, .container__content, .settings__content {
 .achievement-notification__container { background: transparent; }
 .achievement-notification__title { color: var(--gr-amber); }
 .achievement-notification__description { color: var(--gr-muted); }
-.achievement-notification--rare .achievement-notification__outer-container { border-left-color: var(--gr-amber); }
+.achievement-notification--rare .achievement-notification__outer-container { border-left-color: var(--gr-orange); }
 .achievement-notification--platinum .achievement-notification__outer-container { border-left-color: var(--gr-purple); }
 .achievement-notification__chip { background: var(--gr-bg3); border: 1px solid var(--gr-border); }
 .achievement-notification__chip__label { color: var(--gr-fg); }
-.achievement-notification--rare .achievement-notification__chip { background: var(--gr-amber); }
+.achievement-notification--rare .achievement-notification__chip { background: var(--gr-orange); }
 .achievement-notification--rare .achievement-notification__chip__label { color: var(--gr-bg0); }
 .achievement-notification--platinum .achievement-notification__chip { background: var(--gr-purple); }
 a, .sidebar__help-button { color: var(--gr-blue); }
