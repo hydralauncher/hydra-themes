@@ -37,7 +37,7 @@ main, .container__content, .settings__content {
   color: var(--gr-muted);
 }
 .title-bar__version { color: var(--gr-muted); }
-.header__search, .text-field-container__text-field-input, .select-field {
+.header__search, .sidebar .text-field-container__text-field, .text-field-container__text-field-input, .select-field {
   background: var(--gr-bg2);
   color: var(--gr-fg);
   border: 1px solid var(--gr-border);
@@ -72,11 +72,14 @@ main, .container__content, .settings__content {
   border: 1px solid rgba(250,189,47,.42);
   border-radius: 8px;
 }
-.sidebar-profile {
+.sidebar-profile__button, .sidebar-profile__dropdown {
   background: var(--gr-bg2);
   border: 1px solid var(--gr-border);
   border-radius: 10px;
 }
+.sidebar-profile__button-title, .sidebar-profile__dropdown-item { color: var(--gr-fg); }
+.sidebar-profile__dropdown-item--danger { color: var(--gr-red); }
+.sidebar-profile__button:hover, .sidebar-profile__dropdown-item:hover { background: var(--gr-bg3); }
 .sidebar__handle:hover { background: var(--gr-amber); }
 .button { border-radius: 8px; transition: background-color .16s ease, border-color .16s ease; }
 .button--primary {
@@ -163,21 +166,26 @@ main, .container__content, .settings__content {
   background: var(--gr-bg2);
   color: var(--gr-fg);
   border: 1px solid var(--gr-border);
-  border-left: 4px solid var(--gr-amber);
   border-radius: 10px;
   box-shadow: 0 8px 28px rgba(0,0,0,.38);
 }
-.achievement-notification__container { background: transparent; }
+/* Neo shares the outer border and label across variants. */
+.achievement-notification__container {
+  background: linear-gradient(to right, var(--gr-amber) 0px, var(--gr-amber) 4px, var(--gr-bg2) 4px, var(--gr-bg2) 100%);
+}
 .achievement-notification__title { color: var(--gr-amber); }
 .achievement-notification__description { color: var(--gr-muted); }
-.achievement-notification--rare .achievement-notification__outer-container { border-left-color: var(--gr-orange); }
-.achievement-notification--platinum .achievement-notification__outer-container { border-left-color: var(--gr-purple); }
-.achievement-notification__chip { background: var(--gr-bg3); border: 1px solid var(--gr-border); }
-.achievement-notification__chip__label { color: var(--gr-fg); }
+.achievement-notification--rare .achievement-notification__container {
+  background: linear-gradient(to right, var(--gr-orange) 0px, var(--gr-orange) 4px, var(--gr-bg2) 4px, var(--gr-bg2) 100%);
+}
+.achievement-notification--platinum .achievement-notification__container {
+  background: linear-gradient(to right, var(--gr-purple) 0px, var(--gr-purple) 4px, var(--gr-bg2) 4px, var(--gr-bg2) 100%);
+}
+.achievement-notification__chip { background: var(--gr-amber); border: 1px solid var(--gr-border); }
+.achievement-notification__chip__label, .achievement-notification__chip__icon { color: var(--gr-bg0); }
 .achievement-notification--rare .achievement-notification__chip { background: var(--gr-orange); }
-.achievement-notification--rare .achievement-notification__chip__label { color: var(--gr-bg0); }
 .achievement-notification--platinum .achievement-notification__chip { background: var(--gr-purple); }
-a, .sidebar__help-button { color: var(--gr-blue); }
+a { color: var(--gr-blue); }
 a:hover { color: var(--gr-aqua); }
 h1, h2, h3, h4, h5, h6 { color: var(--gr-fg); }
 small { color: var(--gr-muted); }
