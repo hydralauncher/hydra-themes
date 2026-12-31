@@ -1,0 +1,298 @@
+/* Coral Glass: a Fluent-style Hydra theme with a coral accent */
+:root {
+  --accent: #ff6f4f;
+  --accent-soft: rgba(255, 111, 79, 0.16);
+  --surface: rgba(38, 34, 36, 0.72);
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+body { color: #e9e5e4; }
+
+#root {
+  background: radial-gradient(circle at 85% 0%, rgba(255, 111, 79, 0.22), #1c1a1b 55%);
+}
+
+.sidebar,
+.title-bar,
+.container__content { background: transparent !important; }
+
+.sidebar { border-right: 1px solid var(--line); }
+.title-bar { border-bottom: 1px solid var(--line); }
+
+.settings__content,
+.game-item,
+.catalogue__filters-container,
+.friends-box__box,
+.user-stats__box,
+.recent-games__box,
+.modal {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(20px);
+}
+
+.header__search,
+.text-field-container__text-field--dark,
+.text-field-container__text-field--primary {
+  background-color: var(--surface) !important;
+  border-radius: 6px;
+}
+
+.sidebar__menu-item { border-radius: 6px; }
+.sidebar__menu-item:hover { background: rgba(255, 255, 255, 0.06); }
+.sidebar__menu-item--active {
+  background: var(--accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.button--primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #2a0d07 !important;
+  border-radius: 6px;
+}
+.button--outline:hover { border-color: var(--accent) !important; color: var(--accent); }
+
+.game-card,
+.library-game-card__wrapper {
+  border-radius: 10px;
+  transition: transform 0.15s;
+}
+.game-card:hover,
+.library-game-card__wrapper:hover { transform: translateY(-3px); }
+
+::selection { background: var(--accent); color: #2a0d07; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
+
+/* Pre-Neo (web-based) Hydra */
+.header,
+.bottom-panel {
+  background: transparent !important;
+  border-color: var(--line) !important;
+}
+
+.download-group__item,
+.settings-download-sources__item {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(20px);
+}
+
+/* Notifications (class names from Hydra 4.4.3) */
+.toast {
+  background-color: #262224 !important;
+  border: 1px solid #ff6f4f;
+  border-radius: 10px;
+}
+
+/* Style the card only, never the invisible .achievement-notification box */
+.achievement-notification__outer-container {
+  border: 1px solid rgba(255, 111, 79, 0.45) !important;
+  border-radius: 12px;
+}
+.achievement-notification__container {
+  background: linear-gradient(100deg, #4a221b, #1c1a1b 65%) !important;
+}
+.achievement-notification__icon,
+.achievement-notification__dark-overlay {
+  border-radius: 8px !important;
+}
+.achievement-notification__icon { outline: 2px solid #ff6f4f !important; }
+.achievement-notification__title { color: #ff9a82 !important; }
+.achievement-notification__chip { background: #ff6f4f !important; border-radius: 6px !important; }
+.achievement-notification__chip__label { color: #2a0d07 !important; }
+.achievement-notification__chip__icon path { fill: #2a0d07 !important; }
+
+/* Same card as default; only the accent and a soft glow change with rarity */
+.achievement-notification--rare { --tier: #ffc24b; }
+.achievement-notification--platinum { --tier: #8fe3ff; }
+
+.achievement-notification--rare .achievement-notification__outer-container,
+.achievement-notification--platinum .achievement-notification__outer-container {
+  border-color: var(--tier) !important;
+  box-shadow: 0 0 10px var(--tier) !important;
+}
+/* keep the coral background instead of Hydra's green platinum one */
+.achievement-notification--platinum .achievement-notification__container {
+  background: linear-gradient(100deg, #4a221b, #1c1a1b 65%) !important;
+}
+.achievement-notification--rare .achievement-notification__icon,
+.achievement-notification--platinum .achievement-notification__icon { outline-color: var(--tier) !important; }
+.achievement-notification--rare .achievement-notification__chip,
+.achievement-notification--platinum .achievement-notification__chip { background: var(--tier) !important; }
+.achievement-notification--rare .achievement-notification__chip__label,
+.achievement-notification--platinum .achievement-notification__chip__label { color: #10141a !important; }
+.achievement-notification--rare .achievement-notification__chip__icon path,
+.achievement-notification--platinum .achievement-notification__chip__icon path { fill: #10141a !important; }
+
+/* ===== Modern layout: floating panels ===== */
+.title-bar { border-bottom: none !important; }
+.title-bar__search, .title-bar-search__input { border-radius: 999px !important; }
+
+.sidebar {
+  margin: 4px 0 12px 12px;
+  background: rgba(45, 39, 41, 0.75) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.container {
+  margin: 4px 12px 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 16px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(18, 16, 17, 0.6);
+}
+
+.sidebar__menu-item { border-radius: 10px !important; }
+.sidebar__menu-item--active {
+  background: linear-gradient(90deg, rgba(255, 111, 79, 0.35), transparent) !important;
+  box-shadow: none !important;
+}
+.sidebar__game-icon { border-radius: 8px; }
+
+/* Home tabs as pills */
+.home__buttons-list .button { border-radius: 999px !important; }
+
+/* Bigger, softer game cards with a cover zoom */
+.home__cards { gap: 20px !important; }
+.game-card {
+  height: 220px !important;
+  border: none !important;
+  border-radius: 16px !important;
+}
+.game-card__cover { transition: transform 0.35s ease; }
+.game-card:hover { box-shadow: 0 0 0 2px var(--accent), 0 14px 30px rgba(0, 0, 0, 0.5) !important; }
+.game-card:hover .game-card__cover { transform: scale(1.07); }
+.library-game-card__wrapper { border-radius: 14px !important; overflow: hidden; }
+.settings__content { border-radius: 16px !important; }
+
+/* ===== Game page ===== */
+.hero-panel {
+  margin: 0 16px;
+  border: 1px solid rgba(255, 111, 79, 0.35) !important;
+  border-radius: 16px;
+  background: rgba(28, 22, 23, 0.72) !important;
+  backdrop-filter: blur(24px);
+}
+.hero-panel-actions .button {
+  border: none !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+.hero-panel-actions .button:first-child {
+  background: var(--accent) !important;
+  color: #2a0d07 !important;
+  font-weight: 700;
+}
+.sidebar-section {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.sidebar-section__button { background: rgba(255, 111, 79, 0.12) !important; }
+
+/* ===== Download window ===== */
+.modal {
+  border: 1px solid rgba(255, 111, 79, 0.4) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(160deg, #35201c, #191617 45%) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.repacks-modal__repack-button {
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid var(--accent) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  transition: transform 0.15s, background 0.15s;
+}
+.repacks-modal__repack-button:hover {
+  transform: translateX(6px);
+  background: var(--accent-soft) !important;
+}
+.download-settings-modal__downloader-item {
+  border-radius: 12px !important;
+  margin-bottom: 6px;
+}
+.download-settings-modal__downloader-item--selected {
+  background: var(--accent-soft) !important;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* ===== Downloads page ===== */
+.download-group__simple-card { border-radius: 16px !important; }
+.download-group__simple-thumbnail { border-radius: 10px; }
+.download-group__stat-item {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(20, 16, 17, 0.7);
+}
+.download-group__stat-value { color: #ff9a82; }
+.download-group__progress-bar { height: 12px !important; border-radius: 999px; }
+.download-group__progress-fill {
+  background: linear-gradient(90deg, #ff6f4f, #ffc24b) !important;
+  border-radius: 999px;
+}
+.download-group__glass-btn { border-radius: 12px !important; }
+
+/* ===== Flowing waves for rare and platinum ===== */
+@keyframes coral-wave {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.achievement-notification--rare {
+  --wave: linear-gradient(110deg, #3a1c18 0%, #8a5a10 25%, #3a1c18 50%, #8c3524 75%, #3a1c18 100%);
+  --chip-wave: linear-gradient(110deg, #ffc24b, #ffe7a8, #ff8a6a, #ffc24b);
+}
+.achievement-notification--platinum {
+  --wave: linear-gradient(110deg, #3a1c18 0%, #2f6478 25%, #3a1c18 50%, #8c3524 75%, #3a1c18 100%);
+  --chip-wave: linear-gradient(110deg, #8fe3ff, #eafaff, #ff9a82, #8fe3ff);
+}
+.achievement-notification--rare .achievement-notification__container,
+.achievement-notification--platinum .achievement-notification__container {
+  background-image: var(--wave) !important;
+  background-size: 200% 100% !important;
+  animation: coral-wave 3s linear infinite;
+}
+.achievement-notification--rare .achievement-notification__chip,
+.achievement-notification--platinum .achievement-notification__chip {
+  background-image: var(--chip-wave) !important;
+  background-size: 200% 100% !important;
+}
+.achievement-notification--rare .achievement-notification__title,
+.achievement-notification--platinum .achievement-notification__title { color: #fff1e6 !important; }
+
+/* Colored edges, no glow */
+.achievement-notification--rare .achievement-notification__outer-container,
+.achievement-notification--platinum .achievement-notification__outer-container,
+.achievement-notification--rare .achievement-notification__icon,
+.achievement-notification--platinum .achievement-notification__icon {
+  box-shadow: none !important;
+}
+
+/* ===== Search bar: quiet until you type ===== */
+.title-bar__search { border: none !important; background: transparent !important; }
+.title-bar-search {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-radius: 12px !important;
+  background: #231d1f !important;
+}
+.title-bar-search:focus-within { border-color: #ff6f4f !important; }
+.title-bar-search__input { border: none !important; background: transparent !important; }
+.title-bar-search__icon { color: #b9a8a4 !important; }
+.title-bar-search:focus-within .title-bar-search__icon { color: #ff6f4f !important; }
+
+/* ===== Small refinements ===== */
+.sidebar .text-field-container__text-field--dark,
+.sidebar .text-field-container__text-field--primary { border-radius: 12px !important; }
+.game-card { transition: transform .25s, box-shadow .25s !important; }
+.game-card:hover { transform: translateY(-4px); }
+.button { transition: background .2s, border-color .2s; }
+.modal, .dropdown-menu__item, .context-menu__item { border-radius: 12px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 111, 79, .7); }
+::-webkit-scrollbar-thumb:hover { background: #ff6f4f; }
