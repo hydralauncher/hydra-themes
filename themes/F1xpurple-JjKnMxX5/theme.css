@@ -1,0 +1,119 @@
+/* Настройки темы и именованные константы */
+:root {
+  --bg-image: url("https://i.ibb.co/1YZW2QyP/satoru-gojo-purple-2560x1080-16581-Picsart-Ai-Image-Enhancer-1.png");
+  --bg-fallback-color: #090b1a;
+
+  /* Цвета поверхностей и стекла */
+  --surface-sidebar-bg: rgba(10, 14, 32, 0.72);
+  --surface-card-bg: rgba(13, 18, 42, 0.68);
+  --surface-hover-bg: rgba(168, 44, 214, 0.25);
+  --surface-input-bg: rgba(8, 11, 26, 0.75);
+
+  /* Цвета рамок */
+  --border-sidebar-color: rgba(180, 60, 220, 0.25);
+  --border-card-color: rgba(190, 70, 230, 0.22);
+  --border-hover-color: rgba(217, 70, 239, 0.65);
+  --border-input-color: rgba(168, 44, 214, 0.35);
+
+  /* Акцентные цвета и текст */
+  --accent-primary: #b829d6;
+  --accent-primary-hover: #d03ef0;
+  --text-light: #ffffff;
+  --text-input: #f3e8ff;
+
+  /* Размытие, скругления, границы и тени */
+  --blur-sidebar: 12px;
+  --blur-card: 10px;
+  --border-width: 1px;
+  --border-radius-card: 10px;
+  --shadow-hover: 0 0 12px rgba(192, 38, 211, 0.3);
+  --shadow-accent: 0 0 10px rgba(184, 41, 214, 0.45);
+
+  /* Параметры полосы прокрутки */
+  --scrollbar-width: 6px;
+  --scrollbar-track-bg: rgba(10, 14, 32, 0.4);
+  --scrollbar-thumb-bg: rgba(184, 41, 214, 0.6);
+  --scrollbar-thumb-radius: 4px;
+}
+
+/* Прозрачность основных контейнеров для отображения фона */
+.sidebar,
+.title-bar,
+.container__content,
+.home__content,
+.catalogue__content,
+.settings__content {
+  background: transparent !important;
+}
+
+/* Главный фоновый арт */
+#root {
+  background: var(--bg-image) var(--bg-fallback-color);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Боковое меню и верхняя панель с глубоким синим оттенком и размытием */
+.sidebar,
+.title-bar {
+  background-color: var(--surface-sidebar-bg) !important;
+  backdrop-filter: blur(var(--blur-sidebar));
+  border-color: var(--border-sidebar-color) !important;
+}
+
+/* Карточки игр, блоки настроек и панели фильтров (матовое стекло) */
+.game-item,
+.settings__content,
+.catalogue__filters-container,
+.bottom-panel,
+.header {
+  background-color: var(--surface-card-bg) !important;
+  backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-card-color) !important;
+  border-radius: var(--border-radius-card);
+}
+
+/* Эффект при наведении на игру или пункт меню (неоново-пурпурное свечение) */
+.game-item:hover,
+.sidebar__menu-item:hover,
+.sidebar__menu-item--active {
+  background-color: var(--surface-hover-bg) !important;
+  border-color: var(--border-hover-color) !important;
+  box-shadow: var(--shadow-hover);
+}
+
+/* Кнопки и главные акценты в стиле арта */
+.button--primary,
+.badge {
+  background-color: var(--accent-primary) !important;
+  color: var(--text-light) !important;
+  border: none !important;
+  box-shadow: var(--shadow-accent);
+}
+
+.button--primary:hover {
+  background-color: var(--accent-primary-hover) !important;
+}
+
+/* Поля поиска и ввода */
+.text-field-container__text-field,
+input {
+  background-color: var(--surface-input-bg) !important;
+  border: var(--border-width) solid var(--border-input-color) !important;
+  color: var(--text-input) !important;
+}
+
+/* Полоса прокрутки */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: var(--scrollbar-thumb-radius);
+}
